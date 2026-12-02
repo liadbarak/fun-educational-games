@@ -12,6 +12,8 @@
   <title>Spin the Wheel – Free Random Wheel Picker</title>
   <meta name="description" content="Spin a free random wheel to pick a name, food, activity or decision. Edit the options, paste a list and get an instant random result. No signup.">
   <link rel="canonical" href="https://puzzleten.com/spin-the-wheel/">
+  <link rel="alternate" hreflang="en" href="https://puzzleten.com/spin-the-wheel/">
+  <link rel="alternate" hreflang="de" href="https://puzzleten.com/de/spin-the-wheel/">
 
   <meta property="og:type" content="website">
   <meta property="og:title" content="Spin the Wheel – Free Random Wheel Picker">
@@ -40,6 +42,7 @@
 <main>
   <header class="wheel-hero">
     <a class="wheel-back" href="../index.html">← PuzzleTen</a>
+    <nav class="utility-language" aria-label="Language"><span lang="en" aria-current="page">English</span><a lang="de" hreflang="de" href="/de/spin-the-wheel/">Deutsch</a></nav>
     <h1>SPIN THE WHEEL</h1>
     <p>Add your choices, press <b>SPIN</b>, and let the wheel make the pick.</p>
   </header>
@@ -104,21 +107,6 @@
 
 <script src="../shared/shell.js"></script>
 <script src="random-wheel.js"></script>
-<script>
-  const wheel = new RandomWheel(document.getElementById('random-wheel'), {
-    options: ['Pizza', 'Sushi', 'Burger', 'Pasta', 'Tacos', 'Salad'],
-    analytics: track,
-    pageName: 'spin-the-wheel'
-  });
-
-  track('utility_view', { utility_name: 'spin-the-wheel' });
-  document.querySelectorAll('[data-game-link]').forEach(link => {
-    link.addEventListener('click', () => track('utility_to_game', {
-      utility_name: 'spin-the-wheel',
-      game_name: link.dataset.gameLink
-    }));
-  });
-  renderFooter('../');
-</script>
+<script src="page.js"></script>
 </body>
 </html>

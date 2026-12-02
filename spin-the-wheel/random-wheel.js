@@ -8,13 +8,62 @@
  * so future wheel pages only configure the component rather than fork it.
  */
 
+const wheelText = {
+  en: {
+    defaults: ['Yes', 'No'],
+    canvas: 'Random wheel with editable choices',
+    spin: 'SPIN',
+    result: 'Your result:',
+    spinAgain: 'Spin Again',
+    removeWinner: 'Remove Result',
+    options: 'Wheel options',
+    add: 'Add option',
+    paste: 'Paste a list',
+    perLine: 'One option per line',
+    apply: 'Use this list',
+    note: 'Edit any choice, or paste up to 100 options—one per line.',
+    option: number => `Option ${number}`,
+    remove: (value, number) => `Remove ${value || `option ${number}`}`,
+    count: count => `${count} options`,
+    blank: 'Fill in or remove the empty option before spinning.',
+    minimum: 'Add at least two options before spinning.',
+    pasteMinimum: 'Paste at least two non-empty lines.',
+    removed: value => `${value} was removed. Spin again when you are ready.`,
+    emptyWheel: 'Add options'
+  },
+  de: {
+    defaults: ['Ja', 'Nein'],
+    canvas: 'Glücksrad mit bearbeitbaren Einträgen',
+    spin: 'Drehen',
+    result: 'Dein Ergebnis:',
+    spinAgain: 'Erneut drehen',
+    removeWinner: 'Ergebnis entfernen',
+    options: 'Einträge auf dem Rad',
+    add: 'Option hinzufügen',
+    paste: 'Liste einfügen',
+    perLine: 'Ein Eintrag pro Zeile',
+    apply: 'Liste übernehmen',
+    note: 'Bearbeite die Einträge oder füge bis zu 100 Optionen ein, jeweils eine pro Zeile.',
+    option: number => `Option ${number}`,
+    remove: (value, number) => `${value || `Option ${number}`} entfernen`,
+    count: count => count === 1 ? '1 Eintrag' : `${count} Einträge`,
+    blank: 'Fülle den leeren Eintrag aus oder entferne ihn, bevor du drehst.',
+    minimum: 'Füge mindestens zwei Optionen hinzu, bevor du drehst.',
+    pasteMinimum: 'Füge mindestens zwei Zeilen mit Text ein.',
+    removed: value => `„${value}“ wurde entfernt. Du kannst jetzt erneut drehen.`,
+    emptyWheel: 'Optionen hinzufügen'
+  }
+};
+
 class RandomWheel {
   constructor(root, config = {}) {
     if (!root) throw new Error('RandomWheel needs a mount element');
 
     this.root = root;
-    this.options = this.cleanOptions(config.options || ['Yes', 'No']);
-    if (this.options.length < 2) this.options = ['Yes', 'No'];
+    this.text = config.language === 'de' ? wheelText.de : wheelText.en;
+    const defaults = this.text.defaults;
+    this.options = this.cleanOptions(config.options || defaults);
+    if (this.options.length < 2) this.options = [...defaults];
     this.analytics = typeof config.analytics === 'function' ? config.analytics : () => {};
     this.pageName = config.pageName || 'random-wheel';
     this.random = typeof config.random === 'function' ? config.random : () => {
@@ -51,38 +100,39 @@ class RandomWheel {
   }
 
   build() {
+    const text = this.text;
     this.root.className = 'random-wheel';
     this.root.innerHTML = `
       <div class="rw-play">
         <div class="rw-stage">
-          <canvas class="rw-canvas" aria-label="Random wheel with editable choices"></canvas>
+          <canvas class="rw-canvas" aria-label="${text.canvas}"></canvas>
           <span class="rw-pointer" aria-hidden="true"></span>
-          <button class="rw-spin" type="button">SPIN</button>
+          <button class="rw-spin" type="button">${text.spin}</button>
         </div>
         <div class="rw-result is-empty" aria-live="polite">
-          <p class="rw-result-line" hidden>🎉 Your result: <b></b></p>
+          <p class="rw-result-line" hidden>🎉 ${text.result} <b></b></p>
           <div class="rw-result-actions" hidden>
-            <button class="rw-spin-again" type="button">Spin Again</button>
-            <button class="rw-remove-winner" type="button">Remove Result</button>
+            <button class="rw-spin-again" type="button">${text.spinAgain}</button>
+            <button class="rw-remove-winner" type="button">${text.removeWinner}</button>
           </div>
         </div>
       </div>
       <aside class="rw-editor">
         <div class="rw-editor-head">
-          <h2>Wheel options</h2>
+          <h2>${text.options}</h2>
           <span class="rw-count"></span>
         </div>
         <div class="rw-options"></div>
-        <button class="rw-add" type="button">＋ Add option</button>
+        <button class="rw-add" type="button">＋ ${text.add}</button>
         <details class="rw-paste">
-          <summary>Paste a list</summary>
+          <summary>${text.paste}</summary>
           <label>
-            <span class="sr-only">One option per line</span>
-            <textarea placeholder="One option per line"></textarea>
+            <span class="sr-only">${text.perLine}</span>
+            <textarea placeholder="${text.perLine}"></textarea>
           </label>
-          <button class="rw-apply" type="button">Use this list</button>
+          <button class="rw-apply" type="button">${text.apply}</button>
         </details>
-        <p class="rw-note">Edit any choice, or paste up to 100 options—one per line.</p>
+        <p class="rw-note">${text.note}</p>
       </aside>`;
 
     this.canvas = this.root.querySelector('.rw-canvas');
@@ -127,7 +177,7 @@ class RandomWheel {
       input.type = 'text';
       input.value = option;
       input.maxLength = 80;
-      input.setAttribute('aria-label', `Option ${index + 1}`);
+      input.setAttribute('aria-label', this.text.option(index + 1));
       input.addEventListener('input', () => {
         this.options[index] = input.value;
         this.hideResult();
@@ -140,7 +190,7 @@ class RandomWheel {
       remove.type = 'button';
       remove.className = 'rw-remove';
       remove.textContent = '×';
-      remove.title = `Remove ${option || `option ${index + 1}`}`;
+      remove.title = this.text.remove(option, index + 1);
       remove.setAttribute('aria-label', remove.title);
       remove.addEventListener('click', () => this.removeOption(index));
 
@@ -158,7 +208,7 @@ class RandomWheel {
   syncControls() {
     const valid = this.cleanOptions(this.options);
     const hasBlank = valid.length !== this.options.length;
-    this.countElement.textContent = `${this.options.length} options`;
+    this.countElement.textContent = this.text.count(this.options.length);
     this.spinButton.disabled = this.isSpinning || valid.length < 2 || hasBlank;
     this.spinAgainButton.disabled = this.spinButton.disabled;
     this.removeWinnerButton.disabled = this.isSpinning || this.options.length <= 2;
@@ -172,9 +222,9 @@ class RandomWheel {
     });
     this.addButton.disabled = this.isSpinning || this.options.length >= 100;
 
-    if (hasBlank) this.setNote('Fill in or remove the empty option before spinning.', true);
-    else if (valid.length < 2) this.setNote('Add at least two options before spinning.', true);
-    else this.setNote('Edit any choice, or paste up to 100 options—one per line.');
+    if (hasBlank) this.setNote(this.text.blank, true);
+    else if (valid.length < 2) this.setNote(this.text.minimum, true);
+    else this.setNote(this.text.note);
   }
 
   setNote(message, isError = false) {
@@ -204,7 +254,7 @@ class RandomWheel {
     if (this.isSpinning) return;
     const values = this.cleanOptions(this.pasteArea.value.split(/\r?\n/));
     if (values.length < 2) {
-      this.setNote('Paste at least two non-empty lines.', true);
+      this.setNote(this.text.pasteMinimum, true);
       return;
     }
     this.options = values;
@@ -304,7 +354,7 @@ class RandomWheel {
     this.hideResult();
     this.renderOptions();
     this.draw();
-    this.setNote(`${removed} was removed. Spin again when you are ready.`);
+    this.setNote(this.text.removed(removed));
   }
 
   draw() {
@@ -323,7 +373,7 @@ class RandomWheel {
     ctx.clearRect(0, 0, size, size);
     const center = size / 2;
     const radius = center - 7;
-    const values = this.options.length ? this.options : ['Add options'];
+    const values = this.options.length ? this.options : [this.text.emptyWheel];
     const slice = Math.PI * 2 / values.length;
 
     values.forEach((value, index) => {
@@ -341,7 +391,7 @@ class RandomWheel {
 
       if (values.length > 30) return;
       const angle = start + slice / 2;
-      const label = this.fitLabel(value || `Option ${index + 1}`, values.length);
+      const label = this.fitLabel(value || this.text.option(index + 1), values.length);
       const fontSize = Math.max(10, Math.min(17, 210 / Math.max(8, values.length)));
       ctx.save();
       ctx.translate(center, center);
