@@ -39,6 +39,24 @@ const diceRollerText = {
     rolled: (values, sides) => `${values.length} × D${sides} gewürfelt: ${values.join(', ')}`,
     face: (sides, value) => `D${sides}: ${value} gewürfelt`,
     ready: sides => `D${sides} bereit`,
+  },
+  es: {
+    results: 'Resultados de los dados',
+    roll: 'LANZAR DADOS',
+    choose: 'Elige tus dados',
+    type: 'Tipo de dado',
+    count: 'Número de dados',
+    quick: 'Lanzamientos rápidos',
+    one: 'Lanzar 1 dado',
+    two: 'Lanzar 2 dados',
+    d20: 'Lanzar D20',
+    note: 'Cada dado se lanza de forma independiente. Puedes ver el resultado de cada dado y el total.',
+    rolling: 'Lanzando…',
+    total: 'Total',
+    prompt: roll => `Pulsa <span>${roll}</span>`,
+    rolled: (values, sides) => `${values.length} ${values.length === 1 ? 'dado' : 'dados'} D${sides}: ${values.join(', ')}`,
+    face: (sides, value) => `D${sides}: resultado ${value}`,
+    ready: sides => `D${sides} listo para lanzar`,
   }
 };
 

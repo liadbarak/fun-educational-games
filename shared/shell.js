@@ -140,11 +140,18 @@ const SLOT_IDS = {
 
 /* ── footer ────────────────────────────────────────────────── */
 
+const footerText = {
+  en: ['All games', 'Guides', 'About', 'Privacy', 'Contact', 'Support'],
+  de: ['Alle Spiele', 'Anleitungen', 'Über PuzzleTen', 'Datenschutz', 'Kontakt', 'Unterstützen'],
+  es: ['Todos los juegos', 'Guías', 'Sobre PuzzleTen', 'Privacidad', 'Contacto', 'Apoya el sitio']
+};
+
 /* `base` is the relative path back to the site root: '' from the hub, '../' from a game. */
 function renderFooter(base) {
-  const [games, guides, about, privacy, contact, support] = document.documentElement?.lang === 'de'
-    ? ['Alle Spiele', 'Anleitungen', 'Über PuzzleTen', 'Datenschutz', 'Kontakt', 'Unterstützen']
-    : ['All games', 'Guides', 'About', 'Privacy', 'Contact', 'Support'];
+  const language = document.documentElement?.lang;
+  const [games, guides, about, privacy, contact, support] = Object.hasOwn(footerText, language)
+    ? footerText[language]
+    : footerText.en;
   const footer = document.createElement('div');
   footer.id = 'site-footer';
   footer.innerHTML =
