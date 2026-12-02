@@ -8,7 +8,7 @@ const origin = 'https://puzzleten.com';
 const sitemap = read('sitemap.xml');
 const robots = read('robots.txt');
 
-for (const utility of ['coin-flip', 'dice-roller', 'random-number-generator']) {
+for (const utility of ['coin-flip', 'dice-roller', 'random-number-generator', 'spin-the-wheel']) {
   test(`${utility} has two independently discoverable language versions`, () => {
     const paths = { en: `/${utility}/`, de: `/de/${utility}/` };
     const titles = [];
