@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zufallszahlengenerator online – Zufallszahlen generieren | PuzzleTen</title>
+<meta name="description" content="Generiere kostenlos Zufallszahlen online. Wähle deinen Zahlenbereich, zum Beispiel 1 bis 10 oder 1 bis 100, und lass den Zufall entscheiden.">
+<link rel="canonical" href="https://puzzleten.com/de/random-number-generator/">
+<link rel="alternate" hreflang="en" href="https://puzzleten.com/random-number-generator/">
+<link rel="alternate" hreflang="de" href="https://puzzleten.com/de/random-number-generator/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#5B8DEF">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Zufallszahlengenerator online – Zufallszahlen generieren | PuzzleTen">
+<meta property="og:description" content="Generiere kostenlos Zufallszahlen online. Wähle deinen Zahlenbereich, zum Beispiel 1 bis 10 oder 1 bis 100, und lass den Zufall entscheiden.">
+<meta property="og:url" content="https://puzzleten.com/de/random-number-generator/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Zufallszahlengenerator", "url": "https://puzzleten.com/de/random-number-generator/", "inLanguage": "de", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "description": "Generiere kostenlos Zufallszahlen online. Wähle deinen Zahlenbereich, zum Beispiel 1 bis 10 oder 1 bis 100, und lass den Zufall entscheiden.", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<link rel="stylesheet" href="/shared/style.css">
+<link rel="stylesheet" href="/shared/random-tools.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8141000664581999" crossorigin="anonymous"></script>
+</head>
+<body class="utility-page" data-utility="random-number-generator">
+<main>
+<nav class="utility-nav" aria-label="Hauptnavigation"><a href="/">← PuzzleTen</a><a href="/#random-tools">Zufallstools</a></nav>
+<nav class="utility-language" aria-label="Sprache"><a lang="en" hreflang="en" href="/random-number-generator/">English</a><span lang="de" aria-current="page">Deutsch</span></nav>
+<header class="utility-hero"><h1>Zufallszahlengenerator</h1><p>Lass eine zufällige Zahl auslosen oder generiere mehrere Zufallszahlen auf einmal. Du bestimmst den Zahlenbereich und entscheidest, ob sich Zahlen wiederholen dürfen.</p></header>
+<section class="utility-card" aria-label="Zufallszahlengenerator">
+<noscript><p>Aktiviere JavaScript, um Zufallszahlen zu generieren. Die Anleitung und die Beispiele unten kannst du auch ohne JavaScript lesen.</p></noscript>
+<form id="utility-form">
+<div class="utility-fields">
+<label for="minimum">Minimum<input id="minimum" type="number" value="1" min="-1000000000" max="1000000000" step="1" required></label>
+<label for="maximum">Maximum<input id="maximum" type="number" value="100" min="-1000000000" max="1000000000" step="1" required></label>
+<label for="quantity">Wie viele Zahlen?<input id="quantity" type="number" value="1" min="1" max="100" step="1" required></label></div>
+<label class="utility-check"><input id="unique" type="checkbox">Ohne Wiederholungen in dieser Ziehung</label>
+<div class="utility-presets"><span>Voreingestellte Bereiche:</span><button type="button" data-range="10">1–10</button><button type="button" data-range="100">1–100</button><button type="button" data-range="1000">1–1.000</button></div>
+<div class="utility-actions"><button type="submit" class="btn-primary">Zufallszahlen generieren</button></div>
+<p id="error" class="utility-error" role="alert"></p>
+<div class="utility-stage"><div id="results" class="utility-result" aria-label="Letzte Ergebnisse">Hier erscheinen deine Zufallszahlen.</div></div>
+
+<div class="utility-actions"><button type="button" id="copy-results" disabled>Ergebnisse kopieren</button><button type="button" id="clear-results">Ergebnisse löschen</button></div>
+<p id="status" class="utility-status" role="status" aria-live="polite" aria-atomic="true"></p>
+</form>
+<h2>Letzte Ziehungen</h2><p id="history-empty" class="utility-hint">Hier erscheinen deine letzten zehn Ziehungen. Beim Neuladen wird der Verlauf gelöscht.</p><ol id="history" class="utility-history" aria-label="Letzte Ziehungen, neueste zuerst"></ol>
+</section>
+<section class="utility-copy" aria-label="Anleitung und Beispiele">
+<h2>So kannst du Zufallszahlen generieren</h2>
+<ol><li>Gib ein Minimum und ein Maximum ein. Beide Grenzen zählen mit.</li><li>Wähle, wie viele Zahlen du brauchst. Pro Ziehung sind 1 bis 100 Zahlen möglich.</li><li>Aktiviere <strong>Ohne Wiederholungen in dieser Ziehung</strong>, wenn alle gezogenen Zahlen verschieden sein sollen. Klicke dann auf <strong>Zufallszahlen generieren</strong>.</li></ol>
+<p>Du kannst die aktuellen Ergebnisse mit einem Klick kopieren. Die letzten zehn Ziehungen bleiben sichtbar, bis du die Ergebnisse löschst oder die Seite neu lädst.</p>
+<h2>Eine Zufallszahl von 1 bis 100 ziehen</h2>
+<p>In der Voreinstellung zieht der Zufallsgenerator eine Zahl von 1 bis 100. Du kannst auch direkt eine Zufallszahl von 1 bis 10 oder von 1 bis 1.000 ziehen. Für einen anderen Bereich, etwa 5 bis 25, gibst du die Grenzen selbst ein.</p>
+<h2>Zufallszahlen ohne Wiederholungen</h2>
+<p>Wenn du fünf verschiedene Zahlen von 1 bis 10 auslosen willst, wähle den Bereich 1–10, gib als Anzahl 5 ein und aktiviere die Option für eine Ziehung ohne Wiederholungen. In einer neuen Ziehung können dieselben Zahlen wieder vorkommen.</p>
+<p>Für elf verschiedene Zahlen von 1 bis 10 ist der Bereich zu klein. Verringere die Anzahl, vergrößere den Bereich oder erlaube Wiederholungen. Sind Wiederholungen erlaubt, wird jede Zahl unabhängig gezogen.</p>
+<h2>Wofür kannst du den Zufallsgenerator nutzen?</h2>
+<ul><li><strong>Auslosen, wer anfängt.</strong> Nummeriere die Personen in deiner Gruppe und zieh eine Zahl.</li><li><strong>Übungsaufgaben auswählen.</strong> Gib den Nummernbereich eines Arbeitsblatts ein und zieh mehrere Zahlen ohne Wiederholungen.</li><li><strong>Den Zufall erkunden.</strong> Zieh 100 Zahlen von 1 bis 10 mit Wiederholungen und vergleiche, wie oft jede Zahl vorkommt. Auch bei gleichen Chancen können die Häufigkeiten unterschiedlich ausfallen.</li></ul>
+<h2>Häufige Fragen zum Zufallszahlengenerator</h2>
+<details><summary>Zählen Minimum und Maximum mit?</summary><p>Ja. Der Bereich 1 bis 10 umfasst alle zehn ganzen Zahlen. Wenn Minimum und Maximum gleich sind, kann nur diese Zahl gezogen werden.</p></details>
+<details><summary>Kann ich negative Zahlen oder Dezimalzahlen ziehen?</summary><p>Du kannst negative ganze Zahlen und null ziehen. Beide Grenzen müssen zwischen −1.000.000.000 und 1.000.000.000 liegen. Der Generator gibt ausschließlich ganze Zahlen aus.</p></details>
+<details><summary>Wie funktioniert der Zufallszahlengenerator?</summary><p>Das Tool nutzt den kryptografischen Zufallszahlengenerator deines Browsers. Bei der Umrechnung auf deinen Zahlenbereich verwirft es Werte, die manche Ergebnisse häufiger machen würden. Bei einer Ziehung ohne Wiederholungen schließt es bereits gezogene Zahlen für diese Ziehung aus.</p></details>
+<h2>Weitere Tools für dein nächstes Spiel</h2>
+<div class="utility-links">
+<a data-utility-link="random-word-generator" href="/random-word-generator/">Zufallswortgenerator<small>Wörter zum Zeichnen, Darstellen und Schreiben (auf Englisch).</small></a>
+<a data-utility-link="coin-flip" href="/de/coin-flip/">Münze werfen<small>Kopf oder Zahl mit einer oder mehreren Münzen.</small></a>
+<a data-utility-link="dice-roller" href="/de/dice-roller/">Online würfeln<small>Wirf einen D6, D20 oder andere Würfel.</small></a>
+<a data-utility-link="spin-the-wheel" href="/spin-the-wheel/">Glücksrad<small>Lass das Rad aus deiner Liste wählen (auf Englisch).</small></a>
+<a data-game-link="maketen" href="/maketen/">Make10 spielen<small>Löse ein Rätsel mit Zahlenkombinationen (auf Englisch).</small></a>
+</div>
+<p class="utility-hint">Entwickelt von <a href="/about.html">Liad Barak</a> für PuzzleTen. Ist dir ein Fehler aufgefallen? <a href="mailto:hello@puzzleten.com">Schreib uns</a>.</p>
+</section>
+</main>
+<script src="/shared/shell.js"></script>
+<script src="/shared/random-tools.js"></script>
+<script src="/shared/random-tools-ui.js"></script>
+<script>renderFooter('/');</script>
+</body>
+</html>

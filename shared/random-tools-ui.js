@@ -5,7 +5,7 @@
   const form = $('utility-form');
   if (!form) return;
   const isCoin = tool === 'coin-flip';
-  const language = isCoin ? document.documentElement.lang : 'en';
+  const language = document.documentElement.lang;
   const coinText = {
     en: {
       heads: 'Heads',
@@ -40,13 +40,25 @@
       rollError: 'Der Münzwurf ist fehlgeschlagen. Versuche es erneut.'
     }
   };
-  const coin = { ...coinText.en, ...coinText[language] };
+  const coin = { ...coinText.en, ...(isCoin && coinText[language]) };
+  const germanNumbers = !isCoin && language === 'de';
+  const numberErrors = {
+    'Choose between 1 and 100 numbers.': 'Wähle eine Anzahl von 1 bis 100.',
+    'Enter a valid whole-number range between −1,000,000,000 and 1,000,000,000.': 'Gib ganze Zahlen von −1.000.000.000 bis 1.000.000.000 ein. Das Minimum darf höchstens so groß sein wie das Maximum.',
+    'Your range has fewer numbers than requested. Reduce the quantity or allow repeats.': 'Der Zahlenbereich enthält zu wenige verschiedene Zahlen. Verringere die Anzahl oder erlaube Wiederholungen.'
+  };
+  const feedback = germanNumbers ? coinText.de : coin;
   const coinFace = face => face === 'Heads' ? coin.heads : coin.tails;
   const initialResults = $('results').textContent;
-  if (coin.quantityError) {
-    const quantity = $('quantity');
-    quantity.addEventListener('invalid', () => quantity.setCustomValidity(coin.quantityError));
-    quantity.addEventListener('input', () => quantity.setCustomValidity(''));
+  const validation = germanNumbers ? {
+    minimum: 'Gib als Minimum eine ganze Zahl von −1.000.000.000 bis 1.000.000.000 ein.',
+    maximum: 'Gib als Maximum eine ganze Zahl von −1.000.000.000 bis 1.000.000.000 ein.',
+    quantity: 'Gib eine ganze Zahl von 1 bis 100 ein.'
+  } : coin.quantityError ? { quantity: coin.quantityError } : {};
+  for (const [id, message] of Object.entries(validation)) {
+    const input = $(id);
+    input.addEventListener('invalid', () => input.setCustomValidity(message));
+    input.addEventListener('input', () => input.setCustomValidity(''));
   }
   let current = [], heads = 0, tails = 0, busy = false;
   const emit = (event, params = {}) => { try { if (typeof track === 'function') track(event, {utility_name: tool, ...params}); } catch {} };
@@ -72,12 +84,12 @@
   function reset() {
     if (busy) return;
     current = []; heads = 0; tails = 0;
-    $('results').textContent = isCoin ? initialResults : 'Your numbers will appear here.';
+    $('results').textContent = initialResults;
     $('history').replaceChildren();
     $('history-empty').hidden = false;
     $('copy-results').disabled = true;
     $('error').textContent = '';
-    $('status').textContent = coin.cleared;
+    $('status').textContent = feedback.cleared;
     if (isCoin) { $('coin-face').textContent = '?'; $('totals').textContent = coin.totals(0, 0); }
   }
   form.addEventListener('submit', async event => {
@@ -115,22 +127,34 @@
         const unique = $('unique').checked;
         const values = RandomTools.numbers(min, max, count, unique);
         show(values);
-        $('status').textContent = `${count} number${count === 1 ? '' : 's'} from ${min} to ${max}${unique ? ', no repeats in this draw' : ''}: ${values.join(', ')}.`;
-        history(`${min} to ${max}: ${values.join(', ')}`);
+        $('status').textContent = germanNumbers
+          ? `${count} ${count === 1 ? 'Zahl' : 'Zahlen'} von ${min} bis ${max}${unique ? ', ohne Wiederholungen in dieser Ziehung' : ''}: ${values.join(', ')}.`
+          : `${count} number${count === 1 ? '' : 's'} from ${min} to ${max}${unique ? ', no repeats in this draw' : ''}: ${values.join(', ')}.`;
+        history(`${min}${germanNumbers ? ' bis ' : ' to '}${max}: ${values.join(', ')}`);
         emit('utility_use', {count, no_repeats: unique});
       }
-    } catch (error) { $('error').textContent = coin.rollError ?? error.message; }
+    } catch (error) {
+      $('error').textContent = germanNumbers
+        ? numberErrors[error.message] ?? 'Die Ziehung ist fehlgeschlagen. Versuche es erneut.'
+        : coin.rollError ?? error.message;
+    }
   });
   $('clear-results').addEventListener('click', reset);
   $('copy-results').addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(current.join(', ')); $('status').textContent = coin.copied; emit('utility_copy'); }
-    catch { $('status').textContent = coin.copyUnavailable; }
+    try { await navigator.clipboard.writeText(current.join(', ')); $('status').textContent = feedback.copied; emit('utility_copy'); }
+    catch { $('status').textContent = feedback.copyUnavailable; }
   });
   document.querySelectorAll('[data-range]').forEach(button => button.addEventListener('click', () => {
     $('minimum').value = 1;
     $('maximum').value = button.dataset.range;
     $('error').textContent = '';
-    $('status').textContent = `Range set to 1–${button.dataset.range}. Press Generate numbers to draw.`;
+    if (germanNumbers) {
+      $('minimum').setCustomValidity('');
+      $('maximum').setCustomValidity('');
+    }
+    $('status').textContent = germanNumbers
+      ? `Zahlenbereich 1–${Number(button.dataset.range).toLocaleString('de-DE')} ausgewählt. Klicke auf „Zufallszahlen generieren“, um zu ziehen.`
+      : `Range set to 1–${button.dataset.range}. Press Generate numbers to draw.`;
   }));
   if (isCoin) $('coin-mode').addEventListener('change', () => {
     $('quantity').disabled = $('coin-mode').value === 'best';
