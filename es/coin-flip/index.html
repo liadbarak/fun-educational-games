@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cara o cruz online – Lanzar una moneda virtual | PuzzleTen</title>
+<meta name="description" content="Lanza una moneda virtual gratis y deja que el azar decida: ¿cara o cruz? También conocido como cara o sello, águila o sol o volado.">
+<link rel="canonical" href="https://puzzleten.com/es/coin-flip/">
+<link rel="alternate" hreflang="en" href="https://puzzleten.com/coin-flip/">
+<link rel="alternate" hreflang="de" href="https://puzzleten.com/de/coin-flip/">
+<link rel="alternate" hreflang="es" href="https://puzzleten.com/es/coin-flip/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#5B8DEF">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cara o cruz online – Lanzar una moneda virtual | PuzzleTen">
+<meta property="og:description" content="Lanza una moneda virtual gratis y deja que el azar decida: ¿cara o cruz? También conocido como cara o sello, águila o sol o volado.">
+<meta property="og:url" content="https://puzzleten.com/es/coin-flip/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Cara o cruz online", "url": "https://puzzleten.com/es/coin-flip/", "inLanguage": "es", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "description": "Lanza una moneda virtual gratis y deja que el azar decida: ¿cara o cruz? También conocido como cara o sello, águila o sol o volado.", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<link rel="stylesheet" href="/shared/style.css">
+<link rel="stylesheet" href="/shared/random-tools.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8141000664581999" crossorigin="anonymous"></script>
+</head>
+<body class="utility-page" data-utility="coin-flip">
+<main>
+<nav class="utility-nav" aria-label="Navegación principal"><a href="/">← PuzzleTen</a><a href="/#random-tools">Herramientas de azar</a></nav>
+<nav class="utility-language" aria-label="Idioma"><a lang="en" hreflang="en" href="/coin-flip/">English</a><a lang="de" hreflang="de" href="/de/coin-flip/">Deutsch</a><span lang="es" aria-current="page">Español</span></nav>
+<header class="utility-hero"><h1>Cara o cruz: lanza una moneda online</h1><p>Lanza una moneda al aire, juega al mejor de tres o lanza varias monedas a la vez y compara los resultados.</p></header>
+<section class="utility-card" aria-label="Lanzamiento de moneda virtual">
+<noscript><p>Activa JavaScript para lanzar una moneda. Puedes leer las instrucciones y los ejemplos sin activarlo.</p></noscript>
+<form id="utility-form">
+<div class="utility-fields">
+<label for="coin-mode">Modo<select id="coin-mode"><option value="standard">Una o varias monedas</option><option value="best">Al mejor de tres</option></select></label>
+<label for="quantity">¿Cuántas monedas?<input id="quantity" type="number" value="1" min="1" max="100" step="1" required></label></div>
+<div class="utility-actions"><button type="submit" class="btn-primary">Lanzar moneda</button></div>
+<p id="error" class="utility-error" role="alert"></p>
+<div class="utility-stage"><div id="coin-face" class="coin-face" aria-hidden="true">?</div><div id="results" class="utility-result" aria-label="Últimos resultados">Aquí verás tus lanzamientos.</div></div>
+<p id="totals" class="utility-hint">Cara: 0 · Cruz: 0 · Total de lanzamientos: 0</p>
+<div class="utility-actions"><button type="button" id="copy-results" disabled>Copiar resultados</button><button type="button" id="clear-results">Borrar resultados</button></div>
+<p id="status" class="utility-status" role="status" aria-live="polite" aria-atomic="true"></p>
+</form>
+<h2>Últimas rondas</h2><p id="history-empty" class="utility-hint">Aquí verás tus últimas diez rondas. El historial se borra al recargar la página.</p><ol id="history" class="utility-history" aria-label="Últimas rondas, de la más reciente a la más antigua"></ol>
+</section>
+<section class="utility-copy" aria-label="Instrucciones y ejemplos">
+<h2>Cómo lanzar una moneda online</h2>
+<p>Pulsa <strong>Lanzar moneda</strong> para tirar una moneda virtual gratis, sin descargar nada ni registrarte. Verás el resultado sobre la moneda y también en texto, así que puedes usar la herramienta sin sonido ni animación.</p>
+<h2>¿Qué significa cara o cruz?</h2>
+<p>Una moneda tiene dos lados, cara y cruz. Antes de lanzarla, asigna una opción a cada lado. Por ejemplo, si sale cara, empiezas tú. Si sale cruz, empieza la otra persona.</p>
+<p>El mismo juego recibe distintos nombres según el país. En algunos lugares se dice <strong>cara o sello</strong>, en México es común decir <strong>águila o sol</strong> o <strong>echar un volado</strong>, y en Argentina se conoce como <strong>cara o ceca</strong>. En todos los casos, el lado que quede arriba decide el resultado.</p>
+<h2>¿Qué probabilidad hay de que salga cara o cruz?</h2>
+<p>En cada lanzamiento, el generador criptográfico de números aleatorios de tu navegador elige entre dos resultados igual de probables. Hay un 50 % de probabilidad de que salga cara y un 50 % de que salga cruz. La animación muestra el resultado después de elegirlo.</p>
+<p>Cada lanzamiento es independiente. Una racha de caras no aumenta la probabilidad de que salga cruz en el siguiente lanzamiento. Si tiras diez monedas, pueden salir más de cinco caras o más de cinco cruces.</p>
+<h2>Cuándo tirar una moneda para decidir</h2>
+<p>Puedes sortear quién empieza un juego de mesa, elegir entre dos opciones para merendar o hacer un experimento de probabilidad sin buscar una moneda física. Úsala para decisiones cotidianas sencillas.</p>
+<h2>Cara o cruz al mejor de tres</h2>
+<p>Elige <strong>Al mejor de tres</strong>. Gana el primer lado que salga dos veces. Si sale cara dos veces seguidas, la ronda termina 2 a 0. Si sale cara, cruz y cruz, gana cruz por 2 a 1. Cada ronda dura dos o tres lanzamientos y ambos lados tienen la misma probabilidad de ganar.</p>
+<h2>Lanza varias monedas a la vez</h2>
+<p>En el modo <strong>Una o varias monedas</strong>, elige una cantidad entre 1 y 100. Puedes lanzar dos monedas para obtener un par de resultados, diez para un experimento rápido o cien para una muestra más grande. Cada lanzamiento es independiente. Verás los resultados individuales y cuántas veces salió cada lado.</p>
+<p>El total incluye todos los lanzamientos, también los de las rondas al mejor de tres. Puedes copiar los últimos resultados, consultar las últimas diez rondas o borrar los resultados para empezar de nuevo. Al recargar la página, se borra la sesión.</p>
+<h2>Prueba un experimento de probabilidad</h2>
+<p>Lanza diez monedas y cuenta las caras. Luego lanza cien y compara los porcentajes. Seis caras de diez son un 60 %, mientras que 53 de cien son un 53 %. En muestras más grandes, el porcentaje suele acercarse al 50 %, aunque ninguna tanda garantiza un reparto exacto.</p>
+<h2>Preguntas frecuentes sobre cara o cruz</h2>
+<details><summary>¿Cómo lanzo una moneda online?</summary><p>Deja la cantidad en 1 y pulsa <strong>Lanzar moneda</strong>. El resultado aparece debajo del botón.</p></details>
+<details><summary>¿Cómo funciona una moneda virtual?</summary><p>El navegador usa un generador criptográfico de números aleatorios para elegir el lado de la moneda. Cada lanzamiento se decide sin depender de los anteriores.</p></details>
+<details><summary>¿Cara y cruz tienen la misma probabilidad?</summary><p>Sí. Cada lado tiene un 50 % de probabilidad en cada lanzamiento. Incluso después de cinco caras seguidas, ambos lados siguen teniendo la misma probabilidad en el siguiente lanzamiento.</p></details>
+<details><summary>¿Puedo tomar una decisión tirando una moneda?</summary><p>Sí. Asigna una opción a cara y la otra a cruz antes de lanzar. Es una forma rápida de decidir en un juego o entre dos opciones cotidianas.</p></details>
+<details><summary>¿Puedo volver a lanzar?</summary><p>Sí. Vuelve a pulsar <strong>Lanzar moneda</strong>, elige una cantidad del 1 al 100 o prueba <strong>Al mejor de tres</strong>. Puedes consultar el historial y el total, o copiar los últimos resultados.</p></details>
+<h2>Más herramientas para tu próximo juego</h2>
+<div class="utility-links">
+<a data-utility-link="random-word-generator" href="/random-word-generator/">Generador de palabras aleatorias<small>Palabras para dibujar, actuar y escribir (en inglés).</small></a>
+<a data-utility-link="random-number-generator" href="/random-number-generator/">Generador de números aleatorios<small>Elige un rango y decide si se pueden repetir (en inglés).</small></a>
+<a data-utility-link="dice-roller" href="/es/dice-roller/">Lanzar dados<small>Lanza un D6, un D20 u otros dados virtuales.</small></a>
+<a data-utility-link="spin-the-wheel" href="/spin-the-wheel/">Ruleta aleatoria<small>Deja que la ruleta elija una opción de tu lista (en inglés).</small></a>
+<a data-game-link="maketen" href="/maketen/">Juega a Make10<small>Resuelve un reto combinando números (en inglés).</small></a>
+</div>
+<p class="utility-hint">Creado por <a href="/about.html">Liad Barak</a> para PuzzleTen. ¿Encontraste un problema? <a href="mailto:hello@puzzleten.com">Escríbenos</a>.</p>
+</section>
+</main>
+<script src="/shared/shell.js"></script>
+<script src="/shared/random-tools.js"></script>
+<script src="/shared/random-tools-ui.js"></script>
+<script>renderFooter('/');</script>
+</body>
+</html>

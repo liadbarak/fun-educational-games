@@ -38,6 +38,23 @@
       copyUnavailable: 'Automatisches Kopieren ist hier nicht möglich. Markiere die Ergebnisse oben, um sie zu kopieren.',
       quantityError: 'Gib eine ganze Zahl zwischen 1 und 100 ein.',
       rollError: 'Der Münzwurf ist fehlgeschlagen. Versuche es erneut.'
+    },
+    es: {
+      heads: 'Cara',
+      tails: 'Cruz',
+      flips: count => `${count} lanzamientos`,
+      historyFlips: count => count === 1 ? '1 lanzamiento' : `${count} lanzamientos`,
+      best: 'Al mejor de tres',
+      winner: (face, high, low) => `Gana ${face.toLowerCase()} por ${high} a ${low}.`,
+      summary: (heads, tails) => `${heads} ${heads === 1 ? 'cara' : 'caras'} y ${tails} ${tails === 1 ? 'cruz' : 'cruces'}.`,
+      totals: (heads, tails) => `Cara: ${heads} · Cruz: ${tails} · Total de lanzamientos: ${heads + tails}`,
+      bestHint: 'La ronda termina cuando sale cara o cruz por segunda vez.',
+      quantityHint: 'Elige cuántas monedas quieres lanzar.',
+      cleared: 'Se borraron los resultados y el historial.',
+      copied: 'Resultados copiados.',
+      copyUnavailable: 'No se pueden copiar los resultados automáticamente. Selecciónalos arriba para copiarlos.',
+      quantityError: 'Introduce un número entero entre 1 y 100.',
+      rollError: 'No se pudo lanzar la moneda. Inténtalo de nuevo.'
     }
   };
   const coin = { ...coinText.en, ...(isCoin && coinText[language]) };

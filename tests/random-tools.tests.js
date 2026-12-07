@@ -70,11 +70,55 @@
   await test('unavailable analytics never prevents generation',()=>{
     num.w.track=()=>{throw Error('analytics blocked');};submit(num);assert(chips(num).length===1,'generation failed');
   });
-  await test('both pages fit 320, 390, and 900 pixel viewports',async()=>{
-    for(const width of [320,390,900])for(const p of [num,coin]){
+  const germanCoin = await load('de/coin-flip');
+  const spanishCoin = await load('es/coin-flip');
+  await test('German Coin Flip still announces a result', async () => {
+    submit(germanCoin);
+    await pause();
+    assert(['Kopf', 'Zahl'].includes(chips(germanCoin)[0]), 'missing German result');
+  });
+  await test('Spanish Coin Flip maps Heads to Cara and Tails to Cruz', async () => {
+    const crypto = spanishCoin.w.crypto;
+    const outcomes = [0, 1, 1];
+    crypto.getRandomValues = values => {
+      values[0] = outcomes.shift();
+      return values;
+    };
+    try {
+      const mode = get(spanishCoin, 'coin-mode');
+      mode.value = 'best';
+      mode.dispatchEvent(new spanishCoin.w.Event('change'));
+      submit(spanishCoin);
+      await pause();
+      assert(chips(spanishCoin).join(', ') === 'Cara, Cruz, Cruz', 'incorrect Spanish labels');
+      assert(get(spanishCoin, 'status').textContent === 'Gana cruz por 2 a 1.', 'missing Spanish winner');
+      assert(get(spanishCoin, 'totals').textContent === 'Cara: 1 · Cruz: 2 · Total de lanzamientos: 3', 'incorrect Spanish totals');
+      assert(get(spanishCoin, 'history').textContent.includes('Al mejor de tres'), 'missing Spanish history');
+      const events = spanishCoin.w.dataLayer.filter(e => e[0] === 'event' && e[1] === 'utility_use');
+      assert(events.length === 1 && events[0][2].mode === 'best_of_three' && events[0][2].count === 3, 'incorrect analytics event');
+    } finally {
+      delete crypto.getRandomValues;
+    }
+  });
+  await test('Spanish Coin Flip localizes native validation and resets its results', () => {
+    const mode = get(spanishCoin, 'coin-mode');
+    mode.value = 'standard';
+    mode.dispatchEvent(new spanishCoin.w.Event('change'));
+    const quantity = get(spanishCoin, 'quantity');
+    quantity.value = '101';
+    assert(!quantity.checkValidity() && quantity.validationMessage.includes('número entero'), 'missing Spanish validation');
+    quantity.value = '1';
+    quantity.dispatchEvent(new spanishCoin.w.Event('input'));
+    assert(quantity.checkValidity(), 'localized validation did not clear');
+    get(spanishCoin, 'clear-results').click();
+    assert(get(spanishCoin, 'results').textContent === 'Aquí verás tus lanzamientos.', 'missing Spanish initial text');
+    assert(get(spanishCoin, 'history').children.length === 0, 'history remains');
+  });
+  await test('random tools fit 320, 390, and 900 pixel viewports',async()=>{
+    for(const width of [320,390,900])for(const p of [num,coin,germanCoin,spanishCoin]){
       p.frame.style.width=width+'px';await pause();assert(p.d.documentElement.scrollWidth<=width,'horizontal overflow at '+width+' on '+p.frame.title);
     }
-    for(const p of [num,coin])p.frame.style.width='390px';
+    for(const p of [num,coin,germanCoin,spanishCoin])p.frame.style.width='390px';
   });
   const failed=results.filter(v=>!v).length;
   document.getElementById('summary').textContent=`${results.length-failed} passed · ${failed} failed`;
