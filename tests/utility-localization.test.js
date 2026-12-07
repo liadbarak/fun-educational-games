@@ -11,7 +11,7 @@ const robots = read('robots.txt');
 for (const utility of ['coin-flip', 'dice-roller', 'random-number-generator', 'spin-the-wheel']) {
   test(`${utility} has independently discoverable language versions`, () => {
     const paths = { en: `/${utility}/`, de: `/de/${utility}/` };
-    if (utility === 'dice-roller') paths.es = `/es/${utility}/`;
+    if (['dice-roller', 'coin-flip'].includes(utility)) paths.es = `/es/${utility}/`;
     const titles = new Set();
 
     for (const [lang, path] of Object.entries(paths)) {
