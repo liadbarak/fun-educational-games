@@ -1,0 +1,3515 @@
+[
+  {
+    "id": "rdl-0001",
+    "question": "I say moo and chew grass on a farm. What am I?",
+    "answer": "Cow",
+    "hint": "Think of the animal milk often comes from.",
+    "min_age": 3,
+    "activities": [
+      "bedtime",
+      "classroom",
+      "family-game",
+      "road-trip"
+    ],
+    "topics": [
+      "animals"
+    ],
+    "difficulty": "easy",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0002",
+    "question": "I have a curly tail and say oink. What am I?",
+    "answer": "Pig",
+    "hint": "I like a muddy place to cool off.",
+    "min_age": 3,
+    "activities": [
+      "bedtime",
+      "classroom",
+      "family-game",
+      "road-trip"
+    ],
+    "topics": [
+      "animals"
+    ],
+    "difficulty": "easy",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0003",
+    "question": "I hop on long back feet and wiggle my nose. What am I?",
+    "answer": "Rabbit",
+    "hint": "My ears can stand up very tall.",
+    "min_age": 3,
+    "activities": [
+      "bedtime",
+      "classroom",
+      "family-game",
+      "road-trip"
+    ],
+    "topics": [
+      "animals"
+    ],
+    "difficulty": "easy",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0004",
+    "question": "I purr when I'm happy and wash my face with my paws. What am I?",
+    "answer": "Cat",
+    "hint": "I might chase a toy mouse.",
+    "min_age": 3,
+    "activities": [
+      "bedtime",
+      "classroom",
+      "family-game",
+      "road-trip"
+    ],
+    "topics": [
+      "animals"
+    ],
+    "difficulty": "easy",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0005",
+    "question": "I wag my tail and bark when you come home. What am I?",
+    "answer": "Dog",
+    "hint": "You might take me for a walk on a leash.",
+    "min_age": 3,
+    "activities": [
+      "bedtime",
+      "classroom",
+      "family-game",
+      "road-trip"
+    ],
+    "topics": [
+      "animals"
+    ],
+    "difficulty": "easy",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0006",
+    "question": "I say quack and paddle with my feet. What am I?",
+    "answer": "Duck",
+    "hint": "Look for me on a pond.",
+    "min_age": 3,
+    "activities": [
+      "bedtime",
+      "classroom",
+      "family-game",
+      "road-trip"
+    ],
+    "topics": [
+      "animals"
+    ],
+    "difficulty": "easy",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0007",
+    "question": "I have a long trunk I can use to spray water. What am I?",
+    "answer": "Elephant",
+    "hint": "My trunk is also my nose.",
+    "min_age": 3,
+    "activities": [
+      "bedtime",
+      "classroom",
+      "family-game",
+      "road-trip"
+    ],
+    "topics": [
+      "animals"
+    ],
+    "difficulty": "easy",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0008",
+    "question": "My neck is so long that high leaves are easy for me to reach. What am I?",
+    "answer": "Giraffe",
+    "hint": "I have spots and four long legs.",
+    "min_age": 3,
+    "activities": [
+      "bedtime",
+      "classroom",
+      "family-game",
+      "road-trip"
+    ],
+    "topics": [
+      "animals"
+    ],
+    "difficulty": "easy",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0009",
+    "question": "I carry a shell on my back and pull my head inside. What am I?",
+    "answer": "Turtle",
+    "hint": "Some of my kind swim in ponds.",
+    "min_age": 3,
+    "activities": [
+      "bedtime",
+      "classroom",
+      "family-game",
+      "road-trip"
+    ],
+    "topics": [
+      "animals"
+    ],
+    "difficulty": "easy",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0010",
+    "question": "I have wings and make honey. What am I?",
+    "answer": "Honeybee",
+    "hint": "I visit flowers and carry pollen.",
+    "min_age": 3,
+    "activities": [
+      "bedtime",
+      "classroom",
+      "family-game",
+      "road-trip"
+    ],
+    "topics": [
+      "animals"
+    ],
+    "difficulty": "easy",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0011",
+    "question": "Peel off my yellow jacket to eat my soft, curved middle. What am I?",
+    "answer": "Banana",
+    "hint": "I often grow in a bunch.",
+    "min_age": 3,
+    "activities": [
+      "bedtime",
+      "family-game",
+      "road-trip"
+    ],
+    "topics": [
+      "food-and-drinks"
+    ],
+    "difficulty": "easy",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0012",
+    "question": "I'm a crunchy orange root with green leaves on top. What am I?",
+    "answer": "Carrot",
+    "hint": "A gardener pulls me out of the soil.",
+    "min_age": 3,
+    "activities": [
+      "bedtime",
+      "family-game",
+      "road-trip"
+    ],
+    "topics": [
+      "food-and-drinks"
+    ],
+    "difficulty": "easy",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0013",
+    "question": "I'm a round fruit with a peel the same color as my name. What am I?",
+    "answer": "Orange",
+    "hint": "My juicy middle comes apart in sections.",
+    "min_age": 3,
+    "activities": [
+      "bedtime",
+      "family-game",
+      "road-trip"
+    ],
+    "topics": [
+      "food-and-drinks"
+    ],
+    "difficulty": "easy",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0014",
+    "question": "I start as a tiny hard kernel, then pop into a fluffy snack. What am I?",
+    "answer": "Popcorn",
+    "hint": "Heat makes me jump.",
+    "min_age": 3,
+    "activities": [
+      "bedtime",
+      "family-game",
+      "road-trip"
+    ],
+    "topics": [
+      "food-and-drinks"
+    ],
+    "difficulty": "easy",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0015",
+    "question": "I have bristles and clean your teeth. What am I?",
+    "answer": "Toothbrush",
+    "hint": "You can put a little paste on me.",
+    "min_age": 3,
+    "activities": [
+      "bedtime",
+      "family-game"
+    ],
+    "topics": [
+      "everyday-objects"
+    ],
+    "difficulty": "easy",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0016",
+    "question": "I have one big scoop but hold just one bite of soup. What am I?",
+    "answer": "Spoon",
+    "hint": "I sit beside the fork at dinner.",
+    "min_age": 3,
+    "activities": [
+      "bedtime",
+      "family-game"
+    ],
+    "topics": [
+      "everyday-objects"
+    ],
+    "difficulty": "easy",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0017",
+    "question": "Your head rests on me when you go to sleep. What am I?",
+    "answer": "Pillow",
+    "hint": "I'm soft and usually have a removable cover.",
+    "min_age": 3,
+    "activities": [
+      "bedtime",
+      "family-game"
+    ],
+    "topics": [
+      "everyday-objects",
+      "home"
+    ],
+    "difficulty": "easy",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0018",
+    "question": "Fill me with water and hold my handle to give plants a drink. What am I?",
+    "answer": "Watering can",
+    "hint": "I pour through a long spout.",
+    "min_age": 3,
+    "activities": [
+      "bedtime",
+      "family-game"
+    ],
+    "topics": [
+      "everyday-objects"
+    ],
+    "difficulty": "easy",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0019",
+    "question": "I grow on a tree and may fall when autumn comes. I am thin and flat. What am I?",
+    "answer": "Leaf",
+    "hint": "I can turn red or yellow.",
+    "min_age": 3,
+    "activities": [
+      "bedtime",
+      "classroom",
+      "family-game"
+    ],
+    "topics": [
+      "nature"
+    ],
+    "difficulty": "easy",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0020",
+    "question": "I twinkle far away in the night sky. You may see lots of me on a clear night. What am I?",
+    "answer": "Star",
+    "hint": "The sun is one of my kind.",
+    "min_age": 3,
+    "activities": [
+      "bedtime",
+      "classroom",
+      "family-game"
+    ],
+    "topics": [
+      "nature",
+      "space"
+    ],
+    "difficulty": "easy",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0021",
+    "question": "Before I had bright wings, I crawled and munched on leaves. What am I now?",
+    "answer": "Butterfly",
+    "hint": "I went through a chrysalis stage.",
+    "min_age": 5,
+    "activities": [
+      "bedtime",
+      "classroom",
+      "family-game"
+    ],
+    "topics": [
+      "animals"
+    ],
+    "difficulty": "easy",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0022",
+    "question": "I can sleep upside down and fly at night without feathers. What am I?",
+    "answer": "Bat",
+    "hint": "I'm a mammal with wings.",
+    "min_age": 5,
+    "activities": [
+      "bedtime",
+      "classroom",
+      "family-game",
+      "road-trip",
+      "camp"
+    ],
+    "topics": [
+      "animals"
+    ],
+    "difficulty": "easy",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0023",
+    "question": "I work on a tree trunk and tap holes without a hammer. What am I?",
+    "answer": "Woodpecker",
+    "hint": "I use my beak like a tool.",
+    "min_age": 5,
+    "activities": [
+      "bedtime",
+      "classroom",
+      "family-game",
+      "road-trip"
+    ],
+    "topics": [
+      "animals"
+    ],
+    "difficulty": "easy",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0024",
+    "question": "I put my soft body inside a shell another animal left behind. What am I?",
+    "answer": "Hermit crab",
+    "hint": "I walk sideways and have claws.",
+    "min_age": 5,
+    "activities": [
+      "bedtime",
+      "classroom",
+      "family-game",
+      "road-trip"
+    ],
+    "topics": [
+      "animals",
+      "ocean"
+    ],
+    "difficulty": "easy",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0025",
+    "question": "I have eight arms with suckers and can hide behind a squirt of ink. What am I?",
+    "answer": "Octopus",
+    "hint": "All of my arms grow around my head.",
+    "min_age": 5,
+    "activities": [
+      "bedtime",
+      "classroom",
+      "family-game",
+      "road-trip"
+    ],
+    "topics": [
+      "animals",
+      "ocean"
+    ],
+    "difficulty": "easy",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0026",
+    "question": "I make a net without a rope, then wait for my dinner to land. What am I?",
+    "answer": "Spider",
+    "hint": "I make the strands myself.",
+    "min_age": 5,
+    "activities": [
+      "bedtime",
+      "classroom",
+      "family-game",
+      "road-trip"
+    ],
+    "topics": [
+      "animals"
+    ],
+    "difficulty": "easy",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0027",
+    "question": "I start as a swimmer with a tail. As I grow, I get legs and can croak. What am I?",
+    "answer": "Frog",
+    "hint": "My young are called tadpoles.",
+    "min_age": 5,
+    "activities": [
+      "bedtime",
+      "classroom",
+      "family-game",
+      "road-trip"
+    ],
+    "topics": [
+      "animals"
+    ],
+    "difficulty": "easy",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0028",
+    "question": "I carry my baby in a pouch and can travel in big hops. What am I?",
+    "answer": "Kangaroo",
+    "hint": "My baby is called a joey.",
+    "min_age": 5,
+    "activities": [
+      "bedtime",
+      "classroom",
+      "family-game",
+      "road-trip",
+      "camp"
+    ],
+    "topics": [
+      "animals"
+    ],
+    "difficulty": "easy",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0029",
+    "question": "My feathers are black and white, and my wings help me swim. I can't fly. What am I?",
+    "answer": "Penguin",
+    "hint": "I can slide on my belly over ice.",
+    "min_age": 5,
+    "activities": [
+      "bedtime",
+      "classroom",
+      "family-game"
+    ],
+    "topics": [
+      "animals"
+    ],
+    "difficulty": "easy",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0030",
+    "question": "I curl into a ball and turn my prickly back toward trouble. What am I?",
+    "answer": "Hedgehog",
+    "hint": "My prickles are short and stay attached to me.",
+    "min_age": 5,
+    "activities": [
+      "bedtime",
+      "classroom",
+      "family-game",
+      "road-trip"
+    ],
+    "topics": [
+      "animals"
+    ],
+    "difficulty": "easy",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0031",
+    "question": "I use my big front teeth to cut branches and build dams. What am I?",
+    "answer": "Beaver",
+    "hint": "My flat tail looks like a paddle.",
+    "min_age": 5,
+    "activities": [
+      "bedtime",
+      "classroom",
+      "family-game",
+      "road-trip",
+      "camp"
+    ],
+    "topics": [
+      "animals"
+    ],
+    "difficulty": "easy",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0032",
+    "question": "I do not have legs, yet I can move underground and loosen garden soil. What am I?",
+    "answer": "Earthworm",
+    "hint": "You may see me on wet paths after rain.",
+    "min_age": 5,
+    "activities": [
+      "bedtime",
+      "classroom",
+      "family-game"
+    ],
+    "topics": [
+      "animals"
+    ],
+    "difficulty": "easy",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0033",
+    "question": "I stick out a long, sticky tongue to catch insects and can look two ways at once. What am I?",
+    "answer": "Chameleon",
+    "hint": "I'm a kind of lizard.",
+    "min_age": 5,
+    "activities": [
+      "bedtime",
+      "classroom",
+      "family-game",
+      "road-trip"
+    ],
+    "topics": [
+      "animals"
+    ],
+    "difficulty": "easy",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0034",
+    "question": "I whistle and click, breathe through a hole on top of my head, and swim in the sea. What am I?",
+    "answer": "Dolphin",
+    "hint": "I have a curved fin on my back and often swim in groups.",
+    "min_age": 5,
+    "activities": [
+      "bedtime",
+      "classroom",
+      "family-game",
+      "road-trip"
+    ],
+    "topics": [
+      "animals",
+      "ocean"
+    ],
+    "difficulty": "easy",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0035",
+    "question": "I'm a bunch of little round fruits. Dry me and I turn into raisins. What am I?",
+    "answer": "Grapes",
+    "hint": "I can be green or purple.",
+    "min_age": 5,
+    "activities": [
+      "bedtime",
+      "family-game",
+      "road-trip",
+      "esl"
+    ],
+    "topics": [
+      "food-and-drinks"
+    ],
+    "difficulty": "easy",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0036",
+    "question": "I have a green rind, pink flesh, and sometimes black seeds. What am I?",
+    "answer": "Watermelon",
+    "hint": "People often serve me in big wedges.",
+    "min_age": 5,
+    "activities": [
+      "bedtime",
+      "family-game",
+      "road-trip",
+      "esl"
+    ],
+    "topics": [
+      "food-and-drinks"
+    ],
+    "difficulty": "easy",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0037",
+    "question": "I can be scrambled, fried, or boiled, but first you have to get past my shell. What am I?",
+    "answer": "Egg",
+    "hint": "A hen can lay me.",
+    "min_age": 5,
+    "activities": [
+      "bedtime",
+      "family-game"
+    ],
+    "topics": [
+      "food-and-drinks"
+    ],
+    "difficulty": "easy",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0038",
+    "question": "Bake my sliced fruit under a crust for dessert. I'm often seasoned with cinnamon. What am I?",
+    "answer": "Apple pie",
+    "hint": "Think of the fruit with seeds in its core that grows in orchards.",
+    "min_age": 5,
+    "activities": [
+      "bedtime",
+      "family-game"
+    ],
+    "topics": [
+      "food-and-drinks"
+    ],
+    "difficulty": "easy",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0039",
+    "question": "I start as milk. Stir me with a spoon and you might add fruit or granola. What am I?",
+    "answer": "Yogurt",
+    "hint": "I'm usually kept cold in a cup or tub.",
+    "min_age": 5,
+    "activities": [
+      "bedtime",
+      "family-game"
+    ],
+    "topics": [
+      "food-and-drinks"
+    ],
+    "difficulty": "easy",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0040",
+    "question": "I am cheese on top of sauce on top of dough. I often come in a square box. What am I?",
+    "answer": "Pizza",
+    "hint": "Pieces are often cut into triangles.",
+    "min_age": 5,
+    "activities": [
+      "bedtime",
+      "family-game",
+      "road-trip",
+      "esl"
+    ],
+    "topics": [
+      "food-and-drinks"
+    ],
+    "difficulty": "easy",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0041",
+    "question": "I grow under the soil and can be baked with my skin on or cut into fries. What am I?",
+    "answer": "Potato",
+    "hint": "My small dents are called eyes.",
+    "min_age": 5,
+    "activities": [
+      "bedtime",
+      "family-game",
+      "road-trip"
+    ],
+    "topics": [
+      "food-and-drinks"
+    ],
+    "difficulty": "easy",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0042",
+    "question": "I look like a tiny green tree, but you can eat my trunk and my top. What am I?",
+    "answer": "Broccoli",
+    "hint": "My green tops grow in little clusters.",
+    "min_age": 5,
+    "activities": [
+      "bedtime",
+      "classroom",
+      "family-game",
+      "road-trip"
+    ],
+    "topics": [
+      "food-and-drinks"
+    ],
+    "difficulty": "easy",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0043",
+    "question": "I have a zipper and straps. I ride on your back to school. What am I?",
+    "answer": "Backpack",
+    "hint": "I carry books and a lunchbox.",
+    "min_age": 5,
+    "activities": [
+      "bedtime",
+      "classroom",
+      "family-game",
+      "road-trip",
+      "esl"
+    ],
+    "topics": [
+      "everyday-objects",
+      "school"
+    ],
+    "difficulty": "easy",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0044",
+    "question": "I have teeth in a row and tidy your hair, but I never bite. What am I?",
+    "answer": "Comb",
+    "hint": "My teeth slide through tangles.",
+    "min_age": 5,
+    "activities": [
+      "bedtime",
+      "family-game",
+      "road-trip"
+    ],
+    "topics": [
+      "everyday-objects"
+    ],
+    "difficulty": "easy",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0045",
+    "question": "Push my button and I make a small circle of light wherever you point me. What am I?",
+    "answer": "Flashlight",
+    "hint": "You can carry me on a dark walk.",
+    "min_age": 5,
+    "activities": [
+      "bedtime",
+      "family-game",
+      "road-trip",
+      "camp"
+    ],
+    "topics": [
+      "everyday-objects"
+    ],
+    "difficulty": "easy",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0046",
+    "question": "I make your wet hands dry by getting wet myself. What am I?",
+    "answer": "Towel",
+    "hint": "I often hang beside a sink.",
+    "min_age": 5,
+    "activities": [
+      "bedtime",
+      "family-game",
+      "road-trip",
+      "esl"
+    ],
+    "topics": [
+      "everyday-objects",
+      "home"
+    ],
+    "difficulty": "easy",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0047",
+    "question": "I fold small, open above your head, and help keep the rain off. What am I?",
+    "answer": "Umbrella",
+    "hint": "I have a handle you hold while you walk.",
+    "min_age": 5,
+    "activities": [
+      "bedtime",
+      "family-game",
+      "road-trip",
+      "esl"
+    ],
+    "topics": [
+      "everyday-objects"
+    ],
+    "difficulty": "easy",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0048",
+    "question": "I have no ink and no words, but I can take pencil words away. What am I?",
+    "answer": "Eraser",
+    "hint": "Mistakes disappear when you rub me over them.",
+    "min_age": 5,
+    "activities": [
+      "bedtime",
+      "classroom",
+      "family-game"
+    ],
+    "topics": [
+      "everyday-objects",
+      "school"
+    ],
+    "difficulty": "easy",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0049",
+    "question": "I have a face and two hands. I hang on the wall and tell you when lunch starts. What am I?",
+    "answer": "Clock",
+    "hint": "One hand moves faster than the other.",
+    "min_age": 5,
+    "activities": [
+      "bedtime",
+      "classroom",
+      "family-game",
+      "road-trip",
+      "esl"
+    ],
+    "topics": [
+      "everyday-objects",
+      "time"
+    ],
+    "difficulty": "easy",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0050",
+    "question": "I show your face when you look at me, but you can't reach through to touch it. What am I?",
+    "answer": "Mirror",
+    "hint": "I reflect the light that reaches me.",
+    "min_age": 5,
+    "activities": [
+      "bedtime",
+      "family-game",
+      "road-trip",
+      "esl"
+    ],
+    "topics": [
+      "everyday-objects"
+    ],
+    "difficulty": "easy",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0051",
+    "question": "My head stays outside but my little metal teeth go inside a lock. What am I?",
+    "answer": "Key",
+    "hint": "You turn me to open a door.",
+    "min_age": 5,
+    "activities": [
+      "bedtime",
+      "classroom",
+      "family-game",
+      "road-trip"
+    ],
+    "topics": [
+      "everyday-objects"
+    ],
+    "difficulty": "easy",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0052",
+    "question": "I get shorter each time you sharpen me, and I leave a gray trail when you write. What am I?",
+    "answer": "Pencil",
+    "hint": "You can rub out the trail I make.",
+    "min_age": 5,
+    "activities": [
+      "bedtime",
+      "classroom",
+      "family-game",
+      "road-trip",
+      "esl"
+    ],
+    "topics": [
+      "everyday-objects",
+      "school"
+    ],
+    "difficulty": "easy",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0053",
+    "question": "I lie across the sky in a colored curve when sunshine meets raindrops. What am I?",
+    "answer": "Rainbow",
+    "hint": "Look for red on the outside of my arc.",
+    "min_age": 5,
+    "activities": [
+      "bedtime",
+      "classroom",
+      "family-game",
+      "road-trip",
+      "camp"
+    ],
+    "topics": [
+      "nature",
+      "weather"
+    ],
+    "difficulty": "easy",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0054",
+    "question": "I fall quietly from cold clouds and melt in your warm hand. I'm made of tiny crystals. What am I?",
+    "answer": "Snow",
+    "hint": "I can cover a yard in white.",
+    "min_age": 5,
+    "activities": [
+      "bedtime",
+      "classroom",
+      "family-game"
+    ],
+    "topics": [
+      "nature",
+      "weather"
+    ],
+    "difficulty": "easy",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0055",
+    "question": "I make a sound after lightning, even though it struck far away. What am I?",
+    "answer": "Thunder",
+    "hint": "It can sound like a rolling drum.",
+    "min_age": 5,
+    "activities": [
+      "bedtime",
+      "classroom",
+      "family-game",
+      "road-trip"
+    ],
+    "topics": [
+      "nature",
+      "weather"
+    ],
+    "difficulty": "easy",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0056",
+    "question": "I am water so cold that you can pick me up without a cup. What am I?",
+    "answer": "Ice",
+    "hint": "I turn back into liquid when warm.",
+    "min_age": 5,
+    "activities": [
+      "bedtime",
+      "classroom",
+      "family-game",
+      "road-trip"
+    ],
+    "topics": [
+      "nature"
+    ],
+    "difficulty": "easy",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0057",
+    "question": "I am moving water that runs downhill in a channel. Fish may travel along me. What am I?",
+    "answer": "River",
+    "hint": "I can flow into a lake or the sea.",
+    "min_age": 5,
+    "activities": [
+      "bedtime",
+      "classroom",
+      "family-game",
+      "road-trip"
+    ],
+    "topics": [
+      "nature"
+    ],
+    "difficulty": "easy",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0058",
+    "question": "I can bend trees and lift a kite, although you cannot see me. What am I?",
+    "answer": "Wind",
+    "hint": "You can feel the air moving past your face.",
+    "min_age": 5,
+    "activities": [
+      "bedtime",
+      "classroom",
+      "family-game"
+    ],
+    "topics": [
+      "nature",
+      "weather"
+    ],
+    "difficulty": "easy",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0059",
+    "question": "I hang low over the land like a cloud and make faraway things hard to see. What am I?",
+    "answer": "Fog",
+    "hint": "I can make the end of your street look pale and blurry.",
+    "min_age": 5,
+    "activities": [
+      "bedtime",
+      "classroom",
+      "family-game"
+    ],
+    "topics": [
+      "nature",
+      "weather"
+    ],
+    "difficulty": "easy",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0060",
+    "question": "I am tall like a mountain, but sometimes hot rock comes out of me. What am I?",
+    "answer": "Volcano",
+    "hint": "The hot rock is called lava after it comes out.",
+    "min_age": 5,
+    "activities": [
+      "bedtime",
+      "classroom",
+      "family-game",
+      "road-trip"
+    ],
+    "topics": [
+      "nature"
+    ],
+    "difficulty": "easy",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0061",
+    "question": "I have whiskers, swim in cold seas, and move awkwardly on land because I have flippers instead of legs. What am I?",
+    "answer": "Seal",
+    "hint": "You might see me resting on a slab of ice.",
+    "min_age": 7,
+    "activities": [
+      "bedtime",
+      "classroom",
+      "family-game",
+      "road-trip"
+    ],
+    "topics": [
+      "animals"
+    ],
+    "difficulty": "easy",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0062",
+    "question": "I stand on one leg and strain tiny food from shallow water with my bent bill. My feathers are pink. What am I?",
+    "answer": "Flamingo",
+    "hint": "The food I eat helps give me my color.",
+    "min_age": 7,
+    "activities": [
+      "bedtime",
+      "classroom",
+      "family-game",
+      "road-trip"
+    ],
+    "topics": [
+      "animals"
+    ],
+    "difficulty": "easy",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0063",
+    "question": "I'm a bird taller than many people. I cannot fly, but I can run on two strong legs. What am I?",
+    "answer": "Ostrich",
+    "hint": "My eggs are unusually large.",
+    "min_age": 7,
+    "activities": [
+      "bedtime",
+      "classroom",
+      "family-game",
+      "road-trip"
+    ],
+    "topics": [
+      "animals"
+    ],
+    "difficulty": "easy",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0064",
+    "question": "I'm a big cat with a striped coat and no mane. I can hunt in the water as well as on land. What am I?",
+    "answer": "Tiger",
+    "hint": "My stripes are dark against orange fur.",
+    "min_age": 7,
+    "activities": [
+      "bedtime",
+      "classroom",
+      "family-game",
+      "road-trip"
+    ],
+    "topics": [
+      "animals"
+    ],
+    "difficulty": "easy",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0065",
+    "question": "I can live in a hot desert with little water, but the lump on my back stores fat. What am I?",
+    "answer": "Camel",
+    "hint": "One kind of me has two humps.",
+    "min_age": 7,
+    "activities": [
+      "bedtime",
+      "classroom",
+      "family-game",
+      "road-trip"
+    ],
+    "topics": [
+      "animals"
+    ],
+    "difficulty": "easy",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0066",
+    "question": "I swim on my back and sometimes open a shellfish by banging it against a rock on my chest. What am I?",
+    "answer": "Sea otter",
+    "hint": "I have thick fur and may float near kelp.",
+    "min_age": 7,
+    "activities": [
+      "bedtime",
+      "classroom",
+      "family-game",
+      "road-trip"
+    ],
+    "topics": [
+      "animals",
+      "ocean"
+    ],
+    "difficulty": "easy",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0067",
+    "question": "I'm made by freezing a sweet liquid around a stick. My shape disappears if you leave me in the sun. What am I?",
+    "answer": "Ice pop",
+    "hint": "You normally hold me by the wood.",
+    "min_age": 7,
+    "activities": [
+      "family-game",
+      "road-trip"
+    ],
+    "topics": [
+      "food-and-drinks"
+    ],
+    "difficulty": "easy",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0068",
+    "question": "I'm full of tiny holes, yet I hold soup better after a dip in it. You can toast me. What am I?",
+    "answer": "Bread",
+    "hint": "Yeast can make bubbles in my dough.",
+    "min_age": 7,
+    "activities": [
+      "brain-break"
+    ],
+    "topics": [
+      "food-and-drinks"
+    ],
+    "difficulty": "easy",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0069",
+    "question": "Roast and grind me, and I help turn milk and sugar into a sweet brown bar. I grow in pods on a tree. What am I?",
+    "answer": "Cocoa bean",
+    "hint": "I'm the main flavor in chocolate.",
+    "min_age": 7,
+    "activities": [
+      "brain-break"
+    ],
+    "topics": [
+      "food-and-drinks"
+    ],
+    "difficulty": "easy",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0070",
+    "question": "Cut me open and you find little cups of red juice around my seeds. My tough skin has a crown shape at one end. What am I?",
+    "answer": "Pomegranate",
+    "hint": "The seeds and their juicy coatings are the part people eat.",
+    "min_age": 7,
+    "activities": [
+      "brain-break"
+    ],
+    "topics": [
+      "food-and-drinks"
+    ],
+    "difficulty": "easy",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0071",
+    "question": "Heat me in a pan and spread me flat. Bubbles often tell you when to flip me. What am I?",
+    "answer": "Pancake",
+    "hint": "People often stack me and pour syrup on top.",
+    "min_age": 7,
+    "activities": [
+      "brain-break",
+      "family-game"
+    ],
+    "topics": [
+      "food-and-drinks"
+    ],
+    "difficulty": "easy",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0072",
+    "question": "I look like a nut and even have nut in my name, but my pods ripen under the ground. What am I?",
+    "answer": "Peanut",
+    "hint": "I'm often ground into a spread for sandwiches.",
+    "min_age": 7,
+    "activities": [
+      "family-game",
+      "road-trip"
+    ],
+    "topics": [
+      "food-and-drinks"
+    ],
+    "difficulty": "easy",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0073",
+    "question": "My metal teeth work in pairs. A slider joins them when it goes one way and splits them when it goes the other. What am I?",
+    "answer": "Zipper",
+    "hint": "Check the front of a jacket.",
+    "min_age": 7,
+    "activities": [
+      "brain-break"
+    ],
+    "topics": [
+      "everyday-objects"
+    ],
+    "difficulty": "easy",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0074",
+    "question": "I unroll from a stiff ring and hold two pieces of paper together. My sticky side works without being wet. What am I?",
+    "answer": "Roll of tape",
+    "hint": "Pull a short strip from my edge and cut it off.",
+    "min_age": 7,
+    "activities": [
+      "brain-break"
+    ],
+    "topics": [
+      "everyday-objects"
+    ],
+    "difficulty": "easy",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0075",
+    "question": "My paper leaves are all numbered, but I show days ahead instead of telling a story. What am I?",
+    "answer": "Calendar",
+    "hint": "I help you find the day of the week for a birthday.",
+    "min_age": 7,
+    "activities": [
+      "brain-break"
+    ],
+    "topics": [
+      "everyday-objects",
+      "time"
+    ],
+    "difficulty": "easy",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0076",
+    "question": "One squeeze joins papers, and a tiny metal piece stays behind to hold them. What am I?",
+    "answer": "Stapler",
+    "hint": "My refill comes in a row of little metal pieces.",
+    "min_age": 7,
+    "activities": [
+      "brain-break"
+    ],
+    "topics": [
+      "everyday-objects"
+    ],
+    "difficulty": "easy",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0077",
+    "question": "Turn me on and I can swallow dust through a long hose. What am I?",
+    "answer": "Vacuum cleaner",
+    "hint": "I collect dirt in a bag or bin.",
+    "min_age": 7,
+    "activities": [
+      "brain-break"
+    ],
+    "topics": [
+      "everyday-objects",
+      "home"
+    ],
+    "difficulty": "easy",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0078",
+    "question": "Push me down into a bottle neck. I can keep the drink in even if the bottle tips over. I'm made from tree bark. What am I?",
+    "answer": "Cork",
+    "hint": "You may need a spiral tool to pull me out.",
+    "min_age": 7,
+    "activities": [
+      "brain-break"
+    ],
+    "topics": [
+      "everyday-objects"
+    ],
+    "difficulty": "easy",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0079",
+    "question": "I have two lenses but take no pictures. I make distant birds look close. What am I?",
+    "answer": "Binoculars",
+    "hint": "Hold one eyepiece up to each eye.",
+    "min_age": 7,
+    "activities": [
+      "family-game",
+      "road-trip"
+    ],
+    "topics": [
+      "everyday-objects"
+    ],
+    "difficulty": "easy",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0080",
+    "question": "The harder you blow into me, the bigger I get. Tie my neck to keep me that way. What am I?",
+    "answer": "Balloon",
+    "hint": "I may burst if you stretch my rubber too far.",
+    "min_age": 7,
+    "activities": [
+      "family-game",
+      "road-trip"
+    ],
+    "topics": [
+      "everyday-objects"
+    ],
+    "difficulty": "easy",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0081",
+    "question": "I have a metal hook and shoulders but no head. I keep clothes off the floor. What am I?",
+    "answer": "Clothes hanger",
+    "hint": "I hang from a bar inside a closet.",
+    "min_age": 7,
+    "activities": [
+      "brain-break"
+    ],
+    "topics": [
+      "everyday-objects",
+      "home"
+    ],
+    "difficulty": "easy",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0082",
+    "question": "One drop joins another on cool grass overnight, even when no rain falls. What are these drops called?",
+    "answer": "Dew",
+    "hint": "Water vapor can turn to liquid on a cold surface.",
+    "min_age": 7,
+    "activities": [
+      "bedtime",
+      "classroom"
+    ],
+    "topics": [
+      "nature"
+    ],
+    "difficulty": "easy",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0083",
+    "question": "I can carve a pool into rock even though my water keeps moving downstream. You may hear me before you see me. What am I?",
+    "answer": "Waterfall",
+    "hint": "Look where a river drops over a high edge.",
+    "min_age": 7,
+    "activities": [
+      "classroom"
+    ],
+    "topics": [
+      "nature"
+    ],
+    "difficulty": "easy",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0084",
+    "question": "I look like a drop of water from a cave ceiling, but I harden and get longer downward over many years. What am I?",
+    "answer": "Stalactite",
+    "hint": "Minerals are left behind when water drips.",
+    "min_age": 7,
+    "activities": [
+      "classroom"
+    ],
+    "topics": [
+      "nature",
+      "science"
+    ],
+    "difficulty": "easy",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0085",
+    "question": "I can help a plant travel even though it has no legs. My fluff carries me away from a dandelion. What am I?",
+    "answer": "Dandelion seed",
+    "hint": "I can ride the wind and grow when I land.",
+    "min_age": 7,
+    "activities": [
+      "classroom"
+    ],
+    "topics": [
+      "nature"
+    ],
+    "difficulty": "easy",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0086",
+    "question": "I'm made of many grains, can move without legs, and sometimes pile up into a hill in a desert. What am I?",
+    "answer": "Sand",
+    "hint": "Wind can move my grains one at a time.",
+    "min_age": 7,
+    "activities": [
+      "classroom",
+      "family-game",
+      "road-trip",
+      "camp"
+    ],
+    "topics": [
+      "nature"
+    ],
+    "difficulty": "easy",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0087",
+    "question": "I grow where wet rock stays shady and make a soft green carpet without making flowers. What am I?",
+    "answer": "Moss",
+    "hint": "You may see me on old stone walls and tree trunks.",
+    "min_age": 7,
+    "activities": [
+      "bedtime",
+      "classroom",
+      "family-game",
+      "road-trip",
+      "camp"
+    ],
+    "topics": [
+      "nature"
+    ],
+    "difficulty": "easy",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0088",
+    "question": "Three tables have four legs each. One more table has three legs. How many table legs are there altogether?",
+    "answer": "15",
+    "hint": "Find the total for the matching tables first.",
+    "min_age": 7,
+    "activities": [
+      "classroom"
+    ],
+    "topics": [
+      "math-and-numbers"
+    ],
+    "difficulty": "medium",
+    "riddle_type": "math",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0089",
+    "question": "There are 18 strawberries. You eat two and share the rest equally with three friends. How many does each of the four people get in the share?",
+    "answer": "4",
+    "hint": "Subtract before you divide.",
+    "min_age": 7,
+    "activities": [
+      "classroom"
+    ],
+    "topics": [
+      "math-and-numbers"
+    ],
+    "difficulty": "medium",
+    "riddle_type": "math",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0090",
+    "question": "I am a two-digit number. Both digits match and together they add to 12. What number am I?",
+    "answer": "66",
+    "hint": "Split 12 into two equal parts.",
+    "min_age": 7,
+    "activities": [
+      "classroom"
+    ],
+    "topics": [
+      "math-and-numbers"
+    ],
+    "difficulty": "medium",
+    "riddle_type": "math",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0091",
+    "question": "Two coins are worth 30 cents together. One is a quarter. What's the value of the other coin?",
+    "answer": "5 cents",
+    "hint": "A quarter is worth 25 cents.",
+    "min_age": 7,
+    "activities": [
+      "classroom"
+    ],
+    "topics": [
+      "math-and-numbers"
+    ],
+    "difficulty": "medium",
+    "riddle_type": "math",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0092",
+    "question": "A clock shows 2:45. How many minutes until it shows 3:10?",
+    "answer": "25 minutes",
+    "hint": "Count to three o'clock, then count on.",
+    "min_age": 7,
+    "activities": [
+      "classroom"
+    ],
+    "topics": [
+      "math-and-numbers"
+    ],
+    "difficulty": "medium",
+    "riddle_type": "math",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0093",
+    "question": "A drawer holds at least three socks, each either red or blue. How many must you pull out in the dark to guarantee two of the same color?",
+    "answer": "3",
+    "hint": "Imagine the first two are different.",
+    "min_age": 7,
+    "activities": [
+      "classroom"
+    ],
+    "topics": [
+      "math-and-numbers"
+    ],
+    "difficulty": "medium",
+    "riddle_type": "logic",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0094",
+    "question": "The first bead is yellow, the next two are blue, and that pattern repeats. What color is bead number 8?",
+    "answer": "Blue",
+    "hint": "Circle groups of three in your mind.",
+    "min_age": 7,
+    "activities": [
+      "classroom"
+    ],
+    "topics": [
+      "math-and-numbers"
+    ],
+    "difficulty": "medium",
+    "riddle_type": "sequence-and-patterns",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0095",
+    "question": "One dog has four paws. In a room of dogs and people there are no shoes, just 10 feet or paws. If there are two dogs, how many people are there?",
+    "answer": "1",
+    "hint": "Count the dogs' paws first.",
+    "min_age": 7,
+    "activities": [
+      "classroom"
+    ],
+    "topics": [
+      "math-and-numbers"
+    ],
+    "difficulty": "medium",
+    "riddle_type": "math",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0096",
+    "question": "What is in the middle of March when you spell it out?",
+    "answer": "The letter R",
+    "hint": "Count letters instead of looking at a calendar.",
+    "min_age": 7,
+    "activities": [
+      "brain-break"
+    ],
+    "topics": [
+      "general"
+    ],
+    "difficulty": "medium",
+    "riddle_type": "wordplay",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0097",
+    "question": "I sound exactly like the letter T but you can pour me from a pot. What am I?",
+    "answer": "Tea",
+    "hint": "You can brew me with dried leaves.",
+    "min_age": 7,
+    "activities": [
+      "icebreaker"
+    ],
+    "topics": [
+      "general"
+    ],
+    "difficulty": "medium",
+    "riddle_type": "wordplay",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0098",
+    "question": "I wore a green coat all summer. When colder weather comes I lose it, but my bare branches are still there. What kind of tree am I?",
+    "answer": "Deciduous tree",
+    "hint": "Think of a maple in winter.",
+    "min_age": 7,
+    "activities": [
+      "classroom",
+      "family-game"
+    ],
+    "topics": [
+      "nature"
+    ],
+    "difficulty": "medium",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0099",
+    "question": "One click gives me a red tip. Another gives me a blue tip. I fit in one hand and never have to be dipped in ink. What am I?",
+    "answer": "Multicolor pen",
+    "hint": "One barrel holds several ink refills.",
+    "min_age": 7,
+    "activities": [
+      "brain-break"
+    ],
+    "topics": [
+      "everyday-objects"
+    ],
+    "difficulty": "easy",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0100",
+    "question": "I dissolve in soup and disappear from sight, but I make the soup taste more like seawater. If the water evaporates, my crystals remain. What am I?",
+    "answer": "Salt",
+    "hint": "Cooks often keep me in a shaker.",
+    "min_age": 7,
+    "activities": [
+      "brain-break",
+      "family-game"
+    ],
+    "topics": [
+      "food-and-drinks"
+    ],
+    "difficulty": "easy",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0101",
+    "question": "I can hang in the air while drinking from a flower. My wings move so fast that they blur. What am I?",
+    "answer": "Hummingbird",
+    "hint": "My long bill reaches nectar.",
+    "min_age": 10,
+    "activities": [
+      "classroom",
+      "family-game",
+      "road-trip"
+    ],
+    "topics": [
+      "animals"
+    ],
+    "difficulty": "easy",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0102",
+    "question": "I use a beard to hold on to rocks and can close both halves of my shell. What am I?",
+    "answer": "Mussel",
+    "hint": "The tough threads I make help resist waves.",
+    "min_age": 10,
+    "activities": [
+      "classroom",
+      "family-game",
+      "road-trip"
+    ],
+    "topics": [
+      "animals",
+      "ocean"
+    ],
+    "difficulty": "easy",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0103",
+    "question": "I'm named for a part of a tree, and I avoid predators by holding still and looking like that part. What am I?",
+    "answer": "Stick insect",
+    "hint": "My narrow body is shaped like a twig.",
+    "min_age": 10,
+    "activities": [
+      "classroom",
+      "family-game",
+      "road-trip"
+    ],
+    "topics": [
+      "animals"
+    ],
+    "difficulty": "easy",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0104",
+    "question": "I am a hill of frozen water that broke off from land. Most of my bulk is out of sight. What am I?",
+    "answer": "Iceberg",
+    "hint": "Think of a piece of glacier floating at sea.",
+    "min_age": 10,
+    "activities": [
+      "classroom",
+      "family-game",
+      "road-trip",
+      "camp"
+    ],
+    "topics": [
+      "nature",
+      "ocean"
+    ],
+    "difficulty": "easy",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0105",
+    "question": "I have no voice until you lend me yours. I give it back once or several times, depending on the space. What am I?",
+    "answer": "Echo",
+    "hint": "Sound can bounce from a cliff.",
+    "min_age": 10,
+    "activities": [
+      "bedtime",
+      "classroom",
+      "family-game",
+      "road-trip",
+      "camp"
+    ],
+    "topics": [
+      "science"
+    ],
+    "difficulty": "easy",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0106",
+    "question": "I can pick up a paper clip across a tiny gap, but plain paper ignores me. Turn me around and I may push another like me away. What am I?",
+    "answer": "Magnet",
+    "hint": "The two ends have different poles.",
+    "min_age": 10,
+    "activities": [
+      "classroom"
+    ],
+    "topics": [
+      "science",
+      "everyday-objects"
+    ],
+    "difficulty": "easy",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0107",
+    "question": "I'm a dark shape with no paint. I grow when a low sun shines past you. What am I?",
+    "answer": "Shadow",
+    "hint": "You stand between me and the light.",
+    "min_age": 10,
+    "activities": [
+      "bedtime",
+      "classroom",
+      "family-game",
+      "road-trip"
+    ],
+    "topics": [
+      "science"
+    ],
+    "difficulty": "easy",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0108",
+    "question": "I begin as juice. Freezing and stirring me makes a scoopable dessert without the need for cream. What am I?",
+    "answer": "Fruit sorbet",
+    "hint": "An icy raspberry dessert is one example.",
+    "min_age": 10,
+    "activities": [
+      "brain-break"
+    ],
+    "topics": [
+      "food-and-drinks"
+    ],
+    "difficulty": "easy",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0109",
+    "question": "I am the coat on an ear of a crop. Peel off my leafy layers and rows of yellow kernels appear. What am I?",
+    "answer": "Corn husk",
+    "hint": "Some cooks fold me around tamale dough before steaming it.",
+    "min_age": 10,
+    "activities": [
+      "classroom"
+    ],
+    "topics": [
+      "food-and-drinks"
+    ],
+    "difficulty": "easy",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0110",
+    "question": "I make you cry when cut, and my rings are layers of the same vegetable. What am I?",
+    "answer": "Onion",
+    "hint": "The tears start even before you taste me.",
+    "min_age": 10,
+    "activities": [
+      "brain-break"
+    ],
+    "topics": [
+      "food-and-drinks"
+    ],
+    "difficulty": "easy",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0111",
+    "question": "I let people see around a corner without moving their eyes around it. Inside me two mirrors pass an image along. What am I?",
+    "answer": "Periscope",
+    "hint": "A submarine can use me to see above water.",
+    "min_age": 10,
+    "activities": [
+      "brain-break"
+    ],
+    "topics": [
+      "everyday-objects"
+    ],
+    "difficulty": "easy",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0112",
+    "question": "I lose my top as I work, leave no letters, and need a tiny flame to start my job. What am I?",
+    "answer": "Candle",
+    "hint": "A wick runs through my wax.",
+    "min_age": 10,
+    "activities": [
+      "family-game",
+      "road-trip"
+    ],
+    "topics": [
+      "everyday-objects"
+    ],
+    "difficulty": "easy",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0113",
+    "question": "I get filled by being squeezed first, and I can water a seedling a drop at a time. What am I?",
+    "answer": "Dropper",
+    "hint": "Releasing a rubber bulb draws water up.",
+    "min_age": 10,
+    "activities": [
+      "brain-break"
+    ],
+    "topics": [
+      "everyday-objects"
+    ],
+    "difficulty": "easy",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0114",
+    "question": "My markings stay the same whether I am rolled up or pulled straight. I measure something round without flattening it. What am I?",
+    "answer": "Flexible measuring tape",
+    "hint": "A tailor might wrap me around a waist.",
+    "min_age": 10,
+    "activities": [
+      "brain-break"
+    ],
+    "topics": [
+      "everyday-objects"
+    ],
+    "difficulty": "easy",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0115",
+    "question": "I can keep soup warm without heating it. There is almost no air between my two walls. What am I?",
+    "answer": "Vacuum flask",
+    "hint": "I do my job by slowing heat transfer.",
+    "min_age": 10,
+    "activities": [
+      "brain-break"
+    ],
+    "topics": [
+      "everyday-objects",
+      "science"
+    ],
+    "difficulty": "easy",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0116",
+    "question": "Nia, Bo and Cal are the only runners in a race. Nia finishes ahead of Bo. Cal finishes behind Nia but ahead of Bo. Who finishes second?",
+    "answer": "Cal",
+    "hint": "Place the two runners who beat Bo first.",
+    "min_age": 10,
+    "activities": [
+      "classroom"
+    ],
+    "topics": [
+      "sports"
+    ],
+    "difficulty": "medium",
+    "riddle_type": "logic",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0117",
+    "question": "A lift starts on floor 2. It goes up twice as many floors as it later goes down. It ends at floor 7. How many floors did it go up?",
+    "answer": "10",
+    "hint": "The net gain equals the number of floors it went down.",
+    "min_age": 10,
+    "activities": [
+      "classroom"
+    ],
+    "topics": [
+      "math-and-numbers"
+    ],
+    "difficulty": "medium",
+    "riddle_type": "math",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0118",
+    "question": "I am under 40. Counting objects in groups of four leaves one left over, but groups of six leave three. What is the largest I could be?",
+    "answer": "33",
+    "hint": "Start with the largest number below 40 that leaves one when divided by four.",
+    "min_age": 10,
+    "activities": [
+      "classroom"
+    ],
+    "topics": [
+      "math-and-numbers"
+    ],
+    "difficulty": "medium",
+    "riddle_type": "math",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0119",
+    "question": "The first bus leaves at 9:00 and then one leaves every eight minutes. How many depart from 9:00 through 9:30 inclusive?",
+    "answer": "4",
+    "hint": "Include the bus that leaves at the start.",
+    "min_age": 10,
+    "activities": [
+      "classroom"
+    ],
+    "topics": [
+      "math-and-numbers",
+      "transportation"
+    ],
+    "difficulty": "medium",
+    "riddle_type": "math",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0120",
+    "question": "A square garden needs one post at each corner and one halfway along each side. How many posts does it need?",
+    "answer": "8",
+    "hint": "Each corner belongs to two sides but only needs one post.",
+    "min_age": 10,
+    "activities": [
+      "classroom"
+    ],
+    "topics": [
+      "math-and-numbers"
+    ],
+    "difficulty": "medium",
+    "riddle_type": "math",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0121",
+    "question": "My tens digit is three times my ones digit. My digits add to eight. What two-digit number am I?",
+    "answer": "62",
+    "hint": "The digit sum represents four copies of the smaller digit.",
+    "min_age": 10,
+    "activities": [
+      "classroom"
+    ],
+    "topics": [
+      "math-and-numbers"
+    ],
+    "difficulty": "medium",
+    "riddle_type": "math",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0122",
+    "question": "Red and green apples cost the same. A bag of five costs 15 coins. How much more do two bags cost than six loose apples at that same price per apple?",
+    "answer": "12 coins",
+    "hint": "Compare the number of apples before comparing prices.",
+    "min_age": 10,
+    "activities": [
+      "classroom"
+    ],
+    "topics": [
+      "math-and-numbers"
+    ],
+    "difficulty": "medium",
+    "riddle_type": "math",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0123",
+    "question": "Starting at 2, each jump is one bigger than the jump before it. The next terms are 4, 7, and 11. What comes next?",
+    "answer": "16",
+    "hint": "Work out the three jumps already taken.",
+    "min_age": 10,
+    "activities": [
+      "classroom"
+    ],
+    "topics": [
+      "math-and-numbers"
+    ],
+    "difficulty": "medium",
+    "riddle_type": "sequence-and-patterns",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0124",
+    "question": "A caterpillar climbs three centimeters each morning and slips back one each night. It stops when it reaches the top of a seven-centimeter stick. Which morning does it reach the top?",
+    "answer": "Third morning",
+    "hint": "It does not slide on the day it reaches the top.",
+    "min_age": 10,
+    "activities": [
+      "classroom"
+    ],
+    "topics": [
+      "math-and-numbers"
+    ],
+    "difficulty": "medium",
+    "riddle_type": "math",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0125",
+    "question": "Two square tiles with sides of length one meet along one full edge. How many unit edges are around their outside?",
+    "answer": "6",
+    "hint": "The touching edges are inside the new shape.",
+    "min_age": 10,
+    "activities": [
+      "classroom"
+    ],
+    "topics": [
+      "math-and-numbers"
+    ],
+    "difficulty": "medium",
+    "riddle_type": "math",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0126",
+    "question": "Four children share a cake. Liv eats half, and the other three get equal shares of what remains. What fraction of the whole does each of those three get?",
+    "answer": "One sixth",
+    "hint": "Divide the remaining half into three parts.",
+    "min_age": 10,
+    "activities": [
+      "classroom"
+    ],
+    "topics": [
+      "math-and-numbers"
+    ],
+    "difficulty": "medium",
+    "riddle_type": "math",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0127",
+    "question": "My name has three letters, but it sounds like just one of them. I help you see. What am I?",
+    "answer": "Eye",
+    "hint": "Say the name of a vowel out loud.",
+    "min_age": 10,
+    "activities": [
+      "icebreaker",
+      "party"
+    ],
+    "topics": [
+      "human-body"
+    ],
+    "difficulty": "medium",
+    "riddle_type": "wordplay",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0128",
+    "question": "What single letter can you put before RAIN to make something you can ride?",
+    "answer": "T",
+    "hint": "The new word travels on tracks.",
+    "min_age": 10,
+    "activities": [
+      "icebreaker",
+      "party"
+    ],
+    "topics": [
+      "transportation"
+    ],
+    "difficulty": "medium",
+    "riddle_type": "wordplay",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0129",
+    "question": "Which five-letter number word becomes a label for numbers divisible by two if you remove its first letter?",
+    "answer": "Seven",
+    "hint": "Say the numbers from one to ten and check their spellings.",
+    "min_age": 10,
+    "activities": [
+      "brain-break"
+    ],
+    "topics": [
+      "general"
+    ],
+    "difficulty": "medium",
+    "riddle_type": "logic",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0130",
+    "question": "Lee points to a family photo and says, “That child's mother is my only sister.” How is Lee related to the child?",
+    "answer": "The child's aunt or uncle",
+    "hint": "Lee is a sibling of one of the child's parents.",
+    "min_age": 10,
+    "activities": [
+      "brain-break"
+    ],
+    "topics": [
+      "general"
+    ],
+    "difficulty": "medium",
+    "riddle_type": "logic",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0131",
+    "question": "Ava is on a path, facing west, with a bell one step due south of her. Is the bell to Ava’s left or right?",
+    "answer": "Left",
+    "hint": "Ava faces west. Imagine looking at a compass from that direction.",
+    "min_age": 10,
+    "activities": [
+      "brain-break"
+    ],
+    "topics": [
+      "geography"
+    ],
+    "difficulty": "medium",
+    "riddle_type": "logic",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0132",
+    "question": "I hold a whole chapter before it has been written, even though I contain liquid and no paper. What replaceable part am I?",
+    "answer": "Ink cartridge",
+    "hint": "My contents flow through a pen as you write.",
+    "min_age": 10,
+    "activities": [
+      "brain-break"
+    ],
+    "topics": [
+      "everyday-objects"
+    ],
+    "difficulty": "medium",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0133",
+    "question": "One sibling was born on Friday and another on Monday, three days apart. Both births took place in the same hospital. How could one father have two newborns that week?",
+    "answer": "The babies could have different mothers",
+    "hint": "The hospital has many patients giving birth.",
+    "min_age": 10,
+    "activities": [
+      "brain-break"
+    ],
+    "topics": [
+      "general"
+    ],
+    "difficulty": "medium",
+    "riddle_type": "lateral-thinking",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0134",
+    "question": "I can sit at the end of a sentence or tell you a game has three separate chunks of playing time. What word am I?",
+    "answer": "Period",
+    "hint": "Think of a hockey game and a full stop.",
+    "min_age": 10,
+    "activities": [
+      "brain-break"
+    ],
+    "topics": [
+      "sports"
+    ],
+    "difficulty": "medium",
+    "riddle_type": "wordplay",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0135",
+    "question": "Why is a falling book loud in a silent library even though nobody breaks the rule against talking?",
+    "answer": "The book makes the sound",
+    "hint": "The rule applies only to the noise people make with their voices.",
+    "min_age": 10,
+    "activities": [
+      "brain-break"
+    ],
+    "topics": [
+      "school"
+    ],
+    "difficulty": "medium",
+    "riddle_type": "trick-question",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0136",
+    "question": "A locker PIN has three distinct digits. It reads as a number between 400 and 500. Its last digit is twice its middle digit and the digits sum to 13. What is it?",
+    "answer": "436",
+    "hint": "After taking away four, split the rest of the digit sum into three equal parts.",
+    "min_age": 13,
+    "activities": [
+      "work"
+    ],
+    "topics": [
+      "math-and-numbers"
+    ],
+    "difficulty": "medium",
+    "riddle_type": "math",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0137",
+    "question": "You mow half a lawn in 20 minutes. A friend working alone would mow that same half in 30 minutes. How many minutes to mow the half together at the same rates?",
+    "answer": "12 minutes",
+    "hint": "In 60 minutes you could cover three such halves and your friend could cover two.",
+    "min_age": 13,
+    "activities": [
+      "work"
+    ],
+    "topics": [
+      "math-and-numbers"
+    ],
+    "difficulty": "hard",
+    "riddle_type": "math",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0138",
+    "question": "A podcast goes up in length by one quarter and then goes down by one fifth of its new length. How long is it compared with the start?",
+    "answer": "The same length",
+    "hint": "Try starting with 20 minutes.",
+    "min_age": 13,
+    "activities": [
+      "work"
+    ],
+    "topics": [
+      "math-and-numbers"
+    ],
+    "difficulty": "medium",
+    "riddle_type": "math",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0139",
+    "question": "Add me to myself and then multiply by me. You get 18. What positive whole number am I?",
+    "answer": "3",
+    "hint": "The calculation is twice a square.",
+    "min_age": 13,
+    "activities": [
+      "work"
+    ],
+    "topics": [
+      "math-and-numbers"
+    ],
+    "difficulty": "hard",
+    "riddle_type": "math",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0140",
+    "question": "A cube is painted on the outside and cut into 27 equal small cubes. How many small cubes have paint on exactly one face?",
+    "answer": "6",
+    "hint": "Consider the center of each original face.",
+    "min_age": 13,
+    "activities": [
+      "work"
+    ],
+    "topics": [
+      "math-and-numbers"
+    ],
+    "difficulty": "medium",
+    "riddle_type": "math",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0141",
+    "question": "Two positive whole numbers add to 20 and multiply to 96. What are they?",
+    "answer": "8 and 12",
+    "hint": "Try pairs equally spaced from ten.",
+    "min_age": 13,
+    "activities": [
+      "work"
+    ],
+    "topics": [
+      "math-and-numbers"
+    ],
+    "difficulty": "medium",
+    "riddle_type": "math",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0142",
+    "question": "The average of four whole-number scores is 12. After a fifth score, the average is 14. What was the fifth score?",
+    "answer": "22",
+    "hint": "Compare the total before and after.",
+    "min_age": 13,
+    "activities": [
+      "work"
+    ],
+    "topics": [
+      "math-and-numbers"
+    ],
+    "difficulty": "medium",
+    "riddle_type": "math",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0143",
+    "question": "A wheel turns 90 degrees clockwise, then 180 degrees counterclockwise, then 270 degrees clockwise. How far from its starting orientation is it now?",
+    "answer": "Half a turn",
+    "hint": "Subtract the counterclockwise turn and simplify.",
+    "min_age": 13,
+    "activities": [
+      "work",
+      "brain-break",
+      "family-game"
+    ],
+    "topics": [
+      "math-and-numbers"
+    ],
+    "difficulty": "medium",
+    "riddle_type": "logic",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0144",
+    "question": "You toss a fair coin twice. Knowing at least one toss was heads, what's the chance that both were heads?",
+    "answer": "One third",
+    "hint": "List the equally likely ordered results still possible.",
+    "min_age": 13,
+    "activities": [
+      "work"
+    ],
+    "topics": [
+      "math-and-numbers"
+    ],
+    "difficulty": "hard",
+    "riddle_type": "math",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0145",
+    "question": "A positive whole number leaves remainder 2 when divided by 5 and remainder 3 when divided by 7. What's the smallest such number?",
+    "answer": "17",
+    "hint": "List 2, 7, 12 and continue until the second condition works.",
+    "min_age": 13,
+    "activities": [
+      "work"
+    ],
+    "topics": [
+      "math-and-numbers"
+    ],
+    "difficulty": "medium",
+    "riddle_type": "math",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0146",
+    "question": "Kira, Lian and Mo each take a different one of three drinks: tea, water and juice. Mo did not take tea. Lian took neither water nor juice. Kira did not take juice. Who took water?",
+    "answer": "Kira",
+    "hint": "Start with the person whose drink can be fixed from one clue.",
+    "min_age": 13,
+    "activities": [
+      "work",
+      "brain-break",
+      "family-game"
+    ],
+    "topics": [
+      "general"
+    ],
+    "difficulty": "medium",
+    "riddle_type": "logic",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0147",
+    "question": "Three boxes contain only mints, only gummies, and a mix of both, one box of each kind. The labels Mints, Gummies and Both are all wrong. Which box should you sample to infer all the correct labels from one sweet?",
+    "answer": "Both",
+    "hint": "The wrong mixed label guarantees a box with only one kind.",
+    "min_age": 13,
+    "activities": [
+      "work",
+      "brain-break",
+      "family-game"
+    ],
+    "topics": [
+      "general"
+    ],
+    "difficulty": "medium",
+    "riddle_type": "logic",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0148",
+    "question": "You remove a single leaf from an ordinary book. Could its front and back have page numbers 42 and 44?",
+    "answer": "No. The two page numbers must be consecutive.",
+    "hint": "Consecutive numbered pages are printed on opposite sides of a leaf.",
+    "min_age": 13,
+    "activities": [
+      "work",
+      "brain-break",
+      "family-game"
+    ],
+    "topics": [
+      "general"
+    ],
+    "difficulty": "medium",
+    "riddle_type": "logic",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0149",
+    "question": "A password is the answer to this clue. Rearrange LISTEN into another word meaning without sound. What is the password?",
+    "answer": "SILENT",
+    "hint": "Keep all six letters, including the T.",
+    "min_age": 13,
+    "activities": [
+      "work",
+      "brain-break",
+      "family-game"
+    ],
+    "topics": [
+      "general"
+    ],
+    "difficulty": "medium",
+    "riddle_type": "wordplay",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0150",
+    "question": "What three-letter word can name a container with a lid or mean to fight with padded gloves?",
+    "answer": "Box",
+    "hint": "A mover might use the noun when packing.",
+    "min_age": 13,
+    "activities": [
+      "work",
+      "brain-break",
+      "family-game",
+      "icebreaker",
+      "party"
+    ],
+    "topics": [
+      "general"
+    ],
+    "difficulty": "medium",
+    "riddle_type": "wordplay",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0151",
+    "question": "My three-letter name can mean a beam of light, but I have a flat body and swim in the sea. What am I?",
+    "answer": "Ray",
+    "hint": "My body is flat and my fins look like wings.",
+    "min_age": 13,
+    "activities": [
+      "brain-break"
+    ],
+    "topics": [
+      "animals"
+    ],
+    "difficulty": "medium",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0152",
+    "question": "What body part can be rearranged to spell ARE?",
+    "answer": "Ear",
+    "hint": "It helps you hear.",
+    "min_age": 13,
+    "activities": [
+      "work",
+      "brain-break",
+      "family-game",
+      "party"
+    ],
+    "topics": [
+      "human-body"
+    ],
+    "difficulty": "medium",
+    "riddle_type": "wordplay",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0153",
+    "question": "What four-letter word for something worn on a foot changes into a word that means to drive away when its last letter is replaced with O?",
+    "answer": "Shoe",
+    "hint": "People say the new word while waving a bird off a porch.",
+    "min_age": 13,
+    "activities": [
+      "work",
+      "brain-break",
+      "family-game",
+      "party"
+    ],
+    "topics": [
+      "everyday-objects"
+    ],
+    "difficulty": "medium",
+    "riddle_type": "wordplay",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0154",
+    "question": "What four-letter word can mean to lean to one side or an inventory written on paper?",
+    "answer": "List",
+    "hint": "A ship can do the first, and a shopper can carry the second.",
+    "min_age": 13,
+    "activities": [
+      "work",
+      "brain-break",
+      "family-game",
+      "party"
+    ],
+    "topics": [
+      "general"
+    ],
+    "difficulty": "medium",
+    "riddle_type": "wordplay",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0155",
+    "question": "A test chamber with air inside holds a ringing bell. As the air is pumped out, the bell is still moving just as before. Why does the ringing fade for a listener who can only hear sound traveling through the chamber's air?",
+    "answer": "Sound needs matter to travel through",
+    "hint": "What needs to bump into neighboring particles for the sound to move?",
+    "min_age": 13,
+    "activities": [
+      "brain-break"
+    ],
+    "topics": [
+      "science"
+    ],
+    "difficulty": "medium",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0156",
+    "question": "An astronomer can still see a distant star even after it has stopped emitting light. How is that possible?",
+    "answer": "Light takes time to reach us",
+    "hint": "Imagine the star turning off after some of its light has already left.",
+    "min_age": 13,
+    "activities": [
+      "brain-break"
+    ],
+    "topics": [
+      "science",
+      "space"
+    ],
+    "difficulty": "medium",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0157",
+    "question": "I measure the push of the air without going outside. My needle can help you forecast weather. What am I?",
+    "answer": "Barometer",
+    "hint": "I respond to atmospheric pressure.",
+    "min_age": 13,
+    "activities": [
+      "brain-break"
+    ],
+    "topics": [
+      "everyday-objects",
+      "science",
+      "weather"
+    ],
+    "difficulty": "medium",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0158",
+    "question": "I grow in coastal mud where most trees would struggle with salt. At high tide, water surrounds my roots. What am I?",
+    "answer": "Mangrove",
+    "hint": "Some of my roots look like stilts.",
+    "min_age": 13,
+    "activities": [
+      "camp",
+      "brain-break"
+    ],
+    "topics": [
+      "nature",
+      "ocean"
+    ],
+    "difficulty": "medium",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0159",
+    "question": "A straight corridor has one door every meter from the first door to the last. There are eight doors. How many meters separate the first and last?",
+    "answer": "7 meters",
+    "hint": "Count the gaps instead of the doors.",
+    "min_age": 13,
+    "activities": [
+      "work",
+      "brain-break",
+      "family-game"
+    ],
+    "topics": [
+      "math-and-numbers"
+    ],
+    "difficulty": "medium",
+    "riddle_type": "logic",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0160",
+    "question": "What word can mean one-sixtieth of an hour and, in the plural, the written record of a meeting?",
+    "answer": "Minute",
+    "hint": "The written record often uses the plural.",
+    "min_age": 13,
+    "activities": [
+      "work",
+      "brain-break",
+      "family-game"
+    ],
+    "topics": [
+      "general"
+    ],
+    "difficulty": "medium",
+    "riddle_type": "wordplay",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0161",
+    "question": "Three independent reviewers each reject a proposal with probability one half. The proposal passes if at least two reviewers accept it. If you know the first reviewer rejected it, how likely is it to pass?",
+    "answer": "One quarter",
+    "hint": "Both of the remaining reviews must go the same way.",
+    "min_age": 18,
+    "activities": [
+      "work"
+    ],
+    "topics": [
+      "math-and-numbers"
+    ],
+    "difficulty": "hard",
+    "riddle_type": "math",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0162",
+    "question": "A bag contains three red and two blue counters. Draw two without replacement. What is the chance of getting one of each color?",
+    "answer": "Three fifths",
+    "hint": "Count the red-blue pairs among all unordered pairs.",
+    "min_age": 18,
+    "activities": [
+      "work"
+    ],
+    "topics": [
+      "math-and-numbers"
+    ],
+    "difficulty": "hard",
+    "riddle_type": "math",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0163",
+    "question": "A tap fills an empty tank in six hours. A drain at the bottom would empty a full tank in nine hours. If inflow and outflow have constant rates and both are open from the start, when is the initially empty tank full?",
+    "answer": "18 hours",
+    "hint": "Combine the changes they make in one hour, with opposite signs.",
+    "min_age": 18,
+    "activities": [
+      "work"
+    ],
+    "topics": [
+      "math-and-numbers"
+    ],
+    "difficulty": "hard",
+    "riddle_type": "math",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0164",
+    "question": "A speaker travels one way at 30 km/h and returns along the exact route at 60 km/h. What was the average speed for the full trip?",
+    "answer": "40 km/h",
+    "hint": "Try a 60-kilometer route in each direction.",
+    "min_age": 18,
+    "activities": [
+      "work"
+    ],
+    "topics": [
+      "math-and-numbers"
+    ],
+    "difficulty": "hard",
+    "riddle_type": "math",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0165",
+    "question": "A shop marks up an item by 25%, then wants to restore the original price with a discount on the marked-up price. What percent discount achieves that?",
+    "answer": "20 percent",
+    "hint": "Try an original price of 100.",
+    "min_age": 18,
+    "activities": [
+      "work"
+    ],
+    "topics": [
+      "math-and-numbers"
+    ],
+    "difficulty": "medium",
+    "riddle_type": "math",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0166",
+    "question": "A rectangular wall is 8 meters by 5 meters. A strip one meter wide runs around the inside edge. How many square meters does the strip cover?",
+    "answer": "22 square meters",
+    "hint": "Subtract the middle rectangle.",
+    "min_age": 18,
+    "activities": [
+      "work"
+    ],
+    "topics": [
+      "math-and-numbers"
+    ],
+    "difficulty": "medium",
+    "riddle_type": "math",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0167",
+    "question": "I am a two-digit multiple of nine. Reverse my digits and I grow by 27. What number am I?",
+    "answer": "36",
+    "hint": "The digits differ by three and sum to a multiple of nine.",
+    "min_age": 18,
+    "activities": [
+      "work"
+    ],
+    "topics": [
+      "math-and-numbers"
+    ],
+    "difficulty": "medium",
+    "riddle_type": "math",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0168",
+    "question": "Two candles of equal height are lit at the same time. They burn out in three and five hours, each at a constant rate. Before either burns out, when is the slower candle twice as tall as the faster one?",
+    "answer": "15/7 hours",
+    "hint": "Compare the remaining fractions, using twice the fraction for the faster candle.",
+    "min_age": 18,
+    "activities": [
+      "work"
+    ],
+    "topics": [
+      "math-and-numbers"
+    ],
+    "difficulty": "hard",
+    "riddle_type": "math",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0169",
+    "question": "A meeting has six people. Everyone shakes hands once with each of the others except two people, who miss only their handshake with each other. How many handshakes occur?",
+    "answer": "14",
+    "hint": "Count pairs first and remove one pair.",
+    "min_age": 18,
+    "activities": [
+      "work"
+    ],
+    "topics": [
+      "math-and-numbers"
+    ],
+    "difficulty": "medium",
+    "riddle_type": "math",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0170",
+    "question": "Two bells ring together at noon. One rings every 12 minutes, the other every 18. When do they next ring together?",
+    "answer": "12:36 p.m.",
+    "hint": "Look for the first common multiple after zero.",
+    "min_age": 18,
+    "activities": [
+      "work"
+    ],
+    "topics": [
+      "math-and-numbers"
+    ],
+    "difficulty": "medium",
+    "riddle_type": "math",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0171",
+    "question": "A five-question quiz awards two points for each correct answer and subtracts one for each wrong one. You answer every question and score four. How many answers were correct?",
+    "answer": "3",
+    "hint": "Changing one wrong answer to a right answer raises the total by three.",
+    "min_age": 18,
+    "activities": [
+      "work"
+    ],
+    "topics": [
+      "math-and-numbers"
+    ],
+    "difficulty": "hard",
+    "riddle_type": "math",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0172",
+    "question": "The median of five ordered distinct whole numbers is 12. Their range is 8 and the smallest is 9. What's the largest possible mean?",
+    "answer": "13",
+    "hint": "Maximize the second and fourth numbers without changing the median or endpoints.",
+    "min_age": 18,
+    "activities": [
+      "work"
+    ],
+    "topics": [
+      "math-and-numbers"
+    ],
+    "difficulty": "hard",
+    "riddle_type": "math",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0173",
+    "question": "An elevator's display uses negative floor numbers below zero. It moves halfway from floor 8 to floor -4, then halfway back toward floor 8. What does the display show?",
+    "answer": "5",
+    "hint": "Find the midpoint of the first trip before taking the second midpoint.",
+    "min_age": 18,
+    "activities": [
+      "work"
+    ],
+    "topics": [
+      "math-and-numbers"
+    ],
+    "difficulty": "medium",
+    "riddle_type": "math",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0174",
+    "question": "Three consecutive positive integers sum to 9 less than the product of the smallest and largest. What is the middle integer?",
+    "answer": "5",
+    "hint": "If the middle integer is n, the product is one less than its square.",
+    "min_age": 18,
+    "activities": [
+      "work"
+    ],
+    "topics": [
+      "math-and-numbers"
+    ],
+    "difficulty": "hard",
+    "riddle_type": "math",
+    "language": "en",
+    "explanation": "For middle integer n, the sum is 3n and the product is n² − 1. Equating their difference to 9 gives (n − 5)(n + 2) = 0. Only 5 is positive."
+  },
+  {
+    "id": "rdl-0175",
+    "question": "An eight-character code alternates letters and digits. All letters are A or B and all digits are 0 or 1. It starts with a letter. How many codes are possible if the last two characters must match the first two in order?",
+    "answer": "64",
+    "hint": "Only the first six characters can be chosen independently.",
+    "min_age": 18,
+    "activities": [
+      "work"
+    ],
+    "topics": [
+      "math-and-numbers"
+    ],
+    "difficulty": "hard",
+    "riddle_type": "math",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0176",
+    "question": "I am a positive integer less than 100. I have exactly three positive divisors, and their sum is 31. What number am I?",
+    "answer": "25",
+    "hint": "A number with three divisors must be the square of a prime.",
+    "min_age": 18,
+    "activities": [
+      "work"
+    ],
+    "topics": [
+      "math-and-numbers"
+    ],
+    "difficulty": "hard",
+    "riddle_type": "math",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0177",
+    "question": "One employee in a group is always honest, and another always lies. Alex says, “I am the liar.” Bea says nothing. If Alex and Bea are the only people, which one is honest?",
+    "answer": "The scenario is impossible",
+    "hint": "Check Alex's statement under both possible roles.",
+    "min_age": 18,
+    "activities": [
+      "work"
+    ],
+    "topics": [
+      "general"
+    ],
+    "difficulty": "hard",
+    "riddle_type": "trick-question",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0178",
+    "question": "A printer shows three jobs, P, Q and R, in some order. P prints before Q. R prints immediately before P. Which job prints last?",
+    "answer": "Q",
+    "hint": "Treat R and P as a block.",
+    "min_age": 18,
+    "activities": [
+      "work",
+      "brain-break",
+      "family-game"
+    ],
+    "topics": [
+      "technology"
+    ],
+    "difficulty": "medium",
+    "riddle_type": "logic",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0179",
+    "question": "One drawer contains the laptop charger and the other contains a notebook. One label says “charger here” and the other says “charger in the other drawer.” Can either label be true on its own?",
+    "answer": "No, the labels are either both true or both false",
+    "hint": "Both labels point to the same drawer.",
+    "min_age": 18,
+    "activities": [
+      "work",
+      "brain-break",
+      "family-game"
+    ],
+    "topics": [
+      "general"
+    ],
+    "difficulty": "medium",
+    "riddle_type": "trick-question",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0180",
+    "question": "A printed guest list marks exactly two entries as “same guest as above.” No other entries refer to earlier guests. If there are 17 entries, how many distinct guests are there at most?",
+    "answer": "15",
+    "hint": "Only entries without that note can introduce someone new.",
+    "min_age": 18,
+    "activities": [
+      "work",
+      "brain-break",
+      "family-game"
+    ],
+    "topics": [
+      "math-and-numbers"
+    ],
+    "difficulty": "medium",
+    "riddle_type": "math",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0181",
+    "question": "An editor states, “Every file in this empty folder has been reviewed.” Is the statement logically true?",
+    "answer": "Yes",
+    "hint": "To make it false you need an unreviewed file in the folder.",
+    "min_age": 18,
+    "activities": [
+      "work",
+      "brain-break",
+      "family-game"
+    ],
+    "topics": [
+      "general"
+    ],
+    "difficulty": "medium",
+    "riddle_type": "trick-question",
+    "language": "en",
+    "explanation": "A universal claim is false only if there is a counterexample. In this case there are no files that could be unreviewed."
+  },
+  {
+    "id": "rdl-0182",
+    "question": "Pat and a colleague each sign a different document using their full legal names. Both signatures contain the same first and last names without either person making a mistake. How?",
+    "answer": "Two people can have the same name",
+    "hint": "A name does not necessarily identify only one person.",
+    "min_age": 18,
+    "activities": [
+      "work",
+      "brain-break",
+      "family-game"
+    ],
+    "topics": [
+      "general"
+    ],
+    "difficulty": "medium",
+    "riddle_type": "lateral-thinking",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0183",
+    "question": "Dana knows that if the power fails, a battery-backed lamp comes on. The lamp is on. What additional information is needed to conclude the power failed?",
+    "answer": "That the lamp only comes on during a power failure",
+    "hint": "A backup lamp could also have a test switch.",
+    "min_age": 18,
+    "activities": [
+      "work"
+    ],
+    "topics": [
+      "technology"
+    ],
+    "difficulty": "hard",
+    "riddle_type": "logic",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0184",
+    "question": "A wheel with fixed red, green and blue sections is spun independently each time. Red never appeared twice in a row in the first ten spins. What rule stops the next two spins from both landing on red?",
+    "answer": "No such rule",
+    "hint": "The wheel has no memory of previous outcomes.",
+    "min_age": 18,
+    "activities": [
+      "work",
+      "brain-break",
+      "family-game"
+    ],
+    "topics": [
+      "general"
+    ],
+    "difficulty": "medium",
+    "riddle_type": "trick-question",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0185",
+    "question": "What word can mean both a summary of your work history and to start working again?",
+    "answer": "Resume",
+    "hint": "One meaning is often spelled with accents.",
+    "min_age": 18,
+    "activities": [
+      "work",
+      "brain-break",
+      "family-game",
+      "icebreaker"
+    ],
+    "topics": [
+      "general"
+    ],
+    "difficulty": "medium",
+    "riddle_type": "wordplay",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0186",
+    "question": "What word for a meeting plan can be made by rearranging A, A, D, E, G and N?",
+    "answer": "Agenda",
+    "hint": "The word begins and ends with the same vowel.",
+    "min_age": 18,
+    "activities": [
+      "work",
+      "brain-break",
+      "family-game",
+      "icebreaker",
+      "party"
+    ],
+    "topics": [
+      "general"
+    ],
+    "difficulty": "medium",
+    "riddle_type": "wordplay",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0187",
+    "question": "What four-letter word is both a tool that smooths metal and a collection of records kept together?",
+    "answer": "File",
+    "hint": "Think of a workshop bench and a computer folder.",
+    "min_age": 18,
+    "activities": [
+      "work",
+      "brain-break",
+      "family-game",
+      "icebreaker"
+    ],
+    "topics": [
+      "general"
+    ],
+    "difficulty": "medium",
+    "riddle_type": "wordplay",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0188",
+    "question": "What six-letter word means an official authorization when stressed at the start and to allow when stressed at the end?",
+    "answer": "Permit",
+    "hint": "Think of paperwork needed before construction.",
+    "min_age": 18,
+    "activities": [
+      "work",
+      "brain-break",
+      "family-game",
+      "icebreaker"
+    ],
+    "topics": [
+      "general"
+    ],
+    "difficulty": "medium",
+    "riddle_type": "wordplay",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0189",
+    "question": "What goes from desk to desk when each person adds their name, yet can make the same trip without moving an object?",
+    "answer": "A petition",
+    "hint": "Think of a shared document as well as a printed page.",
+    "min_age": 18,
+    "activities": [
+      "work",
+      "brain-break",
+      "family-game"
+    ],
+    "topics": [
+      "technology"
+    ],
+    "difficulty": "medium",
+    "riddle_type": "lateral-thinking",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0190",
+    "question": "You can make me at a meeting, put me on a table, and withdraw me without ever picking anything up. What am I?",
+    "answer": "A motion",
+    "hint": "The group may vote on me.",
+    "min_age": 18,
+    "activities": [
+      "work",
+      "brain-break",
+      "family-game"
+    ],
+    "topics": [
+      "general"
+    ],
+    "difficulty": "medium",
+    "riddle_type": "lateral-thinking",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0191",
+    "question": "I can be broken without being handled. I can be made in one sentence and kept for years. What am I?",
+    "answer": "A promise",
+    "hint": "Keeping me takes follow-through.",
+    "min_age": 18,
+    "activities": [
+      "work",
+      "brain-break",
+      "family-game"
+    ],
+    "topics": [
+      "general"
+    ],
+    "difficulty": "medium",
+    "riddle_type": "logic",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0192",
+    "question": "You and a host face each other from opposite sides of a square table. A guest sits on the host's left at the center of the next side. From where you're sitting, is that guest to your left or right?",
+    "answer": "Your right",
+    "hint": "When two people face each other, their left hands point in opposite directions.",
+    "min_age": 18,
+    "activities": [
+      "work",
+      "brain-break",
+      "family-game"
+    ],
+    "topics": [
+      "general"
+    ],
+    "difficulty": "medium",
+    "riddle_type": "logic",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0193",
+    "question": "Among the numbers one through ten, which has as many letters in its English name as its value?",
+    "answer": "Four",
+    "hint": "Count the letters in the names of the smallest numbers.",
+    "min_age": 18,
+    "activities": [
+      "work",
+      "brain-break",
+      "family-game",
+      "party"
+    ],
+    "topics": [
+      "general"
+    ],
+    "difficulty": "medium",
+    "riddle_type": "wordplay",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0194",
+    "question": "Two teams receive the same notice with a deadline of 04/09. They agree on the year yet mark different dates. What calendar convention could explain the disagreement?",
+    "answer": "One reads day first and the other reads month first",
+    "hint": "Either 04 or 09 could be the month.",
+    "min_age": 18,
+    "activities": [
+      "work",
+      "brain-break",
+      "family-game"
+    ],
+    "topics": [
+      "time"
+    ],
+    "difficulty": "medium",
+    "riddle_type": "logic",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0195",
+    "question": "A courier went to the third floor of an office to make a delivery. On the way down the courier passed floor 4. How could both statements be true without unusual floor numbering?",
+    "answer": "The courier went above floor 4 after delivering",
+    "hint": "The return downward need not have started at the delivery floor.",
+    "min_age": 18,
+    "activities": [
+      "work",
+      "brain-break",
+      "family-game"
+    ],
+    "topics": [
+      "general"
+    ],
+    "difficulty": "medium",
+    "riddle_type": "lateral-thinking",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0196",
+    "question": "Nine seats stand in a row. A group of four reserves four adjacent seats, but it can't reserve the leftmost seat. How many distinct blocks can it reserve?",
+    "answer": "5",
+    "hint": "Count the allowed starting seats while leaving room for three more to their right.",
+    "min_age": 18,
+    "activities": [
+      "work"
+    ],
+    "topics": [
+      "math-and-numbers"
+    ],
+    "difficulty": "medium",
+    "riddle_type": "math",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0197",
+    "question": "An analog clock is reflected in a vertical mirror at 3:00. What time does the reflection appear to show?",
+    "answer": "9:00",
+    "hint": "The minute hand stays at the top while the hour hand swaps sides.",
+    "min_age": 18,
+    "activities": [
+      "work"
+    ],
+    "topics": [
+      "time"
+    ],
+    "difficulty": "hard",
+    "riddle_type": "logic",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0198",
+    "question": "I have no hinges. One glass panel moves sideways to open a doorway without swinging into the room. What am I?",
+    "answer": "Sliding glass door",
+    "hint": "The moving panel runs along a track.",
+    "min_age": 18,
+    "activities": [
+      "brain-break"
+    ],
+    "topics": [
+      "everyday-objects"
+    ],
+    "difficulty": "medium",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0199",
+    "question": "My needle needs no batteries. Hold me flat and turn my case as much as you like, and the needle still settles toward magnetic north. What am I?",
+    "answer": "Magnetic compass",
+    "hint": "Hikers use me with a map.",
+    "min_age": 18,
+    "activities": [
+      "brain-break"
+    ],
+    "topics": [
+      "everyday-objects",
+      "geography"
+    ],
+    "difficulty": "medium",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  },
+  {
+    "id": "rdl-0200",
+    "question": "I make sea level fall and rise on a coast in a repeating pattern. The Moon helps drive me, and a weather forecast alone won't tell you my timing. What am I?",
+    "answer": "Tide",
+    "hint": "Look at how far up a beach the seawater reaches.",
+    "min_age": 18,
+    "activities": [
+      "family-game",
+      "road-trip",
+      "camp"
+    ],
+    "topics": [
+      "nature",
+      "ocean"
+    ],
+    "difficulty": "medium",
+    "riddle_type": "what-am-i",
+    "language": "en"
+  }
+]
