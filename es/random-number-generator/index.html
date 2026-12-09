@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Generador de números aleatorios online | PuzzleTen</title>
+<meta name="description" content="Genera un número al azar o hasta 100 números aleatorios. Elige el rango, evita repeticiones si quieres y copia los resultados gratis.">
+<link rel="canonical" href="https://puzzleten.com/es/random-number-generator/">
+<link rel="alternate" hreflang="en" href="https://puzzleten.com/random-number-generator/">
+<link rel="alternate" hreflang="de" href="https://puzzleten.com/de/random-number-generator/">
+<link rel="alternate" hreflang="es" href="https://puzzleten.com/es/random-number-generator/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#5B8DEF">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Generador de números aleatorios online | PuzzleTen">
+<meta property="og:description" content="Genera un número al azar o hasta 100 números aleatorios. Elige el rango, evita repeticiones si quieres y copia los resultados gratis.">
+<meta property="og:url" content="https://puzzleten.com/es/random-number-generator/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Generador de números aleatorios", "url": "https://puzzleten.com/es/random-number-generator/", "inLanguage": "es", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "description": "Genera un número al azar o hasta 100 números aleatorios. Elige el rango, evita repeticiones si quieres y copia los resultados gratis.", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<link rel="stylesheet" href="/shared/style.css">
+<link rel="stylesheet" href="/shared/random-tools.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8141000664581999" crossorigin="anonymous"></script>
+</head>
+<body class="utility-page" data-utility="random-number-generator">
+<main>
+<nav class="utility-nav" aria-label="Navegación principal"><a href="/">← PuzzleTen</a><a href="/#random-tools">Herramientas de azar</a></nav>
+<nav class="utility-language" aria-label="Idioma"><a lang="en" hreflang="en" href="/random-number-generator/">English</a><a lang="de" hreflang="de" href="/de/random-number-generator/">Deutsch</a><span lang="es" aria-current="page">Español</span></nav>
+<header class="utility-hero"><h1>Generador de números aleatorios</h1><p>Elige un rango y genera un número al azar o una lista de hasta 100 números. Tú decides si pueden repetirse.</p></header>
+<section class="utility-card" aria-label="Generador de números aleatorios">
+<noscript><p>Activa JavaScript para generar números. Puedes leer las instrucciones y los ejemplos sin activarlo.</p></noscript>
+<form id="utility-form">
+<div class="utility-fields">
+<label for="minimum">Mínimo<input id="minimum" type="number" value="1" min="-1000000000" max="1000000000" step="1" required></label>
+<label for="maximum">Máximo<input id="maximum" type="number" value="100" min="-1000000000" max="1000000000" step="1" required></label>
+<label for="quantity">¿Cuántos números?<input id="quantity" type="number" value="1" min="1" max="100" step="1" required></label></div>
+<label class="utility-check"><input id="unique" type="checkbox">Sin repeticiones en este sorteo</label>
+<div class="utility-presets"><span>Rangos rápidos:</span><button type="button" data-range="10">1–10</button><button type="button" data-range="100">1–100</button><button type="button" data-range="1000">1–1000</button></div>
+<div class="utility-actions"><button type="submit" class="btn-primary">Generar números</button></div>
+<p id="error" class="utility-error" role="alert"></p>
+<div class="utility-stage"><div id="results" class="utility-result" aria-label="Últimos resultados">Aquí verás tus números.</div></div>
+<div class="utility-actions"><button type="button" id="copy-results" disabled>Copiar resultados</button><button type="button" id="clear-results">Borrar resultados</button></div>
+<p id="status" class="utility-status" role="status" aria-live="polite" aria-atomic="true"></p>
+</form>
+<h2>Últimos sorteos</h2><p id="history-empty" class="utility-hint">Aquí verás tus últimos diez sorteos. El historial se borra al recargar la página.</p><ol id="history" class="utility-history" aria-label="Últimos sorteos, del más reciente al más antiguo"></ol>
+</section>
+
+<section class="utility-copy" aria-label="Instrucciones y ejemplos">
+<h2>Cómo generar números al azar</h2>
+<ol>
+<li>Introduce un mínimo y un máximo. Ambos se incluyen en el rango.</li>
+<li>Elige cuántos números quieres obtener, del 1 al 100.</li>
+<li>Si quieres que todos sean distintos, activa <strong>Sin repeticiones en este sorteo</strong>. Luego pulsa <strong>Generar números</strong>.</li>
+</ol>
+<p>Puedes copiar los resultados del último sorteo. El historial muestra hasta diez sorteos y se vacía al borrar los resultados o recargar la página.</p>
+<h2>Elige un número aleatorio del 1 al 100</h2>
+<p>La configuración inicial elige un número entre 1 y 100, incluidos ambos. Usa los botones para cambiar el rango a 1–10, 1–100 o 1–1000. Si necesitas un rango distinto, como 5–25, introduce tus propios límites.</p>
+<h2>Sorteos sin números repetidos</h2>
+<p>Para obtener cinco números distintos del 1 al 10, elige el rango 1–10, indica que quieres cinco números y activa la opción sin repeticiones. En el siguiente sorteo pueden volver a salir números del anterior.</p>
+<p>Si pides once números distintos del 1 al 10, reduce la cantidad, amplía el rango o permite repeticiones. Cuando las permites, cada número se elige de forma independiente.</p>
+<h2>Cuándo usar un generador de números al azar</h2>
+<ul>
+<li><strong>Decide quién empieza.</strong> Asigna un número a cada participante y sortea el primer turno.</li>
+<li><strong>Elige ejercicios.</strong> Usa los números de una hoja de trabajo y selecciona varios sin repetir.</li>
+<li><strong>Explora la probabilidad.</strong> Genera 100 números del 1 al 10 con repeticiones y compara cuántas veces sale cada uno. Aunque todos tengan la misma probabilidad, sus frecuencias pueden variar.</li>
+</ul>
+<h2>Preguntas frecuentes</h2>
+<details><summary>¿Se incluyen el mínimo y el máximo?</summary><p>Sí. El rango del 1 al 10 incluye los diez números enteros. Si los límites coinciden, ese número es el único resultado posible.</p></details>
+<details><summary>¿Puedo generar números negativos o decimales?</summary><p>Puedes usar enteros negativos y el cero. Cada límite debe estar entre −1 000 000 000 y 1 000 000 000. El generador solo devuelve números enteros.</p></details>
+<details><summary>¿Cómo se eligen los números?</summary><p>La herramienta usa el generador criptográfico de números aleatorios de tu navegador. Al convertir los valores al rango elegido, descarta los que darían ventaja a algunos resultados. Si activas la opción sin repeticiones, cada número que sale queda fuera del resto de ese sorteo.</p></details>
+<h2>Más herramientas para tu próximo juego</h2>
+<div class="utility-links">
+<a data-utility-link="random-word-generator" href="/random-word-generator/">Generador de palabras aleatorias<small>Palabras para dibujar, actuar y escribir (en inglés).</small></a>
+<a data-utility-link="coin-flip" href="/es/coin-flip/">Lanzar una moneda<small>Cara o cruz con una o varias monedas.</small></a>
+<a data-utility-link="dice-roller" href="/es/dice-roller/">Lanzar dados<small>Lanza un D6, un D20 u otros dados virtuales.</small></a>
+<a data-utility-link="spin-the-wheel" href="/es/spin-the-wheel/">Ruleta aleatoria<small>Deja que la ruleta elija una opción de tu lista.</small></a>
+<a data-game-link="maketen" href="/maketen/">Juega a Make10<small>Resuelve un reto combinando números (en inglés).</small></a>
+</div>
+<p class="utility-hint">Creado por <a href="/about.html">Liad Barak</a> para PuzzleTen. ¿Encontraste un problema? <a href="mailto:hello@puzzleten.com">Escríbenos</a>.</p>
+</section>
+</main>
+<script src="/shared/shell.js"></script>
+<script src="/shared/random-tools.js"></script>
+<script src="page.js"></script>
+</body>
+</html>
