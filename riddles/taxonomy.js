@@ -33,4 +33,6 @@ function isEligible(riddle, min, max = Infinity) {
   return riddle.min_age <= max && (riddle.max_age ?? Infinity) >= min;
 }
 
-module.exports = { taxonomy, ageGroups, minimums, isEligible };
+const riddleTaxonomy = { taxonomy, ageGroups, minimums, isEligible };
+if (typeof module === 'object' && module.exports) module.exports = riddleTaxonomy;
+else globalThis.RiddleTaxonomy = riddleTaxonomy;

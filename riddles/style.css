@@ -1,0 +1,54 @@
+.riddle-page [hidden] { display: none; }
+
+.riddle-page main { max-width: 760px; }
+
+.riddle-page .riddle-stage {
+  padding: clamp(24px, 7vw, 48px) clamp(16px, 5vw, 36px);
+  margin-top: 0;
+  min-height: 174px;
+}
+
+#riddle-question {
+  margin: 0;
+  font-size: clamp(1.25rem, 3.5vw, 1.85rem);
+  font-weight: 750;
+  line-height: 1.42;
+  overflow-wrap: anywhere;
+}
+
+.riddle-secondary {
+  background: #fff;
+  color: #234b86;
+  border: 1px solid #a7b7d0;
+  padding: 9px 14px;
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.riddle-secondary:hover { background: #eaf3ff; }
+.riddle-actions #next-riddle { margin-inline-start: auto; }
+
+.riddle-reveal {
+  margin: 10px 0;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: #f4f7fd;
+  line-height: 1.5;
+}
+
+.riddle-reveal p { margin: 4px 0 0; }
+.riddle-reveal #answer-text { font-size: 1.125rem; }
+
+.riddle-filters { margin-top: 20px; border-top: 1px solid var(--line); }
+.riddle-filters summary { padding: 14px 0; font-weight: 700; cursor: pointer; }
+.riddle-filters .utility-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.riddle-filters .utility-fields label:last-child { grid-column: auto; }
+.riddle-filters .utility-actions { margin-bottom: 0; }
+
+@media (max-width: 440px) {
+  .riddle-actions > button { flex: 1 1 42%; }
+  .riddle-actions #next-riddle { flex-basis: 100%; }
+  .riddle-filters .utility-fields { grid-template-columns: 1fr; }
+}

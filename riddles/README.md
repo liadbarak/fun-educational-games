@@ -105,3 +105,14 @@ are listed at three or more occurrences. These heuristics can miss synonyms,
 short answers, semantic duplicates and indirect giveaways. They can also flag
 distinct riddles with similar wording. Review ambiguity, factual correctness,
 originality, age suitability and activity fit editorially.
+
+## Play in the browser
+
+Serve the repository root over HTTP (for example, with `python3 -m http.server`)
+and open `/riddles/`. The player loads the English bank and shows a riddle
+automatically. Hints and answers reset when the player advances or applies
+filters. The page keeps its shuffled draw history in memory for the current
+selection and avoids repeats until it has shown the whole matching pool.
+Applying or clearing filters starts a fresh draw from the new pool.
+
+Run `node --test riddles/*.test.js` to check the bank and the player model.

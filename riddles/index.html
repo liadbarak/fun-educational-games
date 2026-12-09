@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Riddles &amp; Brain Teasers with Answers | PuzzleTen</title>
+  <meta name="description" content="Play 200 free riddles and brain teasers for kids, teens, and adults. Try a riddle, get a hint, or reveal the answer.">
+  <link rel="canonical" href="https://puzzleten.com/riddles/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="theme-color" content="#5B8DEF">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Riddles &amp; Brain Teasers | PuzzleTen">
+  <meta property="og:description" content="Try a free riddle, get a hint, or reveal the answer.">
+  <meta property="og:url" content="https://puzzleten.com/riddles/">
+  <link rel="preload" href="riddles.en.json" as="fetch" crossorigin="anonymous">
+  <link rel="stylesheet" href="../shared/style.css">
+  <link rel="stylesheet" href="../shared/random-tools.css">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="../shared/shell.js"></script>
+  <script defer src="../shared/random-tools.js"></script>
+  <script defer src="taxonomy.js"></script>
+  <script defer src="play-model.js"></script>
+  <script defer src="play.js"></script>
+</head>
+<body class="utility-page riddle-page">
+  <main>
+    <nav class="utility-nav" aria-label="Main navigation"><a href="../">← PuzzleTen</a></nav>
+    <header class="utility-hero">
+      <h1>Riddles &amp; Brain Teasers</h1>
+      <p>Take a guess, ask for a hint, or see the answer when you’re ready.</p>
+    </header>
+    <section class="utility-card" aria-label="Riddle player">
+      <noscript><p>Enable JavaScript to play the riddles in your browser.</p></noscript>
+      <div class="utility-stage riddle-stage">
+        <p id="riddle-question" role="status" aria-live="polite" aria-atomic="true"></p>
+      </div>
+      <div class="utility-actions riddle-actions" id="riddle-actions" hidden>
+        <button class="riddle-secondary" type="button" id="toggle-hint" aria-expanded="false" aria-controls="riddle-hint">Show hint</button>
+        <button class="riddle-secondary" type="button" id="toggle-answer" aria-expanded="false" aria-controls="riddle-answer">Show answer</button>
+        <button class="btn-primary" type="button" id="next-riddle">Next riddle</button>
+      </div>
+      <div aria-live="polite" aria-atomic="false">
+        <div class="riddle-reveal" id="riddle-hint" hidden>
+          <strong>Hint</strong>
+          <p id="hint-text"></p>
+        </div>
+        <div class="riddle-reveal" id="riddle-answer" hidden>
+          <strong>Answer</strong>
+          <p id="answer-text"></p>
+          <p id="answer-explanation" hidden></p>
+        </div>
+      </div>
+      <button class="btn-primary" type="button" id="retry-riddles" hidden>Try again</button>
+      <details class="riddle-filters" id="riddle-filters" hidden>
+        <summary>Filter riddles</summary>
+        <form id="riddle-filter-form">
+          <div class="utility-fields">
+            <label>Age group<select name="age"><option value="">Any age</option></select></label>
+            <label>Difficulty<select name="difficulty"><option value="">Any difficulty</option></select></label>
+            <label>Topic<select name="topic"><option value="">Any topic</option></select></label>
+            <label>Activity<select name="activity"><option value="">Any activity</option></select></label>
+          </div>
+          <div class="utility-actions">
+            <button class="btn-primary" type="submit">Apply filters</button>
+            <button class="riddle-secondary" type="reset">Clear filters</button>
+          </div>
+        </form>
+      </details>
+    </section>
+  </main>
+</body>
+</html>
