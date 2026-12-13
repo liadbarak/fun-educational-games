@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Random Team Generator – Make Random Groups | PuzzleTen</title>
+<meta name="description" content="Split a list of names into balanced random teams for class, games, sports or work. Free, instant and private in your browser.">
+<link rel="canonical" href="https://puzzleten.com/random-team-generator/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Random Team Generator | PuzzleTen"><meta property="og:description" content="Create balanced random groups from a list of names."><meta property="og:url" content="https://puzzleten.com/random-team-generator/">
+<link rel="stylesheet" href="../shared/style.css"><link rel="stylesheet" href="../shared/random-tools.css"><link rel="stylesheet" href="style.css">
+</head><body class="utility-page" data-utility="random-team-generator"><main>
+<nav class="utility-nav" aria-label="Main navigation"><a href="../">← PuzzleTen</a><a href="../#random-tools">Random tools</a></nav>
+<header class="utility-hero"><h1>Random Team Generator</h1><p>Make balanced random groups for games, classrooms, sports and work.</p></header>
+<section class="utility-card" aria-label="Random team generator">
+<noscript><p>Enable JavaScript to generate teams.</p></noscript>
+<form id="team-form"><label for="names">Participants (one per line)</label><textarea id="names" rows="7" maxlength="30000" placeholder="Alex&#10;Sam&#10;Jordan&#10;Taylor" autocomplete="off" spellcheck="false" required></textarea>
+<div class="utility-fields"><label for="team-count">Number of teams<input type="number" id="team-count" min="2" max="100" step="1" value="2" required></label></div>
+<div class="utility-actions"><button class="btn-primary" type="submit">Generate Teams</button></div>
+<p class="utility-error" id="team-error" role="alert"></p></form>
+<p id="team-status" role="status" aria-live="polite"></p><div id="team-results"></div>
+</section><section class="utility-copy">
+<h2>How to make random teams</h2><p>Enter one participant per line, choose the number of teams and select Generate Teams. Generate again for a new random arrangement. Each entry appears exactly once, even if two people have the same name.</p>
+<h2>How are teams balanced?</h2><p>The tool shuffles the participants and distributes them in turn. Team sizes differ by at most one person. It does not balance skill, age or other characteristics.</p>
+<h2>Are names private?</h2><p>Names are processed in your browser. The generator does not store names, send them to analytics or submit them to a server.</p>
+<h2>More random tools</h2><div class="utility-links"><a href="../random-name-picker/">Random Name Picker</a><a href="../spin-the-wheel/">Spin the Wheel</a></div></section></main>
+<script src="../shared/shell.js"></script><script src="../shared/random-tools.js"></script><script src="model.js"></script><script src="generator.js"></script><script>renderFooter('../');</script></body></html>
