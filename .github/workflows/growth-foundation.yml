@@ -1,0 +1,31 @@
+name: Growth foundation
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  foundation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Synthetic adapter and orchestration tests
+        run: python3 -m unittest discover -s .github/growth -p 'test_*.py'
+      - name: Read-only inventory integration smoke test
+        run: |
+          PYTHONPATH=.github/growth python3 - <<'PY'
+          from pathlib import Path
+          from engine import run
+          report = run(Path.cwd())
+          assert report["recommendations"] == []
+          assert report["requires_owner_approval"]
+          assert report["source_status"] == {"gsc": "unavailable", "ga4": "unavailable"}
+          PY
