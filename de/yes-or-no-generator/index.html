@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="de"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ja oder Nein Generator – Zufällige Antwort | PuzzleTen</title>
+<meta name="description" content="Lass den Zufall entscheiden: Ja oder Nein? Kostenloser Ja-Nein-Generator mit gleicher Chance für beide Antworten.">
+<link rel="canonical" href="https://puzzleten.com/de/yes-or-no-generator/">
+<link rel="alternate" hreflang="en" href="https://puzzleten.com/yes-or-no-generator/">
+<link rel="alternate" hreflang="de" href="https://puzzleten.com/de/yes-or-no-generator/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Ja oder Nein Generator | PuzzleTen"><meta property="og:description" content="Eine zufällige Antwort: Ja oder Nein."><meta property="og:url" content="https://puzzleten.com/de/yes-or-no-generator/">
+<link rel="stylesheet" href="/shared/style.css"><link rel="stylesheet" href="/shared/random-tools.css"><link rel="stylesheet" href="/yes-or-no-generator/style.css">
+</head><body class="utility-page" data-utility="yes-or-no-generator"><main>
+<nav class="utility-nav" aria-label="Hauptnavigation"><a href="/">← PuzzleTen</a><a href="/#random-tools">Zufallstools</a></nav>
+<nav class="utility-language" aria-label="Sprache"><a lang="en" hreflang="en" href="/yes-or-no-generator/">English</a><span aria-current="page">Deutsch</span></nav>
+<header class="utility-hero"><h1>Ja oder Nein Generator</h1><p>Du kannst dich nicht entscheiden? Lass den Zufall eine Antwort wählen.</p></header>
+<section class="utility-card yn-card" id="yes-no-tool" aria-label="Ja-Nein-Zufallsgenerator">
+<noscript><p>Aktiviere JavaScript, um eine Antwort zu erhalten.</p></noscript>
+<form id="yn-form"><label for="yn-question" class="yn-question">Was möchtest du entscheiden? <span>Optional – deine Frage beeinflusst das Ergebnis nicht.</span><input id="yn-question" maxlength="240" autocomplete="off" placeholder="Sollen wir heute einen Film schauen?"></label>
+<div class="utility-stage" id="yn-stage"><div role="status" aria-live="polite" aria-atomic="true"><span id="yn-label">Deine Antwort</span><strong id="yn-answer">?</strong></div></div>
+<div class="utility-actions"><button class="btn-primary" id="yn-submit" type="submit" disabled>Antwort erhalten</button></div><p id="yn-error" role="alert" class="utility-error"></p><p class="yn-note">Für Spiele und kleine Entscheidungen. Jede Antwort hat eine Chance von 50 %.</p></form>
+<div class="yn-history-heading"><h2>Letzte Antworten</h2><span>Nur für diese Sitzung</span></div><p id="yn-history-empty" class="utility-hint">Hier erscheinen deine letzten acht Antworten.</p><ol id="yn-history" aria-label="Letzte Antworten, neueste zuerst"></ol>
+</section><section class="utility-copy">
+<h2>Wie funktioniert der Ja oder Nein Zufallsgenerator?</h2><p>Denke an eine Frage, die sich mit Ja oder Nein beantworten lässt. Klicke auf Antwort erhalten. Du kannst die Frage eintippen oder für dich behalten. Der Zufallsgenerator deines Browsers wählt unabhängig von der Frage eine der beiden Antworten.</p>
+<h2>Ist die Chance wirklich 50 zu 50?</h2><p>Ja und Nein sind gleich wahrscheinlich. Auch nach mehreren gleichen Antworten bleibt die Chance beim nächsten Klick unverändert.</p>
+<h2>Wann ist das Tool hilfreich?</h2><p>Nutze es für kleine Entscheidungen, etwa bei einem Brettspiel oder der Wahl eines Films. Für wichtige medizinische, finanzielle oder rechtliche Entscheidungen ist ein Zufallsergebnis nicht geeignet.</p>
+<h2>Werden meine Fragen gespeichert?</h2><p>Nein. Die Frage wird nicht ausgewertet oder an die Analyse gesendet. Die letzten acht Antworten bleiben nur bis zum Neuladen im Arbeitsspeicher.</p>
+<h2>Weitere Zufallstools</h2><div class="utility-links"><a href="/de/coin-flip/">Münze werfen</a><a href="/de/random-number-generator/">Zufallszahlengenerator</a><a href="/de/spin-the-wheel/">Glücksrad</a></div></section></main>
+<script src="/shared/shell.js"></script><script src="/shared/random-tools.js"></script><script src="/yes-or-no-generator/model.js"></script><script src="generator.js"></script><script>new GermanYesNo(document.getElementById('yes-no-tool'), {analytics:track});renderFooter('/');</script></body></html>
