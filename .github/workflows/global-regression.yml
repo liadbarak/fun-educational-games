@@ -1,0 +1,104 @@
+name: Global regression
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  suite:
+    name: Global regression suite
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Existing Node model and SEO tests
+        if: ${{ !cancelled() }}
+        run: node --test tests/*.test.js
+      - name: Existing riddles tests
+        if: ${{ !cancelled() }}
+        run: node --test riddles/*.test.js
+      - name: Validate riddle bank
+        if: ${{ !cancelled() }}
+        run: node riddles/validate.js
+      - name: Validate Sudoku difficulty
+        if: ${{ !cancelled() }}
+        run: python3 tests/sudoku-difficulty.py
+      - name: Syntax-check tracked JavaScript
+        if: ${{ !cancelled() }}
+        run: git ls-files -z -- '*.js' | xargs -0 -r -n 1 node --check
+      - name: Inventory unit tests
+        if: ${{ !cancelled() }}
+        run: python3 -m unittest discover -s .github/inventory -p 'test_*.py'
+      - name: Regression delta unit tests
+        if: ${{ !cancelled() }}
+        run: python3 -m unittest discover -s .github/regression -p 'test_*.py'
+      - name: Compare SEO and route findings with target branch
+        if: ${{ !cancelled() && github.event_name == 'pull_request' }}
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          python3 .github/regression/check_inventory.py --base "$BASE_SHA" > "$RUNNER_TEMP/regression-findings.json"
+      - name: Compare SEO and route findings with previous main
+        if: ${{ !cancelled() && github.event_name == 'push' && github.event.before != '0000000000000000000000000000000000000000' }}
+        env:
+          BASE_SHA: ${{ github.event.before }}
+        run: |
+          python3 .github/regression/check_inventory.py --base "$BASE_SHA" > "$RUNNER_TEMP/regression-findings.json"
+      - name: Check PR diff whitespace
+        if: ${{ !cancelled() && github.event_name == 'pull_request' }}
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: git diff --check "$BASE_SHA" HEAD
+      - name: Upload findings
+        if: ${{ !cancelled() && (github.event_name == 'pull_request' || github.event_name == 'push') }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: regression-findings
+          path: ${{ runner.temp }}/regression-findings.json
+          if-no-files-found: warn
+          retention-days: 14
+  baseline:
+    name: Existing suite baseline
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Existing Node model and SEO tests
+        if: ${{ !cancelled() }}
+        run: node --test tests/*.test.js
+      - name: Existing riddles tests
+        if: ${{ !cancelled() }}
+        run: node --test riddles/*.test.js
+      - name: Validate riddle bank
+        if: ${{ !cancelled() }}
+        run: node riddles/validate.js
+      - name: Validate Sudoku difficulty
+        if: ${{ !cancelled() }}
+        run: python3 tests/sudoku-difficulty.py
+      - name: Syntax-check tracked JavaScript
+        if: ${{ !cancelled() }}
+        run: git ls-files -z -- '*.js' | xargs -0 -r -n 1 node --check
+      - name: Inventory unit tests
+        if: ${{ !cancelled() }}
+        run: python3 -m unittest discover -s .github/inventory -p 'test_*.py'
