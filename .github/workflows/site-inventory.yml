@@ -1,0 +1,29 @@
+name: Site inventory
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test inventory scanner
+        run: python -m unittest discover -s .github/inventory -p 'test_*.py'
+      - name: Generate and verify deterministic output
+        run: |
+          python .github/inventory/scan.py > "$RUNNER_TEMP/site-inventory.json"
+          python .github/inventory/scan.py > "$RUNNER_TEMP/site-inventory-repeat.json"
+          cmp "$RUNNER_TEMP/site-inventory.json" "$RUNNER_TEMP/site-inventory-repeat.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site-inventory
+          path: ${{ runner.temp }}/site-inventory.json
+          retention-days: 14
+          if-no-files-found: error
