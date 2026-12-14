@@ -1,5 +1,6 @@
 import { defineConfig } from '@playwright/test';
 import functional from './playwright.config.js';
+import { visualThreshold } from './visual-capture.js';
 
 export default defineConfig({
   ...functional,
@@ -15,6 +16,6 @@ export default defineConfig({
   snapshotPathTemplate: '{testDir}/{testFilePath}-snapshots/{projectName}/{arg}{ext}',
   updateSnapshots: 'none',
   expect: {
-    toMatchSnapshot: { threshold: 0, maxDiffPixels: 0 },
+    toMatchSnapshot: { threshold: visualThreshold, maxDiffPixels: 0 },
   },
 });

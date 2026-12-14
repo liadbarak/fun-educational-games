@@ -1,4 +1,16 @@
 import { expect } from '@playwright/test';
+import pixelmatch from 'pixelmatch';
+import { PNG } from 'pngjs';
+
+export const visualThreshold = 0.1;
+
+function samePixels(first, second) {
+  if (first.equals(second)) return true;
+  const a = PNG.sync.read(first);
+  const b = PNG.sync.read(second);
+  return a.width === b.width && a.height === b.height &&
+    pixelmatch(a.data, b.data, null, a.width, a.height, { threshold: visualThreshold }) === 0;
+}
 
 const captureOptions = {
   fullPage: true,
@@ -19,7 +31,7 @@ export async function stableScreenshot(page, info) {
   let previous = first;
   for (let capture = 1; capture <= 4; capture++) {
     const current = await page.screenshot(captureOptions);
-    if (current.equals(previous)) return current;
+    if (samePixels(previous, current)) return current;
     previous = current;
   }
   await info?.attach('first-capture', { body: first, contentType: 'image/png' });

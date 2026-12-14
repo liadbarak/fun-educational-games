@@ -45,7 +45,9 @@ The Visual regression workflow runs in the digest-pinned official Playwright
 image (Ubuntu Noble, Chromium and bundled fonts), in the same desktop and
 mobile projects as the functional suite. It fixes the UTC display date,
 seeds page randomness, waits for fonts and images, disables visual animation
-during capture, and requires two identical full-page captures. Public pages
+during capture, and requires two visually equivalent full-page captures. Both stabilization
+and regression comparison use a 0.1 per-pixel color threshold to disregard
+raster antialiasing variation, with zero pixels allowed to differ above it. Public pages
 receive an initial view. Make10 and Food Rescue also show their started
 boards, and Riddles includes revealed hints and answers.
 
