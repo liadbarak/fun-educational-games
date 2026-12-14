@@ -5,31 +5,39 @@ const canvasColor = (canvas, x, y) => canvas.evaluate(
   [x, y],
 );
 
-export async function playMake10(page) {
-  const board = page.locator('#board');
-  await expect(board).toBeVisible();
-  await page.clock.install();
+async function startCanvasGame(page) {
+  // The shell first draws on requestAnimationFrame. Advance a paused clock
+  // through the first frames before reading board pixels or issuing input.
+  await page.clock.install({ time: new Date('2025-01-01T00:00:00Z') });
+  await page.clock.pauseAt(new Date('2025-01-01T00:00:02Z'));
   await page.locator('#overlay [data-action="start"]').click();
   await expect(page.locator('#overlay')).toBeHidden();
+  await page.clock.runFor(32);
+}
+
+export async function playMake10(page, _route, mobile) {
+  const board = page.locator('#board');
+  await expect(board).toBeVisible();
+  await startCanvasGame(page);
   const background = await canvasColor(board, 1, 1);
   const before = await canvasColor(board, 3 * 42 + 14, 13 * 42 + 14);
   expect(background[3]).toBe(255);
   const topColors = await Promise.all([3, 4].map(column => canvasColor(board, column * 42 + 14, 14)));
   for (const color of topColors) expect(color).not.toEqual(background);
-  await page.keyboard.press('Space');
+  if (mobile) await page.locator('[data-control="drop"]').tap();
+  else await page.keyboard.press('Space');
   expect(await canvasColor(board, 3 * 42 + 14, 13 * 42 + 14)).not.toEqual(before);
 }
 
-async function playFoodRescue(page) {
+async function playFoodRescue(page, _route, mobile) {
   const board = page.locator('#board');
-  await page.clock.install();
-  await page.locator('#overlay [data-action="start"]').click();
-  await expect(page.locator('#overlay')).toBeHidden();
+  await startCanvasGame(page);
   const head = await canvasColor(board, 210, 210);
   expect(head[3]).toBe(255);
   expect(head).not.toEqual(await canvasColor(board, 210, 190));
-  await page.keyboard.press('ArrowUp');
-  await page.clock.runFor(185);
+  if (mobile) await page.locator('[data-control="up"]').tap();
+  else await page.keyboard.press('ArrowUp');
+  await page.clock.runFor(175);
   expect(await canvasColor(board, 210, 190)).toEqual(head);
 }
 
