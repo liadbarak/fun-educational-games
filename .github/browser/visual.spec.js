@@ -39,6 +39,23 @@ const interactions = {
 async function open(page, baseURL, route) {
   contractFor(route);
   await isolatePage(page, baseURL);
+  // Riddles draws from Web Crypto. Seed that source for screenshots only;
+  // functional tests and the application continue to use the browser source.
+  await page.addInitScript(() => {
+    let value = 7937;
+    const original = crypto.getRandomValues.bind(crypto);
+    crypto.getRandomValues = array => {
+      original(array); // Retain the browser's type and size validation.
+      const bytes = new Uint8Array(array.buffer, array.byteOffset, array.byteLength);
+      for (let i = 0; i < bytes.length; i++) {
+        value ^= value << 13;
+        value ^= value >>> 17;
+        value ^= value << 5;
+        bytes[i] = value & 255;
+      }
+      return array;
+    };
+  });
   await page.clock.setFixedTime(new Date('2026-01-01T12:00:00Z'));
   const response = await page.goto(route.route);
   expect(response?.status()).toBe(200);

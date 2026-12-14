@@ -66,19 +66,20 @@ jobs:
           echo "DEPLOYED_REVISION=$revision" >> "$GITHUB_ENV"
           # Comparing against HEAD requires the captured site bytes to be the same
           # as the deployed bytes, even when HEAD contains QA-only changes.
-          python3 .github/regression/production_integrity.py --revision HEAD > "$RUNNER_TEMP/visual-production-integrity.json"
+          mkdir -p .github/browser/visual-provenance
+          python3 .github/regression/production_integrity.py --revision HEAD > .github/browser/visual-provenance/production-integrity.json
       - name: Verify locally served route behavior before initial capture
         if: steps.mode.outputs.capture == 'true'
         run: |
           npm test -- site.spec.js
-          cp test-results/browser-coverage.json "$RUNNER_TEMP/visual-local-coverage.json"
+          cp test-results/browser-coverage.json visual-provenance/local-coverage.json
       - name: Verify live route behavior before initial capture
         if: steps.mode.outputs.capture == 'true'
         env:
           PUZZLETEN_BROWSER_TARGET: production
         run: |
           npm test -- site.spec.js
-          cp test-results/browser-coverage.json "$RUNNER_TEMP/visual-live-coverage.json"
+          cp test-results/browser-coverage.json visual-provenance/live-coverage.json
       - name: Capture candidates and test deliberate visual regressions
         if: steps.mode.outputs.capture == 'true'
         env:
@@ -107,9 +108,7 @@ jobs:
           name: visual-evidence
           path: |
             .github/browser/test-results/
-            ${{ runner.temp }}/visual-production-integrity.json
-            ${{ runner.temp }}/visual-local-coverage.json
-            ${{ runner.temp }}/visual-live-coverage.json
+            .github/browser/visual-provenance/
           if-no-files-found: error
           retention-days: 14
       - name: Mark unapproved references as pending
