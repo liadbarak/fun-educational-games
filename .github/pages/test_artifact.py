@@ -6,7 +6,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from artifact import build_archive, inspect_archive
+from artifact import build_archive, expected_files, inspect_archive
 
 
 class ArtifactTests(unittest.TestCase):
@@ -50,6 +50,16 @@ class ArtifactTests(unittest.TestCase):
         self.make_tar({"index.html": self.files["index.html"]})
         self.assertEqual(self.report()["issues"],
                          [{"kind": "missing_file", "path": "shared/cover.svg"}])
+
+    def test_expected_manifest_cannot_publish_support_files(self):
+        for path in ("tests/debug.html", ".github/private.json", "tools/pin-copy.json",
+                     "riddles/validate.js", "riddles/validate.test.js", "CNAME"):
+            with self.subTest(path=path):
+                manifest = {**self.manifest, "resources": [
+                    *self.manifest["resources"], {"path": path},
+                ]}
+                with self.assertRaisesRegex(ValueError, "support file"):
+                    expected_files(manifest)
 
     def test_does_not_normalize_filename_case(self):
         self.make_tar({"Index.html": self.files["index.html"],

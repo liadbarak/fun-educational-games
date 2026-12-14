@@ -10,7 +10,8 @@ The workflow grants repository read access and has no publication step.
 The shadow builder reuses Site Inventory's source manifest. The archive
 includes the 65 experience routes, shared dependencies, locale variants,
 sitemap, robots, icons, ads.txt and the Google verification page identified
-by Inventory. The inventory's direct and declared dependencies are included.
+by Inventory. The inventory's direct and declared runtime dependencies are included. A
+reference to an excluded support file fails the shadow build.
 The Riddles validation CLI is excluded because it is test tooling. The custom
 domain remains a Pages setting. The authenticated current Pages artifact did
 not contain a CNAME file. The shadow archive packs static Git blobs directly
