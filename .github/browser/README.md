@@ -32,3 +32,9 @@ screenshots aid diagnosis. Visual comparisons and production browser execution
 are separate phases. The mobile project emulates a touch-capable Chromium
 viewport and exercises some controls with taps. Physical devices, OS printing
 and native sharing are outside this check.
+
+The legacy Word Search audio-resilience check injects a deliberate exception.
+The runner identifies it by its exact message and fixture source, records the
+count, and fails on any other browser exception. This legacy check observes
+internal found state. The ordinary Word Search contracts separately require the
+visible found count and word highlight.

@@ -13,8 +13,9 @@ async function diceRoller(page) {
   await page.locator('.dr-preset[data-sides="20"]').click();
   await page.locator('.dr-roll').click();
   const face = page.locator('.dr-results .dr-number');
+  await expect(page.locator('.dr-roll')).toBeEnabled();
   await expect(face).toHaveText(/^(?:[1-9]|1[0-9]|20)$/);
-  await expect(page.locator('.dr-total')).toContainText(await face.innerText());
+  await expect(page.locator('.dr-total span')).toHaveText(await face.innerText());
 }
 
 async function randomNumber(page) {

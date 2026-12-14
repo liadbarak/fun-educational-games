@@ -1,10 +1,14 @@
 import { expect } from '@playwright/test';
 
-export function watchPage(page, baseURL) {
+export function watchPage(page, baseURL, expectedException) {
   const origin = new URL(baseURL).origin;
   const failures = [];
   const local = url => new URL(url).origin === origin;
-  page.on('pageerror', error => failures.push(error.message));
+  let expectedCount = 0;
+  page.on('pageerror', error => {
+    if (expectedException && expectedException(error)) expectedCount++;
+    else failures.push(error.message);
+  });
   page.on('response', response => {
     if (local(response.url()) && response.status() >= 400) {
       failures.push(`${response.status()} ${response.url()}`);
@@ -13,7 +17,10 @@ export function watchPage(page, baseURL) {
   page.on('requestfailed', request => {
     if (local(request.url())) failures.push(`${request.failure()?.errorText} ${request.url()}`);
   });
-  return () => expect(failures, 'Uncaught browser errors or failed site requests').toEqual([]);
+  return () => {
+    expect(failures, 'Uncaught browser errors or failed site requests').toEqual([]);
+    return expectedCount;
+  };
 }
 
 export async function isolatePage(page, baseURL) {

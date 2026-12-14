@@ -11,7 +11,12 @@ const harnesses = execFileSync('git', ['ls-tree', '-r', '--name-only', '-z',
 for (const path of harnesses) {
   test(`existing harness ${basename(path)}`, async ({ page, baseURL }, testInfo) => {
     await isolatePage(page, baseURL);
-    const healthy = watchPage(page, baseURL);
+    // This legacy fixture deliberately replaces Sound.place with a throwing
+    // function. Match its exact source and message only for this harness.
+    const injectedAudioFailure = path === 'tests/index.html'
+      ? error => error.message === 'no audio device' && /\/tests\/wordsearch\.tests\.js:\d+/.test(error.stack ?? '')
+      : undefined;
+    const healthy = watchPage(page, baseURL, injectedAudioFailure);
     try {
       expect((await page.goto('/' + path))?.status()).toBe(200);
       const summary = ['tests/cat-merge.html', 'tests/shape-slice.html'].includes(path)
@@ -31,7 +36,15 @@ for (const path of harnesses) {
       expect(failed, `${path} reported ${text}\n${(await page.locator('body').innerText()).slice(0, 8000)}`).toBe(0);
       expect(passed).toBeGreaterThan(0);
     } finally {
-      healthy();
+      const injected = healthy();
+      if (injectedAudioFailure) {
+        // A future runtime fix may catch the injection before it reaches the
+        // global handler. Any extra occurrence remains a failure.
+        expect(injected).toBeLessThanOrEqual(1);
+        await testInfo.attach('injected-audio-errors', {
+          body: String(injected), contentType: 'text/plain',
+        });
+      }
     }
   });
 }

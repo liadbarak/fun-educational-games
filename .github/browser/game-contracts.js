@@ -98,7 +98,7 @@ async function playGoFish(page) {
   await firstRank.click();
   await expect(page.locator('[data-rank][aria-pressed="true"]')).toHaveCount(1);
   await page.locator('[data-target]:enabled').first().click();
-  await expect(page.locator('[data-gf="log"] li').first()).toBeAttached();
+  await expect(page.locator('[data-gf="log"] li').filter({ hasText: /^You asked / })).toHaveCount(1);
 }
 
 async function playMemory(page) {

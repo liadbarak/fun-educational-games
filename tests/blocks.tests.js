@@ -11,7 +11,12 @@
       read: () => saved, write: (_, value) => { saved = value; },
     }, analytics: (name, params) => events.push({ name, params }), ...config });
   }
-  const tick = () => new Promise(resolve => setTimeout(resolve, 0));
+  function closeDialog(dialog, value) {
+    return new Promise(resolve => {
+      dialog.addEventListener('close', resolve, { once: true });
+      dialog.close(value);
+    });
+  }
   // Use the real Pointer Events path, including the compatibility click after a drag.
   function pointer(target, type, x, y, options = {}) {
     target.dispatchEvent(new PointerEvent(type, { bubbles: true, cancelable: true,
@@ -136,10 +141,10 @@
       app.pieces[0].click(); app.cells[0].click();
       root.querySelector('[data-restart]').click();
       assert(app.dialog.open, 'no confirmation');
-      app.dialog.close('cancel'); await tick();
+      await closeDialog(app.dialog, 'cancel');
       assert(app.game.score === 1, 'cancel lost the run');
       root.querySelector('[data-restart]').click();
-      app.dialog.close('restart'); await tick();
+      await closeDialog(app.dialog, 'restart');
       assert(app.game.score === 0 && app.best === 12, 'confirm failed');
     }],
     ['blocked storage and failed analytics cannot stop a move', () => {
