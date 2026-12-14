@@ -34,3 +34,11 @@ Use the manual [production verification workflow](../.github/regression/README.m
 on main to verify decoded body integrity against the successful deployment's
 source revision. Report the tested revision, failed paths and remaining
 artifact, functional and visual checks.
+
+## Automated browser contracts
+
+Global Regression also runs the [browser suite](../.github/browser/README.md)
+against the actual site served from the integrated checkout. Each discovered
+public route must resolve to an applicable browser contract. Reuse interaction
+flows across locale and theme variants and verify each variant. Include the
+contract and scope of visual coverage in new-page PRs.

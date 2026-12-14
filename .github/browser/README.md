@@ -1,0 +1,34 @@
+# PuzzleTen browser tests
+
+Run these tests from the checkout at the revision being tested. Use Node 22,
+Python 3 and the browser pinned by the package lock.
+
+```sh
+cd .github/browser
+npm ci
+npx --no-install playwright install chromium
+npm test
+```
+
+On Linux CI use `playwright install --with-deps chromium`. Playwright starts a
+local HTTP server at the repository root. The suite uses fresh browser contexts,
+a seeded pseudorandom generator for gameplay, reduced motion and locally served
+resources. Third-party requests are blocked in tests to avoid analytics and
+external dependencies. Production analytics, native integrations and browsers
+other than Chromium require separate verification.
+
+The existing Site Inventory determines the route list. Route family dispatch
+reuses contracts across translations and themed experiences, but both desktop
+and mobile run every variant. Interactive contracts check visible board or
+result state as well as user actions. Content pages check rendered headings and
+applicable navigation or print controls. Unclassified routes fail. New routes
+must receive or qualify for a contract in `contracts.js`. There is no separate
+inventory. Local harnesses under `tests/` are also run as written. Existing
+harness skips, when present, are reported with their reasons.
+
+The browser coverage artifact records the tested revision, route and viewport
+outcomes. Failed checks include Playwright screenshots and traces. These
+screenshots aid diagnosis. Visual comparisons and production browser execution
+are separate phases. The mobile project emulates a touch-capable Chromium
+viewport and exercises some controls with taps. Physical devices, OS printing
+and native sharing are outside this check.

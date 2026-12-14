@@ -5,7 +5,7 @@ import subprocess
 from pathlib import Path, PurePosixPath
 
 from engine import CONTEXT, guard, validate_opportunity
-from guardian import require_approval, DIMENSIONS
+from guardian import require_approval, quality_context, DIMENSIONS
 from scan import scan
 
 def git(root, *args):
@@ -43,6 +43,10 @@ def build_prompt(root, review, decisions, store, *, revision="HEAD"):
     # semantic review text (may echo preferences), and full research reports.
     approved = {k: item[k] for k in ("id","agent","title","scope","rationale",
                                       "success_metric","target_routes","proposed_routes","risks")}
+    qa = quality_context(item, inventory)
+    if "quality_context" in packet and packet["quality_context"] != qa:
+        raise PermissionError("Quality coverage context changed")
+    approved["quality_context"] = qa
     data = json.dumps(approved, ensure_ascii=False, sort_keys=True, indent=2)
     if len(data) > 30000:
         raise ValueError("Handoff exceeds size limit")
@@ -75,6 +79,11 @@ def build_prompt(root, review, decisions, store, *, revision="HEAD"):
         "## Acceptance and validation\n"
         "Implement only the approved objective. Verify affected routes and user journeys, SEO/localization where applicable, "
         "and the stated success metric as a measurement plan (not a guaranteed outcome). "
+        "Record affected routes and dependencies, expected functional and visual changes, protected behavior, "
+        "required coverage, regression risks and actual validation results. "
+        "Every new route needs a browser contract and an applicable visual comparison plan. "
+        "Run the desktop and mobile suite for impacted routes and locale variants. "
+        "Report incomplete checks explicitly. "
         "Run applicable baseline and candidate checks from docs/testing-contract.md, including existing global regression "
         "and module-specific checks. Run browser/mobile checks as applicable; report actual results and unrun checks. "
         "Review the final diff for unrelated changes, and record residual risks.\n\n"

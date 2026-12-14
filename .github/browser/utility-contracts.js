@@ -1,0 +1,102 @@
+import { expect } from '@playwright/test';
+
+const submit = (page, form) => page.locator(`${form} button[type="submit"]`).click();
+
+async function coinFlip(page, { language }) {
+  const faces = { en: /^(Heads|Tails)$/, de: /^(Kopf|Zahl)$/, es: /^(Cara|Cruz)$/ };
+  await page.locator('#quantity').fill('3');
+  await submit(page, '#utility-form');
+  await expect(page.locator('#results .result-chip')).toHaveText(Array(3).fill(faces[language]));
+}
+
+async function diceRoller(page) {
+  await page.locator('.dr-preset[data-sides="20"]').click();
+  await page.locator('.dr-roll').click();
+  const face = page.locator('.dr-results .dr-number');
+  await expect(face).toHaveText(/^(?:[1-9]|1[0-9]|20)$/);
+  await expect(page.locator('.dr-total')).toContainText(await face.innerText());
+}
+
+async function randomNumber(page) {
+  await page.locator('#minimum').fill('5');
+  await page.locator('#maximum').fill('7');
+  await page.locator('#quantity').fill('3');
+  await page.locator('#unique').check();
+  await submit(page, '#utility-form');
+  const items = page.locator('#results .result-chip');
+  await expect(items).toHaveCount(3);
+  expect((await items.allTextContents()).sort()).toEqual(['5', '6', '7']);
+}
+
+async function randomName(page) {
+  await page.locator('#names').fill('Alpha\nBeta\nGamma');
+  await expect(page.locator('#pick-name')).toBeEnabled();
+  await submit(page, '#name-form');
+  await expect(page.locator('#name-results .result-chip')).toHaveText(/^(Alpha|Beta|Gamma)$/);
+}
+
+async function randomTeam(page) {
+  const names = ['Alpha', 'Beta', 'Gamma', 'Delta', 'Epsilon'];
+  await page.locator('#names').fill(names.join('\n'));
+  await page.locator('#team-count').fill('2');
+  await submit(page, '#team-form');
+  const teams = page.locator('#team-results ul');
+  await expect(teams).toHaveCount(2);
+  const groups = await teams.evaluateAll(lists => lists.map(list =>
+    [...list.querySelectorAll('li')].map(item => item.textContent)));
+  expect(groups.map(group => group.length).sort()).toEqual([2, 3]);
+  expect(groups.flat().sort()).toEqual([...names].sort());
+}
+
+async function randomWord(page) {
+  await page.locator('#word-count').selectOption('3');
+  await submit(page, '#word-form');
+  const words = page.locator('#word-results .result-chip');
+  await expect(words).toHaveText(Array(3).fill(/\p{L}+/u));
+  expect(new Set(await words.allTextContents()).size).toBe(3);
+}
+
+async function spinWheel(page) {
+  const options = await page.locator('.rw-option input').evaluateAll(
+    inputs => inputs.map(input => input.value.trim()).filter(Boolean),
+  );
+  expect(options.length).toBeGreaterThan(1);
+  await page.locator('.rw-spin').click();
+  const winner = page.locator('.rw-result-line b');
+  await expect(winner).toBeVisible();
+  expect(options).toContain((await winner.innerText()).trim());
+}
+
+async function yesNo(page, { language }) {
+  await page.locator('#yn-submit').click();
+  await expect(page.locator('#yn-answer')).toHaveText(language === 'de' ? /^(JA|NEIN)$/ : /^(YES|NO)$/);
+  await expect(page.locator('#yn-history li')).toHaveCount(1);
+}
+
+async function riddles(page) {
+  const question = page.locator('#riddle-question');
+  await expect(question).toHaveText(/\S/);
+  const first = await question.innerText();
+  await page.locator('#toggle-hint').click();
+  await expect(page.locator('#riddle-hint')).toBeVisible();
+  await expect(page.locator('#hint-text')).toHaveText(/\S/);
+  await page.locator('#toggle-answer').click();
+  await expect(page.locator('#riddle-answer')).toBeVisible();
+  await expect(page.locator('#answer-text')).toHaveText(/\S/);
+  await page.locator('#next-riddle').click();
+  await expect(question).not.toHaveText(first);
+  await expect(page.locator('#riddle-hint')).toBeHidden();
+  await expect(page.locator('#riddle-answer')).toBeHidden();
+}
+
+export const utilities = {
+  '/coin-flip/': coinFlip,
+  '/dice-roller/': diceRoller,
+  '/random-name-picker/': randomName,
+  '/random-number-generator/': randomNumber,
+  '/random-team-generator/': randomTeam,
+  '/random-word-generator/': randomWord,
+  '/riddles/': riddles,
+  '/spin-the-wheel/': spinWheel,
+  '/yes-or-no-generator/': yesNo,
+};
