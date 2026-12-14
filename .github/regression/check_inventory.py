@@ -18,7 +18,12 @@ def regression_delta(base, candidate):
     resolved = [json.loads(x) for x in sorted(keys(base) - keys(candidate))]
     removed = sorted({p["route"] for p in base["pages"]} -
                      {p["route"] for p in candidate["pages"]})
-    return {"new_findings": new, "existing_findings": existing,
+    def assets(data):
+        return {item["path"] for item in data.get("source_manifest", {}).get("resources", [])
+                if not item["path"].endswith(".html")}
+
+    return {"removed_assets": sorted(assets(base) - assets(candidate)),
+            "new_findings": new, "existing_findings": existing,
             "resolved_findings": resolved, "removed_routes": removed}
 
 
@@ -33,7 +38,7 @@ def main():
     result = regression_delta(base, candidate)
     result.update(base_sha=base["commit_sha"], candidate_sha=candidate["commit_sha"])
     print(json.dumps(result, indent=2, sort_keys=True))
-    return int(bool(result["new_findings"] or result["removed_routes"]))
+    return int(bool(result["new_findings"] or result["removed_routes"] or result["removed_assets"]))
 
 
 if __name__ == "__main__":

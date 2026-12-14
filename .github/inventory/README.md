@@ -15,3 +15,19 @@ pages contains source paths, routes, declared language, family, module, title/he
 quality_findings reports existing inconsistencies without fixing them or failing CI solely because findings exist. Structural failures fail the run. Findings are candidates for owner review, not SEO or deployment conclusions. Direct asset references are not a transitive dependency graph. JS-generated links, robots.txt rules, live availability, analytics and Google indexing are outside this version. A page can exist without being indexed or published.
 
 Source is under .github/ and no generated files are placed in the site tree by CI. GitHub Pages publication settings are not verified by this tool; verify exclusions before relying on them for confidential data. The inventory contains only public source-derived information. Do not add private analytics or credentials.
+
+## Asset integrity and source manifest
+
+Inventory adds dependency paths and source-to-resource edges per route. It
+discovers literal HTML references (including image source sets), CSS URLs and
+imports, literal relative or absolute JS module imports, and declared runtime
+assets. It checks local link targets, tracked paths and casing, empty files,
+SVG/XML/JSON parsing and supported content types. Computed URLs, CSS escapes,
+import maps, inline module imports, fragment targets and browser-injected
+assets need further coverage.
+
+The source manifest lists expected experience routes and tracked runtime
+resources with byte sizes, SHA-256 hashes and allowed MIME types. It includes
+referenced dependencies even in excluded folders. The manifest describes
+expected bytes from Git. Actual Pages artifact contents and unintended
+publication require separate verification.
