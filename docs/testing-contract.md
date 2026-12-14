@@ -42,3 +42,11 @@ against the actual site served from the integrated checkout. Each discovered
 public route must resolve to an applicable browser contract. Reuse interaction
 flows across locale and theme variants and verify each variant. Include the
 contract and scope of visual coverage in new-page PRs.
+
+## Visual baseline review
+
+Review initial desktop and mobile screenshot candidates only after local and
+production checks pass. Approve intentional appearance changes explicitly
+against their visual evidence. The standard visual job compares with
+version-controlled approved references and does not update them. See the
+[browser testing guide](../.github/browser/README.md).

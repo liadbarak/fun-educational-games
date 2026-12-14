@@ -38,3 +38,36 @@ The runner identifies it by its exact message and fixture source, records the
 count, and fails on any other browser exception. This legacy check observes
 internal found state. The ordinary Word Search contracts separately require the
 visible found count and word highlight.
+
+## Visual review and comparison
+
+The Visual regression workflow runs in the digest-pinned official Playwright
+image (Ubuntu Noble, Chromium and bundled fonts), in the same desktop and
+mobile projects as the functional suite. It fixes the UTC display date,
+seeds page randomness, waits for fonts and images, disables visual animation
+during capture, and requires two visually equivalent full-page captures. Both stabilization
+and regression comparison use a 0.1 per-pixel color threshold to disregard
+raster antialiasing variation, with zero pixels allowed to differ above it. Public pages
+receive an initial view. Make10 and Food Rescue also show their started
+boards, and Riddles includes revealed hints and answers.
+
+Before the first candidate capture, CI verifies live response bytes against
+the candidate's source manifest and runs desktop/mobile interaction contracts
+both locally and live. Check the workflow's deployed revision and the visual
+artifact's candidate metadata. Initial screenshots are review material. The
+workflow keeps its final check red until the owner approves the image set.
+
+After approval, add the reviewed files exactly as captured under
+`visual.spec.js-snapshots/{desktop,mobile}/`, and add an `approval.json` there
+with the approved source and deployment revisions, the reviewed run ID, the
+SHA-256 map from `candidate.json`, `status: "approved"` and a reference to the
+owner approval. Future intentional replacements need a review of the actual
+diff and an updated approval record. The evidence artifact includes expected,
+actual and diff images when comparisons fail. The standard check uses
+`updateSnapshots: 'none'`. Repo-level review enforcement belongs to the gate
+setup. Do not use snapshot-update mode to clear a failure.
+
+Run `npm run test:visual` in the pinned environment for comparisons. The
+synthetic visual test mutates its own isolated page and verifies that the same
+comparator detects missing artwork and styling and a removed control. Its
+disposable snapshots are ignored by Git.
