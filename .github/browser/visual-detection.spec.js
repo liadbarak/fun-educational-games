@@ -8,22 +8,28 @@ test('visual comparator rejects missing artwork, CSS, and moved controls', async
   // Public-route reference images are never created or updated by this test.
   const name = 'rendered-fixture.png';
   const path = info.snapshotPath(name);
-  await page.setContent(`
+  const fixture = `
     <style>main { display: grid; gap: 24px; padding: 30px; background: #a2dbf5; }</style>
     <main>
       <svg width="80" height="80"><circle cx="40" cy="40" r="36" fill="coral"/></svg>
       <button style="width: 140px">Start game</button>
     </main>
-  `);
+  `;
+  await page.setContent(fixture);
   const initial = await stableScreenshot(page);
   await mkdir(dirname(path), { recursive: true });
   await writeFile(path, initial);
   matchScreenshot(await stableScreenshot(page), name);
 
   // Use the same snapshot matcher and pixel thresholds as the public routes.
-  for (const change of ['svg', 'style', 'button']) {
-    await page.locator(change).evaluate(element => element.remove());
-    const changed = await stableScreenshot(page);
-    expect(changed).not.toMatchSnapshot(name);
+  const mutations = [
+    () => page.locator('svg').evaluate(element => element.style.visibility = 'hidden'),
+    () => page.locator('style').evaluate(element => element.remove()),
+    () => page.locator('button').evaluate(element => element.style.marginLeft = '32px'),
+  ];
+  for (const mutate of mutations) {
+    await page.setContent(fixture);
+    await mutate();
+    expect(await stableScreenshot(page)).not.toMatchSnapshot(name);
   }
 });

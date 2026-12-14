@@ -46,6 +46,10 @@ async function open(page, baseURL, route) {
   await expect(page.locator('html')).toHaveAttribute('lang', route.language);
   await expect(page.locator('h1').first()).toBeVisible();
   await checkVisibleImages(page);
+  if (route.family === '/shape-slice/') {
+    // The opening tutorial animates out on its own. Capture the ready board.
+    await expect(page.locator('[data-ss="shapes"]')).not.toHaveClass(/ss-demo-original/);
+  }
 }
 
 for (const route of inventory.pages) {
