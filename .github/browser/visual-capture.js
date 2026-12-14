@@ -28,5 +28,6 @@ export async function stableScreenshot(page, info) {
 }
 
 export function matchScreenshot(image, name) {
-  expect(image).toMatchSnapshot(name);
+  // A path segment preserves the URL encoding in reference filenames.
+  expect(image).toMatchSnapshot([name]);
 }

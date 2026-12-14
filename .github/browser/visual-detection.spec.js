@@ -6,8 +6,8 @@ import { matchScreenshot, stableScreenshot } from './visual-capture.js';
 test('visual comparator rejects missing artwork, CSS, and moved controls', async ({ page }, info) => {
   // This baseline exists only inside the ignored synthetic fixture directory.
   // Public-route reference images are never created or updated by this test.
-  const name = 'rendered-fixture.png';
-  const path = info.snapshotPath(name);
+  const name = '%2Ffixture%2F--initial.png';
+  const path = info.snapshotPath([name]);
   const fixture = `
     <style>main { display: grid; gap: 24px; padding: 30px; background: #a2dbf5; }</style>
     <main>
@@ -30,6 +30,6 @@ test('visual comparator rejects missing artwork, CSS, and moved controls', async
   for (const mutate of mutations) {
     await page.setContent(fixture);
     await mutate();
-    expect(await stableScreenshot(page)).not.toMatchSnapshot(name);
+    expect(await stableScreenshot(page)).not.toMatchSnapshot([name]);
   }
 });
