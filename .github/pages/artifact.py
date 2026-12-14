@@ -8,23 +8,32 @@ import tarfile
 from pathlib import Path, PurePosixPath
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "inventory"))
-from scan import git, scan
+from scan import EXCLUDED, git, scan
 
 # This CLI validator is not part of the served Riddles controller.
-SUPPORT_ONLY = {"riddles/validate.js"}
+SUPPORT_ONLY = {"CNAME", "riddles/validate.js"}
 ARCHIVE_LIMIT = 1024 ** 3
+
+
+
+def support_path(path):
+    parts = PurePosixPath(path).parts
+    return (path in SUPPORT_ONLY or parts[0] in EXCLUDED - {"shared"}
+            or any(part.startswith(".") for part in parts)
+            or path.endswith((".test.js", ".tests.js")))
 
 
 def source_manifest(root, revision):
     inventory = scan(root, revision)
     source = inventory["source_manifest"]["resources"]
     for page in inventory["pages"]:
-        if SUPPORT_ONLY.intersection(page["asset_dependencies"]):
-            raise ValueError(f"Route {page['route']} depends on an excluded support file")
+        for path in page["asset_dependencies"]:
+            if support_path(path):
+                raise ValueError(f"Route {page['route']} depends on a support file: {path}")
     return {
         "basis": "pages_shadow_source",
         "revision": inventory["commit_sha"],
-        "resources": [entry for entry in source if entry["path"] not in SUPPORT_ONLY],
+        "resources": [entry for entry in source if not support_path(entry["path"])],
     }
 
 
@@ -51,6 +60,8 @@ def expected_files(manifest):
         path = entry["path"]
         if archive_name(path) != path or path in files:
             raise ValueError(f"Invalid or duplicate expected path: {path}")
+        if support_path(path):
+            raise ValueError(f"Expected manifest contains a support file: {path}")
         files[path] = entry
     if "index.html" not in files:
         raise ValueError("Expected files must include the root index.html")
