@@ -17,6 +17,22 @@ def digest(value):
                                     separators=(",", ":"), allow_nan=False).encode()).hexdigest()
 
 
+
+def quality_context(item, inventory):
+    """Describe route coverage from the same revision used for review."""
+    targets = set(item["target_routes"])
+    families = {p.get("family", p["route"]) for p in inventory["pages"]
+                if p["route"] in targets}
+    affected = [p for p in inventory["pages"]
+                if p["route"] in targets or p.get("family", p["route"]) in families]
+    return {
+        "affected_routes": sorted(targets | {p["route"] for p in affected}),
+        "affected_dependencies": sorted({dependency for p in affected
+                                         for dependency in p.get("asset_dependencies", p.get("local_assets", []))}),
+        "new_routes_require_contracts": sorted(set(item["proposed_routes"])),
+    }
+
+
 def review_batch(report, inventory, store, reviewer=None):
     if report["commit_sha"] != inventory["commit_sha"]:
         raise ValueError("Stale research report")
@@ -57,6 +73,7 @@ def review_batch(report, inventory, store, reviewer=None):
             blockers.append("semantic_review_missing")
         packet = {"schema_version": 1, "commit_sha": inventory["commit_sha"],
                   "opportunity": item, "precheck": precheck, "semantic": semantic,
+                  "quality_context": quality_context(item, inventory),
                   "preference_digest": digest(preferences),
                   "blockers": sorted(set(blockers)), "status": "blocked" if blockers else "awaiting_owner"}
         result.append({"packet": packet, "fingerprint": digest(packet)})

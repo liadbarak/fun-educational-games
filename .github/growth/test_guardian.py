@@ -1,6 +1,7 @@
 import unittest
+
 from copy import deepcopy
-from guardian import review_batch, record_decision, require_approval, feedback_event, DIMENSIONS
+from guardian import review_batch, record_decision, require_approval, feedback_event, quality_context, DIMENSIONS
 from test_growth import opportunity
 from semantic_guardian import semantic_reviewer
 
@@ -60,3 +61,17 @@ class GuardianTests(unittest.TestCase):
         with self.assertRaises(ValueError): self.review()
     def test_external_opt_in(self):
         with self.assertRaises(PermissionError): semantic_reviewer(None,None)
+
+class QualityContextTests(unittest.TestCase):
+    def test_includes_locale_siblings_observed_assets_and_proposed_routes(self):
+        item = {"target_routes": ["/coin/"], "proposed_routes": ["/new/"]}
+        inventory = {"pages": [
+            {"route": "/coin/", "family": "/coin/", "asset_dependencies": ["shared/coin.js"]},
+            {"route": "/de/coin/", "family": "/coin/", "asset_dependencies": ["de/words.json"]},
+            {"route": "/other/", "family": "/other/", "asset_dependencies": ["other.js"]},
+        ]}
+        self.assertEqual(quality_context(item, inventory), {
+            "affected_routes": ["/coin/", "/de/coin/"],
+            "affected_dependencies": ["de/words.json", "shared/coin.js"],
+            "new_routes_require_contracts": ["/new/"],
+        })

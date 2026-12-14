@@ -102,3 +102,33 @@ jobs:
       - name: Inventory unit tests
         if: ${{ !cancelled() }}
         run: python3 -m unittest discover -s .github/inventory -p 'test_*.py'
+  browser:
+    name: Browser functional coverage
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned browser tooling
+        working-directory: .github/browser
+        run: |
+          npm ci --no-audit --no-fund
+          npx --no-install playwright install --with-deps chromium
+      - name: Run desktop and mobile checks
+        working-directory: .github/browser
+        run: npm test
+      - name: Upload browser coverage and failure evidence
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-coverage
+          path: .github/browser/test-results/
+          if-no-files-found: error
+          retention-days: 7
