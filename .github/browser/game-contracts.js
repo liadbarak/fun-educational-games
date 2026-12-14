@@ -5,7 +5,7 @@ const canvasColor = (canvas, x, y) => canvas.evaluate(
   [x, y],
 );
 
-async function startCanvasGame(page) {
+export async function startCanvasGame(page) {
   // The shell first draws on requestAnimationFrame. Advance a paused clock
   // through the first frames before reading board pixels or issuing input.
   await page.clock.install({ time: new Date('2025-01-01T00:00:00Z') });

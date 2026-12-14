@@ -1,0 +1,117 @@
+name: Visual regression
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  deployments: read
+
+jobs:
+  visual:
+    name: Visual screenshots and comparison
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    container:
+      image: mcr.microsoft.com/playwright:v1.58.2-noble@sha256:6446946a1d9fd62d9ae501312a2d76a43ee688542b21622056a372959b65d63d
+      options: --ipc=host
+    defaults:
+      run:
+        shell: bash
+        working-directory: .github/browser
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install locked visual test dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Select review or comparison mode
+        id: mode
+        run: |
+          if [[ -f visual.spec.js-snapshots/approval.json ]]; then
+            echo 'capture=false' >> "$GITHUB_OUTPUT"
+          else
+            echo 'capture=true' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Confirm live source parity before initial capture
+        if: steps.mode.outputs.capture == 'true'
+        working-directory: .
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          fetch_api() {
+            curl --silent --show-error --fail --max-time 15 \
+              -H "Authorization: Bearer $GH_TOKEN" \
+              "https://api.github.com/repos/$GITHUB_REPOSITORY/$1"
+          }
+          deployment="$(fetch_api 'deployments?environment=github-pages&per_page=1')"
+          read -r deployment_id revision < <(node -e '
+            const [current] = JSON.parse(process.argv[1]);
+            if (!current || !/^[a-f0-9]{40}$/.test(current.sha)) process.exit(1);
+            console.log(current.id, current.sha);
+          ' "$deployment")
+          [[ "$deployment_id" =~ ^[0-9]+$ && "$revision" =~ ^[0-9a-f]{40}$ ]]
+          git merge-base --is-ancestor "$revision" HEAD
+          state="$(fetch_api "deployments/$deployment_id/statuses?per_page=1")"
+          node -e 'if (JSON.parse(process.argv[1])[0]?.state !== "success") process.exit(1)' "$state"
+          echo "DEPLOYMENT_ID=$deployment_id" >> "$GITHUB_ENV"
+          echo "DEPLOYED_REVISION=$revision" >> "$GITHUB_ENV"
+          # Comparing against HEAD requires the captured site bytes to be the same
+          # as the deployed bytes, even when HEAD contains QA-only changes.
+          python3 .github/regression/production_integrity.py --revision HEAD > "$RUNNER_TEMP/visual-production-integrity.json"
+      - name: Verify locally served route behavior before initial capture
+        if: steps.mode.outputs.capture == 'true'
+        run: |
+          npm test -- site.spec.js
+          cp test-results/browser-coverage.json "$RUNNER_TEMP/visual-local-coverage.json"
+      - name: Verify live route behavior before initial capture
+        if: steps.mode.outputs.capture == 'true'
+        env:
+          PUZZLETEN_BROWSER_TARGET: production
+        run: |
+          npm test -- site.spec.js
+          cp test-results/browser-coverage.json "$RUNNER_TEMP/visual-live-coverage.json"
+      - name: Capture candidates and test deliberate visual regressions
+        if: steps.mode.outputs.capture == 'true'
+        env:
+          PUZZLETEN_VISUAL_MODE: candidate
+        run: |
+          npm run test:visual
+          node visual-manifest.js record
+      - name: Ensure the deployment stayed current during capture
+        if: steps.mode.outputs.capture == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          latest="$(curl --silent --show-error --fail --max-time 15 \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            "https://api.github.com/repos/$GITHUB_REPOSITORY/deployments?environment=github-pages&per_page=1")"
+          node -e 'if (String(JSON.parse(process.argv[1])[0]?.id) !== process.env.DEPLOYMENT_ID) process.exit(1)' "$latest"
+      - name: Validate approval provenance and compare screenshots
+        if: steps.mode.outputs.capture == 'false'
+        run: |
+          node visual-manifest.js verify
+          npm run test:visual
+      - name: Upload visual evidence
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: visual-evidence
+          path: |
+            .github/browser/test-results/
+            ${{ runner.temp }}/visual-production-integrity.json
+            ${{ runner.temp }}/visual-local-coverage.json
+            ${{ runner.temp }}/visual-live-coverage.json
+          if-no-files-found: error
+          retention-days: 14
+      - name: Mark unapproved references as pending
+        if: steps.mode.outputs.capture == 'true'
+        run: |
+          echo "::error::Initial screenshot candidates need owner approval before they can be committed as visual references."
+          exit 1

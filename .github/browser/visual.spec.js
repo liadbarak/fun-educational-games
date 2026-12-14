@@ -1,0 +1,66 @@
+import { expect, test } from '@playwright/test';
+import { mkdir, writeFile } from 'node:fs/promises';
+import { dirname, join } from 'node:path';
+import { contractFor } from './contracts.js';
+import { startCanvasGame } from './game-contracts.js';
+import { inventory } from './inventory.js';
+import { checkVisibleImages, isolatePage, watchPage } from './page-health.js';
+import { matchScreenshot, routeSnapshotName, stableScreenshot } from './visual-capture.js';
+
+const candidateOnly = process.env.PUZZLETEN_VISUAL_MODE === 'candidate';
+
+async function takeScreenshot(page, info, route, state) {
+  const name = routeSnapshotName(route, state);
+  const image = await stableScreenshot(page);
+  if (candidateOnly) {
+    const path = join('test-results/visual-candidates', info.project.name, name);
+    await mkdir(dirname(path), { recursive: true });
+    await writeFile(path, image);
+  } else {
+    matchScreenshot(image, name);
+  }
+}
+
+const interactions = {
+  '/maketen/': { state: 'started', run: startCanvasGame },
+  '/snake/': { state: 'started', run: startCanvasGame },
+  '/riddles/': {
+    state: 'answer-revealed',
+    async run(page) {
+      await expect(page.locator('#riddle-question')).toHaveText(/\S/);
+      await page.locator('#toggle-hint').click();
+      await page.locator('#toggle-answer').click();
+      await expect(page.locator('#riddle-hint')).toBeVisible();
+      await expect(page.locator('#riddle-answer')).toBeVisible();
+    },
+  },
+};
+
+async function open(page, baseURL, route) {
+  contractFor(route);
+  await isolatePage(page, baseURL);
+  await page.clock.setFixedTime(new Date('2026-01-01T12:00:00Z'));
+  const response = await page.goto(route.route);
+  expect(response?.status()).toBe(200);
+  await expect(page).toHaveTitle(route.title);
+  await expect(page.locator('html')).toHaveAttribute('lang', route.language);
+  await expect(page.locator('h1').first()).toBeVisible();
+  await checkVisibleImages(page);
+}
+
+for (const route of inventory.pages) {
+  const interaction = interactions[route.route];
+  const states = [{ state: 'initial' }, ...(interaction ? [interaction] : [])];
+  for (const { state, run } of states) {
+    test(`${route.route} ${state}`, async ({ page, baseURL }, info) => {
+      const healthy = watchPage(page, baseURL);
+      try {
+        await open(page, baseURL, route);
+        if (run) await run(page);
+        await takeScreenshot(page, info, route.route, state);
+      } finally {
+        healthy();
+      }
+    });
+  }
+}
