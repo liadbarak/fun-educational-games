@@ -10,7 +10,7 @@ npx --no-install playwright install chromium
 npm test
 ```
 
-On Linux CI use `playwright install --with-deps chromium`. Playwright starts a
+CI pins Ubuntu 24.04 for the locked browser build. On Linux CI use `playwright install --with-deps chromium`. Playwright starts a
 local HTTP server at the repository root. The suite uses fresh browser contexts,
 a seeded pseudorandom generator for gameplay, reduced motion and locally served
 resources. Third-party requests are blocked in tests to avoid analytics and
