@@ -12,7 +12,10 @@ export default defineConfig({
     use: { ...project.use, deviceScaleFactor: 1 },
   })),
   outputDir: 'test-results/visual',
-  reporter: [['list']],
+  reporter: [
+    ['list'],
+    ['json', { outputFile: 'test-results/visual-summary.json' }],
+  ],
   snapshotPathTemplate: '{testDir}/{testFilePath}-snapshots/{projectName}/{arg}{ext}',
   updateSnapshots: 'none',
   expect: {
