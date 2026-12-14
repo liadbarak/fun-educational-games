@@ -4,9 +4,12 @@ import json
 import subprocess
 import xml.etree.ElementTree as ET
 from collections import defaultdict
+from functools import lru_cache
 from html.parser import HTMLParser
 from pathlib import Path, PurePosixPath
 from urllib.parse import urljoin, urlsplit
+
+from assets import build_manifest, css_references, inspect_assets, srcset_references
 
 ORIGIN = "https://puzzleten.com"
 EXCLUDED = {"tests", "tools", "docs", "shared", ".github"}
@@ -22,6 +25,7 @@ class Page(HTMLParser):
         self.robots = []
         self.links = []
         self.assets = []
+        self.resource_refs = []
         self.title = ""
         self.headings = []
         self.capture = None
@@ -48,7 +52,20 @@ class Page(HTMLParser):
             self.links.append(a["href"])
         elif tag == "script" and a.get("src"):
             self.assets.append(a["src"])
-        if tag in {"title", "h1", "h2", "h3"}:
+        if tag == "script" and a.get("src"):
+            self.resource_refs.append(a["src"])
+        if tag == "link" and a.get("href") and {"stylesheet", "preload", "modulepreload", "icon", "apple-touch-icon"}.intersection(rel):
+            self.resource_refs.append(a["href"])
+        if tag in {"img", "source", "video", "audio", "track", "iframe", "input"}:
+            self.resource_refs.extend(a[key] for key in ("src", "poster") if a.get(key))
+        if tag in {"image", "use"}:
+            self.resource_refs.extend(a[key] for key in ("href", "xlink:href") if a.get(key))
+        for key in ("srcset", "imagesrcset"):
+            if a.get(key):
+                self.resource_refs.extend(srcset_references(a[key]))
+        if a.get("style"):
+            self.resource_refs.extend(css_references(a["style"]))
+        if tag in {"title", "h1", "h2", "h3", "style"}:
             self.capture = tag
             self.buffer = []
 
@@ -61,6 +78,8 @@ class Page(HTMLParser):
             value = " ".join("".join(self.buffer).split())
             if tag == "title":
                 self.title = value
+            elif tag == "style":
+                self.resource_refs.extend(css_references("".join(self.buffer)))
             elif value:
                 self.headings.append(value)
             self.capture = None
@@ -93,20 +112,26 @@ def scan(root, revision="HEAD"):
     paths = sorted(p for p in paths if p)
     path_set = set(paths)
 
+    @lru_cache(maxsize=None)
+    def read_bytes(path):
+        return git(root, "show", sha + ":" + path)
+
     def read(path):
-        return git(root, "show", sha + ":" + path).decode("utf-8")
+        return read_bytes(path).decode("utf-8")
 
     sitemap = ET.fromstring(read("sitemap.xml"))
     urls = {x.text.strip() for x in sitemap.findall(".//{*}loc") if x.text}
     docs = [p for p in paths if PurePosixPath(p).name.lower() in {"readme.md", "agents.md"} or p.startswith("docs/") and p.endswith(".md")]
     tests = [p for p in paths if p.startswith("tests/") or p.endswith((".test.js", ".tests.js", "_test.py", "test_scan.py"))]
     pages = []
+    parsed = {}
     issues = []
     for p in paths:
         if not p.endswith(".html") or p.split("/")[0] in EXCLUDED or p.startswith(".") or ("/" not in p and p.startswith("google")):
             continue
         html = Page(read(p))
         r = route(p)
+        parsed[r] = html
         parts = PurePosixPath(p).parts
         # A locale prefix is inferred only when it matches the declared language.
         localized = len(parts) >= 3 and parts[0] == html.lang
@@ -162,16 +187,21 @@ def scan(root, revision="HEAD"):
     home_links = set(by_route.get("/", {}).get("internal_links", []))
     for page in pages:
         page["linked_from_home"] = page["route"] in home_links
+    resources, asset_findings = inspect_assets(pages, parsed, path_set, read_bytes, local_url)
+    manifest, manifest_findings = build_manifest(pages, paths, resources, read_bytes, EXCLUDED)
+    issues += asset_findings + manifest_findings
+    issues = list({json.dumps(issue, sort_keys=True): issue for issue in issues}.values())
     inventory = {
         "schema_version": SCHEMA_VERSION, "commit_sha": sha, "origin": ORIGIN,
-        "pages": pages, "families": dict(sorted(families.items())),
+        "pages": pages,
+        "source_manifest": {"basis": "tracked_source", "resources": manifest}, "families": dict(sorted(families.items())),
         "documentation": docs, "test_files": tests,
         "workflows": [p for p in paths if p.startswith(".github/workflows/")],
         "shared_files": [p for p in paths if p.startswith("shared/")],
         "quality_findings": sorted(issues, key=lambda x: json.dumps(x, sort_keys=True)),
         "limitations": ["Source snapshot, not deployment or indexing status.",
                          "Headings are observed text, not a verified feature taxonomy.",
-                         "Asset dependencies are direct HTML references, not a transitive graph.",
+                         "Asset graph covers literal HTML, CSS and module references and declared runtime paths. Computed references require browser coverage.",
                          "Test files are discovered, not mapped to coverage or execution results.",
                          "Robots.txt rules and JS-generated links are not evaluated."],
     }

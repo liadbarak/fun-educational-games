@@ -36,7 +36,7 @@ jobs:
         run: python3 tests/sudoku-difficulty.py
       - name: Syntax-check tracked JavaScript
         if: ${{ !cancelled() }}
-        run: git ls-files -z -- '*.js' | xargs -0 -r -n 1 node --check
+        run: git ls-files -z -- '*.js' '*.mjs' | xargs -0 -r -n 1 node --check
       - name: Inventory unit tests
         if: ${{ !cancelled() }}
         run: python3 -m unittest discover -s .github/inventory -p 'test_*.py'
@@ -98,7 +98,7 @@ jobs:
         run: python3 tests/sudoku-difficulty.py
       - name: Syntax-check tracked JavaScript
         if: ${{ !cancelled() }}
-        run: git ls-files -z -- '*.js' | xargs -0 -r -n 1 node --check
+        run: git ls-files -z -- '*.js' '*.mjs' | xargs -0 -r -n 1 node --check
       - name: Inventory unit tests
         if: ${{ !cancelled() }}
         run: python3 -m unittest discover -s .github/inventory -p 'test_*.py'

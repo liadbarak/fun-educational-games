@@ -12,3 +12,29 @@ python3 .github/regression/check_inventory.py --base <base-commit-sha>
 Run the existing commands in docs/testing-contract.md as well. The workflow reports step outcomes in Actions; the comparison JSON is uploaded even if the comparison fails. Browser HTML harnesses are not executed by this workflow; syntax checks are not browser tests. Browser/mobile and production validation remain required where relevant.
 
 This change does not configure branch protection. To make the candidate check mandatory before merge, the owner must configure the appropriate required status check after verifying the first run. Existing workflows and tests remain unchanged. No runtime assets, private data or generated artifacts are committed.
+
+## Asset delta and production verification
+
+The regression delta fails on removed source manifest assets, including
+unreferenced assets. Global Regression checks syntax for tracked JS and MJS.
+
+Run a read-only check from the repository root using the confirmed successful
+Pages deployment SHA:
+
+```sh
+python3 .github/regression/production_integrity.py --revision DEPLOYED_SHA > /tmp/production-integrity.json
+```
+
+The manual **Production integrity** workflow on main requires the latest Pages
+deployment to have succeeded and checks that it stayed the latest during the
+run. It reports per-route coverage and failed responses. The checker uses
+bounded parallel GETs and retries. It verifies decoded size, hash and MIME and
+fails on unexpected redirects. A pass verifies source parity for listed URLs.
+The exact build archive, unexpected published files, browser interactions and
+appearance still need separate checks. Build transformations will need
+expectations derived from the actual published artifact.
+
+Run both Inventory and Regression unit suites. Their isolated fixtures cover
+missing and deleted assets, case mismatches, empty or invalid SVG, invalid
+JSON, broken links, decompression, empty/corrupt HTTP 200 responses, wrong MIME,
+redirects and truncated transfers.

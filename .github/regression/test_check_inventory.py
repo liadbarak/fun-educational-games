@@ -22,6 +22,12 @@ class DeltaTests(unittest.TestCase):
         self.assertEqual(result["new_findings"], [issue])
         self.assertEqual(result["removed_routes"], ["/game/"])
 
+    def test_removed_unreferenced_asset(self):
+        base = fixture(["/"], [])
+        base["source_manifest"] = {"resources": [{"path": "shared/cover.svg"}]}
+        result = regression_delta(base, fixture(["/"], []))
+        self.assertEqual(result["removed_assets"], ["shared/cover.svg"])
+
     def test_resolved_finding(self):
         issue = {"kind": "language_family_link_missing", "route": "/", "target": "/es/"}
         result = regression_delta(fixture(["/"], [issue]), fixture(["/"], []))

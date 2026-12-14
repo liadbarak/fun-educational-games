@@ -54,6 +54,41 @@ class InventoryTest(unittest.TestCase):
         self.put("new/index.html", "untracked")
         self.assertEqual(before, json.dumps(scan(self.root), sort_keys=True))
 
+    def test_asset_integrity_fixtures(self):
+        self.put("index.html", """
+            <link rel="stylesheet" href="/missing.css">
+            <link rel="stylesheet" href="/shared/site.css">
+            <link rel="modulepreload" href="/shared/start.mjs">
+            <img src="/missing.png" srcset="/shared/empty.svg 1x, /shared/Broken.svg 2x">
+            <img src="/shared/PHOTO.png">
+            <a href="/absent/">Absent</a>
+        """)
+        self.put("shared/site.css", '@import "other.css";')
+        self.put("shared/other.css", "body { background: url(bg.svg) }")
+        self.put("shared/start.mjs", 'import { value } from "./dep.mjs";')
+        self.put("shared/dep.mjs", 'export const value = 1;')
+        self.put("shared/empty.svg", "")
+        self.put("shared/Broken.svg", "<svg")
+        self.put("shared/photo.png", "fixture")
+        self.put("game/data.json", '{"x": NaN}')
+        self.git("add", ".")
+        self.git("commit", "-qm", "asset fixtures")
+        data = scan(self.root)
+        issues = {(issue["kind"], issue.get("path")) for issue in data["quality_findings"]}
+        self.assertLessEqual({
+            ("missing_local_asset", "missing.css"),
+            ("missing_local_asset", "missing.png"),
+            ("missing_local_asset", "shared/bg.svg"),
+            ("empty_local_asset", "shared/empty.svg"),
+            ("invalid_local_asset", "shared/Broken.svg"),
+            ("invalid_local_asset", "game/data.json"),
+            ("case_mismatched_asset", "shared/PHOTO.png"),
+            ("broken_internal_link", "/absent/"),
+        }, issues)
+        home = next(page for page in data["pages"] if page["route"] == "/")
+        self.assertIn({"source": "shared/start.mjs", "path": "shared/dep.mjs"}, home["asset_edges"])
+        self.assertIn({"source": "shared/other.css", "path": "shared/bg.svg"}, home["asset_edges"])
+
     def test_validation_rejects_duplicates(self):
         data = scan(self.root)
         data["pages"].append(data["pages"][0])

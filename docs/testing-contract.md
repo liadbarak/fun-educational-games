@@ -24,3 +24,13 @@ For analytics changes, verify event names, payload meaning, triggers and privacy
 ## CI and evidence
 Existing workflows under .github/workflows/ have module-specific path filters. Inspect them and do not assume they execute the whole suite. A global regression workflow is a separate proposed change, not introduced by this document.
 Record commands, target revision, pass/fail results and counts when available, browser checks, baseline failures and checks not run with reasons. Report blockers rather than marking them passed. Before requesting review, inspect the final diff for scope and unintended modifications. No automatic merge/deploy; unresolved regressions block readiness.
+
+## Source asset and production integrity
+
+Global Regression compares the Site Inventory dependency graph and source
+manifest with the target revision. See the
+[inventory contract](../.github/inventory/README.md) for discovery boundaries.
+Use the manual [production verification workflow](../.github/regression/README.md)
+on main to verify decoded body integrity against the successful deployment's
+source revision. Report the tested revision, failed paths and remaining
+artifact, functional and visual checks.
