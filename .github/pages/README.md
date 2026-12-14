@@ -114,3 +114,28 @@ recommending a same-revision redeploy. If the failure reproduces from the
 artifact, investigate the build or runtime change. Document evidence and the
 proposed recovery action for the owner. Merge, deployment, reverts and
 rollbacks stay owner-controlled.
+
+## Validated publishing rehearsal and activation
+
+The **Validated Pages publishing** workflow is manually dispatched. Dispatch
+from main with Publish unchecked to build the exact archive and exercise HTTP,
+desktop/mobile interaction and visual comparison against the current live
+site. The rehearsal may report a diff if the current live revision differs
+from main. The branch-source Pages settings need no change for this rehearsal.
+
+Before the first publication, review the current extra published URLs against
+the 213-file policy. With owner approval, select **GitHub Actions** as the
+source under **Settings → Pages** and keep the current custom domain. Dispatch
+**Validated Pages publishing** from main with Publish checked and enter the
+full commit SHA. The workflow serializes publications and rechecks the current
+main SHA before calling Pages. It consumes the verified archive from its own
+build. Only the deployment job has Pages and OIDC write permissions.
+
+After a successful publication, wait for the HTTP check to verify decoded
+bodies against the archive manifest and for functional and visual checks to
+pass. The HTTP gate retries with bounded delays. If HTTP verification fails,
+stop at the evidence and diagnose the failing routes before relying on browser
+results. A rehearsal and a production deployment both upload verification
+evidence. Enabling the source switch and dispatching a live release are owner
+decisions. Standard Pages changes are no longer published by a branch push
+once the owner switches sources.

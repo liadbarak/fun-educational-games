@@ -15,7 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "inventory"))
 from scan import ORIGIN, scan
 
 
-def check_resource(origin, expected, attempts):
+def check_resource(origin, expected, attempts, retry_delay=2):
     url = origin + quote(expected["url"], safe="/")
     results = []
     with tempfile.TemporaryDirectory() as directory:
@@ -26,6 +26,7 @@ def check_resource(origin, expected, attempts):
             response = subprocess.run(
                 ["curl", "--disable", "--silent", "--show-error", "--compressed",
                  "--connect-timeout", "5", "--max-time", "15",
+                 "--header", "Cache-Control: no-cache",
                  "--max-filesize", str(max(1024 * 1024, expected["bytes"] * 2)),
                  "--output", str(body), "--write-out", "%{http_code}\n%{content_type}\n%header{content-length}",
                  "--", url],
@@ -55,14 +56,30 @@ def check_resource(origin, expected, attempts):
             if not errors:
                 break
             if attempt + 1 < attempts:
-                time.sleep(2 ** (attempt + 1))
+                time.sleep(retry_delay * (2 ** attempt))
     return {"expected": expected, "attempts": results, "passed": not results[-1]["errors"]}
 
 
-def check_site(inventory, attempts):
-    resources = inventory["source_manifest"]["resources"]
+def load_deployment_manifest(path, inventory):
+    manifest = json.loads(path.read_text(encoding="utf-8"))
+    if manifest["basis"] != "pages_shadow_source" or manifest["revision"] != inventory["commit_sha"]:
+        raise ValueError("Artifact manifest does not belong to the checked deployment revision")
+    source = {entry["path"]: entry for entry in inventory["source_manifest"]["resources"]}
+    entries = manifest["resources"]
+    paths = {entry["path"] for entry in entries}
+    if not entries or len(entries) != len(paths) or any(source.get(e["path"]) != e for e in entries):
+        raise ValueError("Artifact manifest has duplicate, unknown, or changed source entries")
+    for page in inventory["pages"]:
+        if not {page["path"], *page["asset_dependencies"]} <= paths:
+            raise ValueError(f"Artifact manifest lacks a route or dependency for {page['route']}")
+    return manifest
+
+
+def check_site(inventory, attempts, deployment_manifest=None, retry_delay=2):
+    source = deployment_manifest or inventory["source_manifest"]
+    resources = source["resources"]
     with ThreadPoolExecutor(max_workers=4) as workers:
-        checks = list(workers.map(lambda entry: check_resource(ORIGIN, entry, attempts), resources))
+        checks = list(workers.map(lambda entry: check_resource(ORIGIN, entry, attempts, retry_delay), resources))
     by_path = {item["expected"]["path"]: item for item in checks}
     pages = []
     for page in inventory["pages"]:
@@ -75,7 +92,7 @@ def check_site(inventory, attempts):
                       "production": {"passed": not failed, "failed_paths": failed}})
     passed = all(item["passed"] for item in checks) and all(p["production"]["passed"] for p in pages)
     return {"checked_at": datetime.now(timezone.utc).isoformat(),
-            "revision": inventory["commit_sha"], "basis": inventory["source_manifest"]["basis"],
+            "revision": inventory["commit_sha"], "basis": "validated_pages_artifact" if deployment_manifest else source["basis"],
             "origin": ORIGIN, "passed": passed, "pages": pages, "resources": checks}
 
 
@@ -84,8 +101,12 @@ def main():
     parser.add_argument("--root", type=Path, default=Path.cwd())
     parser.add_argument("--revision", required=True)
     parser.add_argument("--attempts", type=int, choices=(1, 2, 3), default=3)
+    parser.add_argument("--artifact-manifest", type=Path)
+    parser.add_argument("--retry-delay", type=int, choices=(2, 10), default=2)
     args = parser.parse_args()
-    report = check_site(scan(args.root, args.revision), args.attempts)
+    inventory = scan(args.root, args.revision)
+    manifest = load_deployment_manifest(args.artifact_manifest, inventory) if args.artifact_manifest else None
+    report = check_site(inventory, args.attempts, manifest, args.retry_delay)
     print(json.dumps(report, indent=2, sort_keys=True))
     return int(not report["passed"])
 

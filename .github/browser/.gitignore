@@ -3,3 +3,4 @@ playwright-report/
 test-results/
 visual-detection.spec.js-snapshots/
 visual-provenance/
+production-browser-evidence/

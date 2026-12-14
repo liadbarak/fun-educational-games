@@ -1,10 +1,13 @@
+import json
+import tempfile
+from pathlib import Path
 import gzip
 import hashlib
 import threading
 import unittest
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-from production_integrity import check_resource
+from production_integrity import check_resource, load_deployment_manifest
 
 PAYLOAD = b'.game { display: block; }'
 
@@ -70,3 +73,25 @@ class ProductionIntegrityTests(unittest.TestCase):
     def test_redirect_and_truncated_transfer_fail(self):
         self.assertIn("unexpected_http_status", self.check("/redirect.css")["attempts"][0]["errors"])
         self.assertFalse(self.check("/truncated.css")["passed"])
+
+class DeploymentManifestTests(unittest.TestCase):
+    def test_requires_matching_revision_resources_and_route_coverage(self):
+        page = {"path": "index.html", "route": "/", "asset_dependencies": ["app.js"]}
+        resources = [{"path": "index.html"}, {"path": "app.js"}, {"path": "tools.js"}]
+        inventory = {"commit_sha": "a" * 40, "pages": [page],
+                     "source_manifest": {"resources": resources}}
+        manifest = {"basis": "pages_shadow_source", "revision": "a" * 40,
+                    "resources": resources[:2]}
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "manifest.json"
+            path.write_text(json.dumps(manifest))
+            self.assertEqual(load_deployment_manifest(path, inventory), manifest)
+            for change, error in [
+                ({"revision": "b" * 40}, "checked deployment revision"),
+                ({"resources": resources[:1]}, "route or dependency"),
+                ({"resources": [*resources[:2], {"path": "unexpected.js"}]}, "unknown"),
+                ({"resources": [*resources[:2], resources[0]]}, "duplicate"),
+            ]:
+                path.write_text(json.dumps({**manifest, **change}))
+                with self.assertRaisesRegex(ValueError, error):
+                    load_deployment_manifest(path, inventory)

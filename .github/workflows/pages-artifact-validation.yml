@@ -5,6 +5,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  workflow_call:
+    inputs:
+      package_name:
+        type: string
+        default: pages-shadow-package
 
 permissions:
   contents: read
@@ -61,7 +66,7 @@ jobs:
       - name: Upload verified shadow archive
         uses: actions/upload-artifact@v4
         with:
-          name: pages-shadow-package
+          name: ${{ inputs.package_name || 'pages-shadow-package' }}
           path: ${{ runner.temp }}/pages-shadow/package/artifact.tar
           if-no-files-found: error
           retention-days: 7
