@@ -11,7 +11,7 @@ const candidateOnly = process.env.PUZZLETEN_VISUAL_MODE === 'candidate';
 
 async function takeScreenshot(page, info, route, state) {
   const name = routeSnapshotName(route, state);
-  const image = await stableScreenshot(page);
+  const image = await stableScreenshot(page, info);
   if (candidateOnly) {
     const path = join('test-results/visual-candidates', info.project.name, name);
     await mkdir(dirname(path), { recursive: true });
@@ -46,6 +46,9 @@ async function open(page, baseURL, route) {
   await expect(page.locator('html')).toHaveAttribute('lang', route.language);
   await expect(page.locator('h1').first()).toBeVisible();
   await checkVisibleImages(page);
+  if (route.family === '/riddles/') {
+    await expect(page.locator('#riddle-question')).toHaveText(/\S/);
+  }
   if (route.family === '/shape-slice/') {
     // The opening tutorial animates out on its own. Capture the ready board.
     await expect(page.locator('[data-ss="shapes"]')).not.toHaveClass(/ss-demo-original/);

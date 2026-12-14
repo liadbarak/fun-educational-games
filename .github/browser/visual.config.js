@@ -4,6 +4,12 @@ import functional from './playwright.config.js';
 export default defineConfig({
   ...functional,
   testMatch: ['visual.spec.js', 'visual-detection.spec.js'],
+  // Keep touch and mobile viewport emulation while rasterizing at one device
+  // pixel per CSS pixel. Fractional scaling can shift full-page raster samples.
+  projects: functional.projects.map(project => ({
+    ...project,
+    use: { ...project.use, deviceScaleFactor: 1 },
+  })),
   outputDir: 'test-results/visual',
   reporter: [['list']],
   snapshotPathTemplate: '{testDir}/{testFilePath}-snapshots/{projectName}/{arg}{ext}',

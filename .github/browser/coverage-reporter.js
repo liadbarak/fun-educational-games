@@ -1,6 +1,9 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { inventory } from './inventory.js';
 
+const production = process.env.PUZZLETEN_BROWSER_TARGET === 'production';
+const unverified = { desktop: 'unverified', mobile: 'unverified' };
+
 export default class CoverageReporter {
   results = new Map();
 
@@ -15,21 +18,22 @@ export default class CoverageReporter {
   }
 
   onEnd(result) {
-    const pages = inventory.pages.map(page => ({
-      route: page.route,
-      language: page.language,
-      family: page.family,
-      assetDependencies: page.asset_dependencies,
-      functional: {
-        desktop: this.results.get(page.route)?.desktop ?? 'unverified',
-        mobile: this.results.get(page.route)?.mobile ?? 'unverified',
-      },
-      visual: 'unverified',
-      productionBrowser: 'unverified',
-    }));
+    const pages = inventory.pages.map(page => {
+      const outcomes = { ...unverified, ...this.results.get(page.route) };
+      return {
+        route: page.route,
+        language: page.language,
+        family: page.family,
+        assetDependencies: page.asset_dependencies,
+        functional: production ? unverified : outcomes,
+        visual: 'unverified',
+        productionBrowser: production ? outcomes : 'unverified',
+      };
+    });
     mkdirSync('test-results', { recursive: true });
     writeFileSync('test-results/browser-coverage.json', JSON.stringify({
       revision: inventory.commit_sha,
+      target: production ? 'production' : 'local',
       status: result.status,
       pages,
     }, null, 2) + '\n');
