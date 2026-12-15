@@ -7,6 +7,7 @@
     "desktop/%2F--initial.png": "9dd472ec77db26630f81744f381124c4ade35e7e5de67f999de8ef21647b303a",
     "desktop/%2Fabout.html--initial.png": "d1ef6ee862bfadb8c06eb66d1f3893d6f93b925f0cacc7975a9909f11dcb9784",
     "desktop/%2Fblocks%2F--initial.png": "9f49fb4314a832498990fef818de07bf2eb96d6ae1362dad825f8264780ac6be",
+    "desktop/%2Fbrain-games%2Fsequence-memory%2F--initial.png": "75fa7dd280a33fc78c38f6a0c266524167c2ee456988490d67d3fe81ceb0ad34",
     "desktop/%2Fcat-merge%2F--initial.png": "db7c8313231888493071d1fc0ff28d160829859320e671063ef44a55eb0cb3b0",
     "desktop/%2Fcoin-flip%2F--initial.png": "a13dd7fc3389b8ce08506416a8610ff568faa52ffc823a99583b2b8215040f5e",
     "desktop/%2Fcolor-pop%2F--initial.png": "7bee56c07328380d7ea0e11614ef3dc2c21dd63e866e938cd13033b961b82fd3",
@@ -76,6 +77,7 @@
     "mobile/%2F--initial.png": "1e0f4b7f3c99701dba5bd9e06376af29a7bc1894ac5508a3dfe22ac3aedfd716",
     "mobile/%2Fabout.html--initial.png": "d4736eb9d8662f08c6b1b345ce75eee3ffa2394db720d77d5721435a23e4a692",
     "mobile/%2Fblocks%2F--initial.png": "486698de592122fe72d1efe523f18532e0ca0ffda9f7a6e3778fbeb0379a38da",
+    "mobile/%2Fbrain-games%2Fsequence-memory%2F--initial.png": "279c4e13b856622af0c863d050d2656765ad0d669ff341cf30c0b04fa10bee12",
     "mobile/%2Fcat-merge%2F--initial.png": "ebf5c412cc576faaff1802577ca8f926b425706775f9a89e1a3d8bdc34f54ac8",
     "mobile/%2Fcoin-flip%2F--initial.png": "9826b0caa1ff73c60c0e39e18af2f3a512095866b85106fc551a5614fd05d3ea",
     "mobile/%2Fcolor-pop%2F--initial.png": "f1d8f5bc97e79e5c775c89e83b65f1aa25703aca3828c8ea43e26043ce197a7f",
@@ -153,6 +155,14 @@
         "desktop/%2Frandom-letter-generator%2F--initial.png",
         "mobile/%2F--initial.png",
         "mobile/%2Frandom-letter-generator%2F--initial.png"
+      ]
+    },
+    {
+      "approvalReference": "Owner approved both Sequence Memory screenshots for PR #63 in the implementation chat on 2026-12-15.",
+      "runId": "49528164722",
+      "images": [
+        "desktop/%2Fbrain-games%2Fsequence-memory%2F--initial.png",
+        "mobile/%2Fbrain-games%2Fsequence-memory%2F--initial.png"
       ]
     }
   ]
