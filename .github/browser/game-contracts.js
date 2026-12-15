@@ -179,7 +179,46 @@ export async function playWordSearch(page, mobile) {
   await expect(page.locator('#ws-words .is-found')).toHaveText(target);
 }
 
+async function playSequence(page, _, mobile) {
+  const start = page.locator('#start');
+  const tiles = page.locator('.board button');
+  const press = button => mobile ? button.tap() : button.click();
+  await expect(tiles).toHaveCount(4);
+  for (const tile of await tiles.all()) await expect(tile).toHaveAccessibleName(/^[1-4] \w+ \w+$/);
+  await page.clock.install();
+  await page.clock.pauseAt(new Date(Date.now() + 2000));
+  await press(start);
+  await page.clock.runFor(450);
+  await expect(tiles.first()).toBeDisabled();
+  await page.keyboard.press('1');
+  const key = (await page.locator('.lit').getAttribute('aria-label'))[0];
+  await page.clock.runFor(850);
+  if (mobile) await tiles.nth(Number(key) - 1).tap();
+  else await page.keyboard.press(key);
+  await expect(page.locator('#score')).toHaveText('1');
+  await page.clock.runFor(3100);
+  await expect(page.locator('#level')).toHaveText('2');
+  const wrong = tiles.nth(Number(key) % 4);
+  if (mobile) await wrong.tap();
+  else { await wrong.focus(); await page.keyboard.press('Enter'); }
+  await expect(page.locator('#status')).toContainText('Game over');
+  await press(start);
+  await expect(page.locator('#score')).toHaveText('0');
+  await page.reload();
+  await expect(page.locator('#best')).toHaveText('1');
+  await page.setViewportSize({ width: mobile ? 320 : 1280, height: 800 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await page.addInitScript(() => Object.defineProperty(window, 'localStorage', {
+    get() { throw new Error('Storage unavailable'); },
+  }));
+  await page.reload();
+  await press(start);
+  await page.clock.runFor(1300);
+  await expect(tiles.first()).toBeEnabled();
+}
+
 export const games = {
+  '/brain-games/sequence-memory/': playSequence,
   '/blocks/': playBlocks,
   '/cat-merge/': playCatMerge,
   '/color-pop/': playColorPop,
