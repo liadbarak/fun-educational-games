@@ -49,6 +49,30 @@ async function randomTeam(page) {
   expect(groups.flat().sort()).toEqual([...names].sort());
 }
 
+async function randomLetter(page) {
+  const result = page.locator('#result');
+  await expect(result).toHaveText('?');
+  await page.locator('#kind').selectOption('vowels');
+  await page.locator('#casing').selectOption('lower');
+  await page.locator('#unique').check();
+  await page.locator('#quantity').fill('5');
+  await submit(page, '#letter-form');
+  await expect(result).toHaveText(/^[aeiou](?: [aeiou]){4}$/);
+  expect((await result.innerText()).split(' ').sort()).toEqual(['a', 'e', 'i', 'o', 'u']);
+
+  await page.locator('#quantity').fill('6');
+  await submit(page, '#letter-form');
+  await expect(result).toHaveText('?');
+  await expect(page.locator('#error')).toHaveText(/\S/);
+
+  await page.locator('#quantity').fill('1');
+  await page.locator('#kind').selectOption('consonants');
+  await page.locator('#casing').selectOption('upper');
+  await submit(page, '#letter-form');
+  await expect(page.locator('#error')).toBeEmpty();
+  await expect(result).toHaveText(/^[B-DF-HJ-NP-TV-Z]$/);
+}
+
 async function randomWord(page) {
   await page.locator('#word-count').selectOption('3');
   await submit(page, '#word-form');
@@ -93,6 +117,7 @@ async function riddles(page) {
 export const utilities = {
   '/coin-flip/': coinFlip,
   '/dice-roller/': diceRoller,
+  '/random-letter-generator/': randomLetter,
   '/random-name-picker/': randomName,
   '/random-number-generator/': randomNumber,
   '/random-team-generator/': randomTeam,
