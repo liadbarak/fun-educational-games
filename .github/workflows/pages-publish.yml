@@ -1,0 +1,141 @@
+name: Validated Pages publishing
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish the tested archive to puzzleten.com
+        type: boolean
+        default: false
+      revision:
+        description: Full main commit SHA for a publish; optional for rehearsal
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validated-pages-publishing
+  cancel-in-progress: false
+
+jobs:
+  authorize:
+    name: Verify requested revision
+    runs-on: ubuntu-24.04
+    env:
+      PUBLISH: ${{ inputs.publish }}
+      REQUESTED_REVISION: ${{ inputs.revision }}
+    steps:
+      - name: Require main and explicit revision for publishing
+        run: |
+          test "$GITHUB_REF" = refs/heads/main
+          if [[ "$PUBLISH" == true || -n "$REQUESTED_REVISION" ]]; then
+            test "$REQUESTED_REVISION" = "$GITHUB_SHA"
+          fi
+
+  package:
+    needs: authorize
+    uses: ./.github/workflows/pages-artifact-validation.yml
+    with:
+      package_name: github-pages
+
+  deploy:
+    name: Publish validated archive
+    if: inputs.publish && github.ref == 'refs/heads/main'
+    needs: package
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Recheck current main before publishing
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          current="$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)"
+          test "$current" = "$GITHUB_SHA"
+      - name: Publish the verified archive
+        id: deploy
+        uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages
+
+  production-http:
+    name: Production artifact integrity
+    needs: [package, deploy]
+    if: ${{ !cancelled() && needs.package.result == 'success' && (needs.deploy.result == 'success' || !inputs.publish) }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: pages-shadow-evidence
+          path: ${{ runner.temp }}/validated-pages-evidence
+      - name: Compare decoded production bytes against the exact manifest
+        run: |
+          python3 .github/regression/production_integrity.py --revision "$GITHUB_SHA" \
+            --retry-delay 10 \
+            --artifact-manifest "$RUNNER_TEMP/validated-pages-evidence/deployment-manifest.json" \
+            > "$RUNNER_TEMP/validated-pages-evidence/production-integrity.json"
+      - name: Upload HTTP verification evidence
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: published-http-evidence
+          path: ${{ runner.temp }}/validated-pages-evidence/
+          if-no-files-found: error
+          retention-days: 14
+
+  production-browser:
+    name: Production functional and visual checks
+    needs: production-http
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    container:
+      image: mcr.microsoft.com/playwright:v1.58.2-noble@sha256:6446946a1d9fd62d9ae501312a2d76a43ee688542b21622056a372959b65d63d
+      options: --ipc=host
+    defaults:
+      run:
+        shell: bash
+        working-directory: .github/browser
+    env:
+      PUZZLETEN_BROWSER_TARGET: production
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Trust only this checkout inside the container
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install locked browser tooling
+        run: npm ci --no-audit --no-fund
+      - name: Run browser smoke tests and retain their route report
+        run: |
+          npm test -- site.spec.js
+          mkdir -p production-browser-evidence
+          cp test-results/browser-coverage.json production-browser-evidence/functional.json
+      - name: Compare live screenshots against approved baselines
+        run: |
+          node visual-manifest.js verify
+          npm run test:visual
+      - name: Upload browser and visual evidence
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: published-browser-evidence
+          path: |
+            .github/browser/test-results/
+            .github/browser/production-browser-evidence/
+          if-no-files-found: error
+          retention-days: 14
