@@ -1,0 +1,56 @@
+name: Production browser verification
+on:
+  workflow_call:
+    inputs:
+      revision:
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  browser:
+    name: Production functional and visual checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    container:
+      image: mcr.microsoft.com/playwright:v1.58.2-noble@sha256:6446946a1d9fd62d9ae501312a2d76a43ee688542b21622056a372959b65d63d
+      options: --ipc=host
+    defaults:
+      run:
+        shell: bash
+        working-directory: .github/browser
+    env:
+      PUZZLETEN_BROWSER_TARGET: production
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.revision }}
+          persist-credentials: false
+      - name: Trust only this checkout inside the container
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install locked browser tooling
+        run: npm ci --no-audit --no-fund
+      - name: Run browser smoke tests and retain their route report
+        run: |
+          npm test -- site.spec.js
+          mkdir -p production-browser-evidence
+          cp test-results/browser-coverage.json production-browser-evidence/functional.json
+      - name: Compare live screenshots against approved baselines
+        run: |
+          node visual-manifest.js verify
+          npm run test:visual
+      - name: Upload browser and visual evidence
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: published-browser-evidence
+          path: |
+            .github/browser/test-results/
+            .github/browser/production-browser-evidence/
+          if-no-files-found: error
+          retention-days: 14

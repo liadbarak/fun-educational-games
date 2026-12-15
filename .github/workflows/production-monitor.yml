@@ -1,0 +1,132 @@
+name: Production monitoring
+run-name: ${{ (github.event.schedule == '10 3 * * *' || inputs.full) && 'Production comprehensive health' || 'Production lightweight health' }}
+on:
+  schedule:
+    - cron: '15,45 * * * *'
+    - cron: '10 3 * * *'
+  workflow_dispatch:
+    inputs:
+      full:
+        description: Run all HTTP, interaction and visual checks
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: puzzleten-production-monitor
+  cancel-in-progress: false
+
+jobs:
+  http:
+    name: Scheduled HTTP integrity
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: read
+      deployments: read
+      pages: read
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      FULL: ${{ github.event.schedule == '10 3 * * *' || inputs.full }}
+    outputs:
+      revision: ${{ steps.deployment.outputs.revision }}
+      full: ${{ steps.deployment.outputs.full }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Resolve latest successful deployment and evidence
+        id: deployment
+        run: |
+          test "$GITHUB_REF" = refs/heads/main
+          evidence="$RUNNER_TEMP/production-monitor"
+          mkdir -p "$evidence"
+          for attempt in 1 2 3; do
+            deployment="$(gh api "repos/$GITHUB_REPOSITORY/deployments?environment=github-pages&per_page=1" --jq '.[0] | [.id,.sha] | @tsv')"
+            read -r id revision <<< "$deployment"
+            [[ "$id" =~ ^[0-9]+$ && "$revision" =~ ^[0-9a-f]{40}$ ]]
+            gh api "repos/$GITHUB_REPOSITORY/deployments/$id/statuses?per_page=1" > "$evidence/deployment-status.json"
+            if jq -e '.[0].state == "success"' "$evidence/deployment-status.json"; then break; fi
+            if [[ "$attempt" == 3 ]]; then exit 1; fi
+            sleep "$((attempt * 10))"
+          done
+          git merge-base --is-ancestor "$revision" HEAD
+          mode="$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type)"
+          if [[ "$mode" == workflow ]]; then
+            log="$(jq -r '.[0].log_url // ""' "$evidence/deployment-status.json")"
+            [[ "$log" =~ /actions/runs/([0-9]+)(/|$) ]]
+            run_id="${BASH_REMATCH[1]}"
+            gh run view "$run_id" --repo "$GITHUB_REPOSITORY" --json headSha,workflowName \
+              | jq -e --arg sha "$revision" '.headSha == $sha and .workflowName == "Validated Pages publishing"'
+            if ! gh run download "$run_id" --repo "$GITHUB_REPOSITORY" \
+              --name pages-shadow-evidence --dir "$evidence"; then
+              echo "::warning::Release evidence is unavailable. Reconstructing the static-file manifest from the deployed revision."
+              mkdir -p "$evidence/reconstructed"
+              python3 .github/pages/artifact.py build --revision "$revision" \
+                --archive "$RUNNER_TEMP/reconstructed-pages.tar" \
+                --manifest "$evidence/reconstructed/deployment-manifest.json"
+            fi
+          else
+            test "$mode" = legacy
+          fi
+          echo "DEPLOYMENT_ID=$id" >> "$GITHUB_ENV"
+          echo "DEPLOYED_REVISION=$revision" >> "$GITHUB_ENV"
+          echo "revision=$revision" >> "$GITHUB_OUTPUT"
+          echo "full=$FULL" >> "$GITHUB_OUTPUT"
+      - name: Verify current production responses
+        run: |
+          evidence="$RUNNER_TEMP/production-monitor"
+          args=(--revision "$DEPLOYED_REVISION" --deployment-id "$DEPLOYMENT_ID")
+          if [[ "$FULL" == true ]]; then args+=(--full); fi
+          if [[ -f "$evidence/deployment-manifest.json" ]]; then
+            args+=(--artifact-manifest "$evidence/deployment-manifest.json")
+          elif [[ -f "$evidence/reconstructed/deployment-manifest.json" ]]; then
+            args+=(--artifact-manifest "$evidence/reconstructed/deployment-manifest.json" --reconstructed)
+          fi
+          python3 .github/regression/monitor.py "${args[@]}" > "$evidence/http.json"
+          current="$(gh api "repos/$GITHUB_REPOSITORY/deployments?environment=github-pages&per_page=1" --jq '.[0].id')"
+          test "$current" = "$DEPLOYMENT_ID"
+      - name: Upload HTTP evidence
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: monitored-http-evidence
+          path: ${{ runner.temp }}/production-monitor/
+          if-no-files-found: warn
+          retention-days: 7
+
+  browser:
+    needs: http
+    if: needs.http.outputs.full == 'true'
+    uses: ./.github/workflows/production-browser.yml
+    with:
+      revision: ${{ needs.http.outputs.revision }}
+
+  incident:
+    name: Update production incident
+    needs: [http, browser]
+    if: ${{ !cancelled() && github.event_name == 'schedule' && (needs.http.result == 'failure' || needs.browser.result == 'failure' || needs.browser.result == 'success') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    permissions:
+      contents: read
+      actions: read
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      HTTP_RESULT: ${{ needs.http.result }}
+      BROWSER_RESULT: ${{ needs.browser.result }}
+      REVISION: ${{ needs.http.outputs.revision }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Create one issue per incident and close it after full recovery
+        run: bash .github/regression/production-incident.sh
