@@ -1,0 +1,2 @@
+# Random Letter Generator
+Isolated English A–Z utility; uses shared unbiased random sampling and existing utility styles without modifying either. Quantity 1–100, uppercase/lowercase, all letters/vowels/consonants, optional unique draws. No output-valued analytics or new dependencies. Default one uppercase letter. Run node --test tests/*.test.js and check mobile, keyboard, errors, canonical and sitemap in browser. Success metric: organic clicks to this canonical route.
