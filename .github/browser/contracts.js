@@ -17,7 +17,25 @@ const indexes = {
   '/wordsearch/': ['.theme-card', '/wordsearch/animals.html'],
 };
 
+async function visitMemoryGames(page, _, mobile) {
+  const follow = async (selector, route) => {
+    const link = page.locator(selector);
+    if (mobile) await link.tap();
+    else await link.click();
+    await expect(page).toHaveURL(url => url.pathname === route);
+    await expect(page.locator('h1')).toBeVisible();
+  };
+  await follow('.hub .back', '/');
+  await follow('#games a[href="/brain-games/"]', '/brain-games/');
+  await expect(page.locator('.theme-card')).toHaveCount(3);
+  for (const route of ['/brain-games/sequence-memory/', '/brain-games/number-memory/', '/memory-matching-game/']) {
+    await follow('.theme-card[href="' + route + '"]', route);
+    await follow('main a[href="/brain-games/"]', '/brain-games/');
+  }
+}
+
 export function contractFor({ route, family }) {
+  if (route === '/brain-games/') return { kind: 'navigation', run: visitMemoryGames };
   if (games[family]) return { kind: 'game', run: games[family] };
   if (utilities[family]) return { kind: 'utility', run: utilities[family] };
   if (/^\/wordsearch\/[\w-]+\.html$/.test(route)) {
