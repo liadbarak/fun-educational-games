@@ -1,0 +1,42 @@
+main { width: min(92%, 640px); margin: 20px auto 110px; text-align: center; }
+nav, .stats { display: flex; justify-content: space-between; }
+a { color: #2655ab; font-weight: 700; }
+h1 { margin: 18px 0 0; font-size: clamp(24px, 5vw, 36px); }
+main > p { margin: 6px 0 16px; }
+section {
+  margin: auto; width: min(100%, 438px); padding: 18px;
+  border: 1px solid var(--line); background: var(--surface);
+  border-radius: 24px; box-shadow: 0 8px 25px #30497812;
+}
+.stats { font-size: 14px; font-weight: 600; }
+.stats div { flex: 1; }
+.stats div + div { border-left: 1px solid var(--line); }
+strong { display: block; font-size: 24px; }
+#status { min-height: 2.6em; display: grid; place-items: center; margin: 5px 0; font-weight: 700; }
+.board { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.board button {
+  position: relative; height: clamp(90px, 17svh, 150px);
+  border: 0; border-radius: 20px; background: var(--tile);
+  font: bold clamp(48px, 9svh, 78px)/1 system-ui;
+  box-shadow: inset 0 -5px #26334d20; touch-action: manipulation;
+}
+.board button:nth-child(1) { --tile: var(--d6); }
+.board button:nth-child(2) { --tile: var(--d3); }
+.board button:nth-child(3) { --tile: var(--d1); }
+.board button:nth-child(4) { --tile: var(--d5); }
+small { position: absolute; top: 10px; left: 12px; font: bold 18px var(--font); }
+button:disabled { cursor: default; opacity: 1; -webkit-text-fill-color: currentColor; }
+button:focus-visible { outline: 3px dashed var(--ink); outline-offset: 3px; }
+.board .lit, .board button:enabled:active {
+  background: white; box-shadow: inset 0 0 0 7px var(--ink); transform: scale(.95);
+}
+.board .miss { background: #952239; color: white; }
+#start { margin-top: 16px; padding: 12px 40px; color: white; background: #305fbd; font-size: 17px; }
+#start:hover { background: #244992; }
+article { text-align: left; line-height: 1.55; }
+h2 { margin: 28px 0 6px; font-size: 21px; }
+article p { margin: 8px 0; }
+@media (max-width: 380px) {
+  section { padding: 12px; }
+  .stats { font-size: 12px; }
+}

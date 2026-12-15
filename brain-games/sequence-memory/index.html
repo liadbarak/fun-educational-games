@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sequence Memory Game – Free Color Memory Test | PuzzleTen</title>
+  <meta name="description" content="Watch four colored shapes light up, then repeat the pattern in order. Try a longer sequence each round and beat your personal best. Free, no signup.">
+  <link rel="canonical" href="https://puzzleten.com/brain-games/sequence-memory/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#5B8DEF">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Sequence Memory Game | PuzzleTen">
+  <meta property="og:description" content="Can you remember one more step? Watch the shapes and repeat the growing pattern.">
+  <meta property="og:url" content="https://puzzleten.com/brain-games/sequence-memory/">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="/shared/style.css">
+  <link rel="stylesheet" href="game.css">
+</head>
+<body>
+<main>
+  <nav><a href="/">← PuzzleTen</a><a href="#instructions">How to play</a></nav>
+  <h1>Sequence Memory Game</h1>
+  <p>Watch the shapes light up, then repeat the pattern.</p>
+  <section aria-label="Color memory game">
+    <div class="stats">
+      <div>Level<strong id="level">1</strong></div>
+      <div>Score<strong id="score">0</strong></div>
+      <div>Personal best<strong id="best">0</strong></div>
+    </div>
+    <p id="status" role="status" aria-atomic="true">Press Start to see the first shape.</p>
+    <div class="board">
+      <button aria-label="1 Blue circle" disabled>●<small>1</small></button>
+      <button aria-label="2 Yellow triangle" disabled>▲<small>2</small></button>
+      <button aria-label="3 Pink diamond" disabled>◆<small>3</small></button>
+      <button aria-label="4 Green square" disabled>■<small>4</small></button>
+    </div>
+    <button id="start">Start</button>
+    <noscript>Enable JavaScript to play.</noscript>
+  </section>
+  <article>
+    <h2 id="instructions">How to play Sequence Memory</h2>
+    <p>Press Start and watch the board. When you see “Your turn,” tap or click the tiles in the same order, or press the number keys 1–4. You can also Tab to a tile and press Enter or Space.</p>
+    <p>Each complete pattern earns one point. The next level keeps every step and adds one more. A tile can light up twice in a row, so watch for the pause between flashes. One wrong choice ends the game. Restart at any time to try a fresh sequence.</p>
+    <h2>Try grouping the shapes</h2>
+    <p>Imagine you see circle, triangle, circle, square, square. Try remembering it as a trip from the circle to the triangle and back, followed by two taps on the square. On the next round, keep those groups and listen to yourself name the new shape.</p>
+    <h2>What does this sequence memory test measure?</h2>
+    <p>Your score is the longest pattern you repeated in this game. Your personal best stays in this browser when local storage is available. There’s no time limit on your turn.</p>
+    <p>This visual memory challenge uses short-term recall for both location and order. Remembering which tiles appeared is only half the task. Circle then square uses the same tiles as square then circle, but the order changes the answer. For a different memory exercise, try <a href="/memory-matching-game/">Memory Matching</a>, where you remember the locations of hidden pairs.</p>
+  </article>
+</main>
+<script src="/shared/shell.js"></script>
+<script src="model.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
