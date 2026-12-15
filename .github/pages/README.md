@@ -139,3 +139,22 @@ results. A rehearsal and a production deployment both upload verification
 evidence. Enabling the source switch and dispatching a live release are owner
 decisions. Standard Pages changes are no longer published by a branch push
 once the owner switches sources.
+
+## Scheduled production monitoring
+
+GitHub-hosted runners sample up to 24 production resources twice an hour,
+including the homepage and shared dependencies. A daily run checks every
+managed resource plus desktop/mobile interactions and approved visuals.
+Checks use decoded bodies, bounded retries and request concurrency. The
+workflow resolves the deployed SHA and still works with legacy branch Pages.
+With workflow publishing enabled it retrieves the manifest from the Pages
+deployment's release run. If that artifact has expired, it explicitly labels
+the reconstructed static-file manifest from the trusted deployed revision.
+
+A persistent scheduled failure opens a GitHub issue with its run and evidence.
+Further failures reuse the open incident. A green comprehensive run closes
+it and records the recovery SHA. Manual dispatches run diagnostics without
+writing incidents. Everything runs on GitHub even if your computer is off.
+Scheduled GitHub jobs are best effort. The lightweight estimate is roughly
+1,440 jobs per 30 days on standard public-repository runners, plus about
+30 daily runs. Hosting and browser dependencies introduce no paid services.
