@@ -11,4 +11,4 @@ game_progress (third point) and game_over events carry game_name and score
 only. Never send the stimulus or the player's entry.
 
 Run node --test tests/number-memory.test.js at the root and npm test under
-.github/browser for the game and the three-card /brain-games/ hub.
+.github/browser for the game and the /brain-games/ hub.

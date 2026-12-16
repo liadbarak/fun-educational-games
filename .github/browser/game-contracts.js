@@ -217,6 +217,49 @@ async function playSequence(page, _, mobile) {
   await expect(tiles.first()).toBeEnabled();
 }
 
+async function playReactionTime(page, _, mobile) {
+  const press = button => mobile ? button.tap() : button.click();
+  const pad = page.locator('#pad');
+  const start = page.locator('#start');
+  await page.clock.install();
+  await expect(pad).toBeDisabled();
+  await press(start);
+  await expect(pad).toBeEnabled();
+  await expect(pad).toHaveText('Wait for green…');
+  await press(pad);
+  await expect(pad).toHaveText('Too soon!');
+  await expect(page.locator('#round')).toHaveText('0 / 5');
+  await page.clock.runFor(1500 + 5000);
+  await expect(pad).toHaveText('Click!');
+  await page.clock.runFor(250);
+  await press(pad);
+  await expect(page.locator('#last')).toHaveText(/^\d+ ms$/);
+  for (let round = 2; round <= 5; round++) {
+    await page.clock.runFor(1200 + 5000);
+    await expect(pad).toHaveText('Click!');
+    await page.clock.runFor(200);
+    await press(pad);
+  }
+  await expect(pad).toContainText('Average:');
+  await expect(page.locator('#round')).toHaveText('5 / 5');
+  const best = await page.locator('#best').textContent();
+  expect(best).toMatch(/^\d+ ms$/);
+  await page.reload();
+  await expect(page.locator('#best')).toHaveText(best);
+  await page.addInitScript(() => Object.defineProperty(window, 'localStorage', {
+    get() { throw new Error('Storage unavailable'); },
+  }));
+  await page.reload();
+  await page.clock.install();
+  await press(page.locator('#start'));
+  await page.clock.runFor(5000);
+  await expect(page.locator('#pad')).toHaveText('Click!');
+  await press(page.locator('#pad'));
+  await expect(page.locator('#last')).toHaveText(/^\d+ ms$/);
+  await page.setViewportSize({ width: mobile ? 320 : 1280, height: 800 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+}
+
 async function playNumberMemory(page, _, mobile) {
   const press = button => mobile ? button.tap() : button.click();
   const start = page.locator('#start');
@@ -269,6 +312,7 @@ async function playNumberMemory(page, _, mobile) {
 
 export const games = {
   '/brain-games/number-memory/': playNumberMemory,
+  '/brain-games/reaction-time/': playReactionTime,
   '/brain-games/sequence-memory/': playSequence,
   '/blocks/': playBlocks,
   '/cat-merge/': playCatMerge,
