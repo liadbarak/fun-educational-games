@@ -1,5 +1,7 @@
 # Growth Engine Foundation
 
+To execute a research iteration, follow [RUNBOOK.md](RUNBOOK.md); this file describes the engine's architecture and boundaries.
+
 Read root AGENTS.md and docs/architecture.md, development-contract.md and testing-contract.md first. This is an isolated read-only foundation, not a live LLM system. No site files or existing workflows are changed. Python standard library only. No secrets, APIs, network calls, scheduled research, PR creation or deployment.
 
 ## Sources

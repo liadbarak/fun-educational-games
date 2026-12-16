@@ -1,5 +1,7 @@
 # Live research (opt-in)
 
+This is an optional **paid** path (OpenAI API), outside the approved Zero Additional Cost default. It requires separate explicit owner authorization per run; the default execution path is [RUNBOOK.md](RUNBOOK.md).
+
 Additive companion to README.md (foundation) and root AGENTS.md, docs/architecture.md, development-contract.md and testing-contract.md. No existing files, tests or workflows are changed. This adapter implements the four callable roles using one configurable OpenAI Responses API model with the official web_search tool. The existing engine retains validation, scoring, prechecks and human approval. No SDK dependency; Python standard library only.
 
 Run tests locally: python3 -m unittest discover -s .github/growth -p 'test_*.py'. The existing Growth foundation workflow discovers the new tests automatically. All network responses are synthetic fixtures in CI. No live call is made by CI.

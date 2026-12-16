@@ -1,0 +1,141 @@
+# Growth Engine Runbook — run one research iteration
+
+This is the entry point for the instruction "Run one PuzzleTen Growth Engine
+research iteration according to the repository execution instructions." Any
+capable coding agent with access to the two repositories should be able to
+execute an iteration from this file alone, with no prior conversation history.
+
+A research iteration is **read-only with respect to site code**. It produces a
+report and proposed memory updates for owner review. It never modifies site
+files, merges, deploys, enables advertising, or uses paid APIs. The approved
+cost policy is Zero Additional Cost: no new subscriptions, paid APIs, paid
+servers, or automatic paid fallbacks.
+
+## Required access and capabilities
+
+- This public repository (site source, contracts, engine code) at current main.
+- The private repository `https://github.com/liadbarak/puzzleten-growth-private`
+  (owner preferences, decisions, portfolio state, past reports), cloned
+  **outside** this checkout (for example as a sibling directory). The private
+  ledger loader refuses paths inside the public checkout and refuses to run in
+  GitHub Actions.
+- Python 3 and Git for the deterministic components.
+- Web research capability (search and page reading) for evidence gathering.
+
+Verify these capabilities **early**. A missing capability does not silently
+shrink the iteration: record it, continue the stages that remain possible, and
+report the iteration as PARTIAL or BLOCKED (see Definition of Done). Missing
+analytics or missing quantitative evidence never means zero demand.
+
+## Mandatory reading order
+
+1. [AGENTS.md](../../AGENTS.md) — repository-wide guardrails and precedence.
+2. [docs/architecture.md](../../docs/architecture.md),
+   [docs/development-contract.md](../../docs/development-contract.md),
+   [docs/testing-contract.md](../../docs/testing-contract.md).
+3. [.github/growth/README.md](README.md) — engine architecture and privacy
+   boundaries.
+4. [.github/growth/METHODOLOGY.md](METHODOLOGY.md) — research method, roles,
+   quality bar and the output contract for the report.
+5. Private repository: `README.md`, `memory/ledger.json` (approved preferences
+   and decision history), the research contracts under `memory/`,
+   `portfolio/state.json`, and the most recent files under `reports/`.
+
+Record the exact HEAD commit of both repositories in the report. Do not rely
+on previous agent conversations, stale inventories, or memory of earlier runs.
+
+## Stage sequence
+
+Budget roughly 20% on context retrieval and planning, 60% on actual evidence
+gathering and comparison, 20% on scoring, Guardian review and reporting. These
+are research-effort allocations, not rigid timings: do not spend the whole
+iteration reading documentation without performing market research.
+
+1. **Inputs.** Generate a fresh inventory and load private context:
+
+   ```sh
+   python3 -m unittest discover -s .github/growth -p 'test_*.py'   # sanity: engine healthy
+   python3 .github/inventory/scan.py > /tmp/site-inventory.json     # keep outside the checkout
+   ```
+
+   Load the ledger and prepare the iteration from a clean checkout
+   synchronized with main (private checkout path is an example):
+
+   ```sh
+   PYTHONPATH=.github/growth python3 - <<'PY'
+   from pathlib import Path
+   from private_memory import load_ledger
+   from subscription import prepare
+   root = Path.cwd()
+   store = load_ledger(Path("../puzzleten-growth-private/memory/ledger.json"), root)
+   prepared = prepare(root, store)   # optional: gsc_files={"pages": Path(...), ...}
+   PY
+   ```
+
+   Also record: open and recently merged PRs, latest CI conclusions (missing
+   CI is unknown, not passed), and dated owner-provided GA/GSC snapshots when
+   available (use privately; never publish raw private analytics). Record
+   every unavailable input explicitly.
+
+2. **Preflight.** Before researching any new-product idea, screen its route
+   and known aliases with `research_preflight.screen_new_product` against the
+   fresh inventory. Existing products are not "new" opportunities; redirect
+   them to optimization, localization or content expansion. Check the ledger's
+   decision history: previously implemented, rejected or dropped items must
+   not be proposed again as new opportunities.
+
+3. **Research.** Perform the four-role comparative research defined in
+   [METHODOLOGY.md](METHODOLOGY.md). Capture evidence and sources with dates
+   as you go, not retroactively.
+
+4. **Validation and scoring.** Import research results through the engine so
+   validation, deterministic scoring and ranking actually execute:
+   `subscription.import_research(root, store, prepared, batches)` with the
+   role-to-list JSON in the opportunity schema (see `test_growth.py`). Execute
+   the deterministic code natively whenever code execution is available. Only
+   if it is genuinely unavailable may scores be calculated manually, and then
+   they must be labeled as non-native evaluation. Never silently change the
+   scoring weights.
+
+5. **Guardian.** Build review packets with `subscription.semantic_requests`
+   and complete semantic review, then `subscription.finalize`. Review each
+   candidate against actual current source code, repository rules, peer
+   proposals and approved preferences. Never claim an automated gate passed
+   unless it was actually executed and its result verified. Missing or
+   uncertain review blocks approval; that is intended.
+
+6. **Report.** Produce the report defined by the output contract in
+   [METHODOLOGY.md](METHODOLOGY.md), including the completion status from
+   `research_preflight.completion_status` with observed per-stage results.
+
+7. **Owner review and persistence.** Present recommendations and the questions
+   requiring owner decisions. Propose the ledger events (decisions) and
+   portfolio delta, but persist them to the private repository only after
+   explicit owner approval. An owner approval given in conversation must be
+   recorded as a ledger decision event; chat history is not durable state.
+   Implementation handoff happens only after a recorded approval, through the
+   Guardian gate and `codex_prompt.build_prompt` — never directly from a
+   research report.
+
+## Safety rails
+
+- No modification of site files, routes, tests, contracts or workflows during
+  research. Implementation is a separate, separately-approved activity.
+- No paid APIs or new paid services. The OpenAI adapter in
+  [LIVE-RESEARCH.md](LIVE-RESEARCH.md) is an optional paid path requiring
+  separate explicit owner authorization; it is not part of this runbook.
+- Keep private-repository content, analytics and owner memory out of the
+  public repository, public CI logs, public artifacts and PR text.
+- No fabricated search volumes, traffic forecasts, competition metrics or
+  revenue estimates. Distinguish facts, qualitative proxies, estimates and
+  assumptions.
+- No merge, deploy, or automatic persistence. Approval is not evidence of
+  implementation, and implementation is not evidence of impact.
+
+## Definition of Done
+
+An iteration is COMPLETE only when every stage above finished with observed
+evidence. When a stage fails: record the stage, the attempted operation and
+the observed error; continue independent stages; report PARTIAL (some stages
+completed) or BLOCKED (no meaningful progress possible). Never claim
+completion based on plans, intentions, unexecuted checks or invented evidence.
