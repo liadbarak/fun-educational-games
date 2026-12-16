@@ -55,8 +55,16 @@ iteration reading documentation without performing market research.
 
    ```sh
    python3 -m unittest discover -s .github/growth -p 'test_*.py'   # sanity: engine healthy
-   python3 .github/inventory/scan.py > /tmp/site-inventory.json     # keep outside the checkout
+   python3 .github/inventory/scan.py > /path/outside/site-inventory.json
    ```
+
+   Write the inventory to any location outside both checkouts. Known
+   environment caveat: on macOS, the legacy `test_owner_memory.py` module
+   fails because `owner_memory.py` rejects symlinked temp directories
+   (`/var` → `/private/var`); these tests pass on Linux CI. If those are the
+   only failures and every module the iteration actually uses passes, the
+   engine counts as healthy — record the caveat in the report instead of
+   marking the qa stage failed.
 
    Load the ledger and prepare the iteration from a clean checkout
    synchronized with main (private checkout path is an example):
@@ -88,17 +96,34 @@ iteration reading documentation without performing market research.
    [METHODOLOGY.md](METHODOLOGY.md). Capture evidence and sources with dates
    as you go, not retroactively.
 
+   **Checkpoint reporting (owner-approved 2026-12-16).** Do not go silent
+   until the final report. At each of these points, present a short interim
+   summary so the owner can read along and redirect mid-run when the session
+   is interactive:
+   - after **each role** completes: its top findings, the reasoning, and what
+     was rejected and why;
+   - after **scoring** (stage 4): the ranked results table;
+   - before **finalizing recommendations** (end of stage 5): the intended
+     shortlist.
+   When running unattended, include the same checkpoints in order inside the
+   final report.
+
 4. **Validation and scoring.** Import research results through the engine so
    validation, deterministic scoring and ranking actually execute:
    `subscription.import_research(root, store, prepared, batches)` with the
-   role-to-list JSON in the opportunity schema (see `test_growth.py`). Execute
+   role-to-list JSON in the opportunity schema (see `test_growth.py`). The
+   checkout must not change between `prepare` and `import_research` —
+   `import_research` re-runs `prepare` and requires a bit-identical context;
+   if anything changed (even untracked files), run `prepare` again. Execute
    the deterministic code natively whenever code execution is available. Only
    if it is genuinely unavailable may scores be calculated manually, and then
    they must be labeled as non-native evaluation. Never silently change the
    scoring weights.
 
-5. **Guardian.** Build review packets with `subscription.semantic_requests`
-   and complete semantic review, then `subscription.finalize`. Review each
+5. **Guardian.** Build review packets with
+   `subscription.semantic_requests(report, inventory, store)` — pass the same
+   revision's inventory, e.g. `prepared["inventory"]` — and complete semantic
+   review, then `subscription.finalize`. Review each
    candidate against actual current source code, repository rules, peer
    proposals and approved preferences. Never claim an automated gate passed
    unless it was actually executed and its result verified. Missing or
@@ -107,6 +132,13 @@ iteration reading documentation without performing market research.
 6. **Report.** Produce the report defined by the output contract in
    [METHODOLOGY.md](METHODOLOGY.md), including the completion status from
    `research_preflight.completion_status` with observed per-stage results.
+   Its canonical stage keys map onto this runbook as follows: `inputs`,
+   `inventory` and `qa` are parts of stage 1 (context/PR/CI retrieval,
+   inventory scan, test-suite sanity); `market_research` and `comparison` are
+   stage 3; `scoring` is stage 4; `guardian` is stage 5; `portfolio` is the
+   proposed delta of stage 7. Number the iteration as the last iteration in
+   the private `portfolio/state.json` history plus one (any different number
+   mentioned in historical contract text is superseded by this rule).
 
 7. **Owner review and persistence.** Present recommendations and the questions
    requiring owner decisions. Propose the ledger events (decisions) and
