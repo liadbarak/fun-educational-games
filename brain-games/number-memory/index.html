@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Number Memory Game – How Many Digits Can You Remember? | PuzzleTen</title>
+  <meta name="description" content="Try a free number memory test. Start with three digits, type them after they disappear and see how long a number you can recall. No signup.">
+  <link rel="canonical" href="https://puzzleten.com/brain-games/number-memory/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#5B8DEF">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Number Memory Game – How Many Digits Can You Remember? | PuzzleTen">
+  <meta property="og:description" content="Try a free number memory test. Start with three digits, type them after they disappear and see how long a number you can recall. No signup.">
+  <meta property="og:url" content="https://puzzleten.com/brain-games/number-memory/">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="/shared/style.css">
+  <link rel="stylesheet" href="game.css">
+</head>
+<body>
+<main>
+  <nav><a href="/brain-games/">← Brain &amp; Memory Games</a><a href="#instructions">How to play</a></nav>
+  <h1>Number Memory Game</h1>
+  <p>Remember the digits, then type them in order.</p>
+  <section aria-label="Number recall">
+    <div class="stats">
+      <div>Level<strong id="level">1</strong></div>
+      <div>Score<strong id="score">0</strong></div>
+      <div>Personal best<strong id="best">0</strong></div>
+    </div>
+    <p id="status" role="status" aria-atomic="true">Start with three digits.</p>
+    <div id="display"><span id="digits" aria-label="Three hidden digits">• • •</span></div>
+    <form hidden autocomplete="off" novalidate>
+      <label for="answer">Enter the digits in order</label>
+      <input id="answer" type="text" inputmode="numeric" pattern="[0-9]+" spellcheck="false" aria-describedby="status" autocomplete="off">
+      <button>Submit</button>
+    </form>
+    <button id="start">Start</button>
+    <noscript>Enable JavaScript to play.</noscript>
+  </section>
+  <article>
+    <h2 id="instructions">How to play Number Memory</h2>
+    <p>Press Start. You have three seconds to study the first number. When it disappears, enter every digit, including any zeros at the beginning. Press Enter or tap Submit. Take as long as you need to answer.</p>
+    <p>Each correct answer earns one point. The next number is fresh, with one more digit and half a second more to study it. A wrong answer ends the game and reveals the number. Restart whenever you like. Your highest score is saved in this browser when local storage is available.</p>
+    <h2>How many digits can you remember?</h2>
+    <p>Try reading 051792 as three pairs, 05 17 92. Now look away and say the pairs in order. Grouping digits this way is called chunking. You might find that a different rhythm, like two groups of three, is easier to recall.</p>
+    <h2>What does a number memory test tell you?</h2>
+    <p>Short-term memory holds information briefly, like a code you read on one screen and type on another. Here you have to keep both the digits and their order in mind. At a score of four, for example, you have recalled a six-digit number.</p>
+    <p>This is an informal memory challenge, not a standardized clinical assessment. A familiar pattern or a distraction can change your result. For a visual version of ordered recall, try <a href="/brain-games/sequence-memory/">Sequence Memory</a>.</p>
+  </article>
+</main>
+<script src="/shared/shell.js"></script>
+<script src="model.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

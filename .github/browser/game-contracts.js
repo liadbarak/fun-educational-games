@@ -217,7 +217,58 @@ async function playSequence(page, _, mobile) {
   await expect(tiles.first()).toBeEnabled();
 }
 
+async function playNumberMemory(page, _, mobile) {
+  const press = button => mobile ? button.tap() : button.click();
+  const start = page.locator('#start');
+  const digits = page.locator('#digits');
+  const answer = page.getByRole('textbox', { name: 'Enter the digits in order' });
+  const submit = page.getByRole('button', { name: 'Submit' });
+  await page.clock.install();
+  await page.clock.pauseAt(new Date(Date.now() + 2000));
+  await press(start);
+  await page.clock.runFor(1500);
+  await press(start);
+  await page.clock.runFor(2999);
+  await expect(answer).toHaveCount(0);
+  await expect(digits).toHaveText(/^\d{3}$/);
+  const number = await digits.textContent();
+  await page.clock.runFor(1);
+  await expect(digits).toBeEmpty();
+  await expect(answer).toBeFocused();
+  await expect(answer).toHaveAttribute('inputmode', 'numeric');
+  expect(await page.locator('section').ariaSnapshot()).not.toContain(number);
+  await press(submit);
+  await expect(answer).toHaveAttribute('aria-invalid', 'true');
+  await answer.fill(number);
+  if (mobile) await press(submit);
+  else await answer.press('Enter');
+  await expect(page.locator('#score')).toHaveText('1');
+  await page.clock.runFor(1200);
+  await expect(digits).toHaveText(/^\d{4}$/);
+  const next = await digits.textContent();
+  await page.clock.runFor(3500);
+  await answer.fill('0');
+  await press(submit);
+  await expect(digits).toHaveText(next);
+  await expect(page.locator('#status')).toContainText('Game over');
+  await page.reload();
+  await expect(page.locator('#best')).toHaveText('1');
+  await page.addInitScript(() => Object.defineProperty(window, 'localStorage', {
+    get() { throw new Error('Storage unavailable'); },
+  }));
+  await page.reload();
+  await press(start);
+  const fresh = await digits.textContent();
+  await page.clock.runFor(3000);
+  await answer.fill(fresh);
+  await press(submit);
+  await expect(page.locator('#best')).toHaveText('1');
+  await page.setViewportSize({ width: mobile ? 320 : 1280, height: 800 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+}
+
 export const games = {
+  '/brain-games/number-memory/': playNumberMemory,
   '/brain-games/sequence-memory/': playSequence,
   '/blocks/': playBlocks,
   '/cat-merge/': playCatMerge,
