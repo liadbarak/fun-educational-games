@@ -121,9 +121,9 @@ iteration reading documentation without performing market research.
 
 - No modification of site files, routes, tests, contracts or workflows during
   research. Implementation is a separate, separately-approved activity.
-- No paid APIs or new paid services. The OpenAI adapter in
-  [LIVE-RESEARCH.md](LIVE-RESEARCH.md) is an optional paid path requiring
-  separate explicit owner authorization; it is not part of this runbook.
+- No paid APIs or new paid services. The OpenAI adapter (`research.py`, see
+  the optional paid path in [README.md](README.md)) requires separate explicit
+  owner authorization; it is not part of this runbook.
 - Keep private-repository content, analytics and owner memory out of the
   public repository, public CI logs, public artifacts and PR text.
 - No fabricated search volumes, traffic forecasts, competition metrics or
