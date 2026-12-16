@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pile ou face en ligne – Lancer une pièce | PuzzleTen</title>
+<meta name="description" content="Lancez une pièce en ligne et laissez le hasard décider : pile ou face ? Tirage gratuit 50/50, plusieurs pièces à la fois ou au meilleur des trois. Sans inscription.">
+<link rel="canonical" href="https://puzzleten.com/fr/coin-flip/">
+<link rel="alternate" hreflang="en" href="https://puzzleten.com/coin-flip/">
+<link rel="alternate" hreflang="de" href="https://puzzleten.com/de/coin-flip/">
+<link rel="alternate" hreflang="es" href="https://puzzleten.com/es/coin-flip/">
+<link rel="alternate" hreflang="fr" href="https://puzzleten.com/fr/coin-flip/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#5B8DEF">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pile ou face en ligne – Lancer une pièce | PuzzleTen">
+<meta property="og:description" content="Lancez une pièce en ligne et laissez le hasard décider : pile ou face ? Tirage gratuit 50/50, plusieurs pièces à la fois ou au meilleur des trois. Sans inscription.">
+<meta property="og:url" content="https://puzzleten.com/fr/coin-flip/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Pile ou face en ligne – Lancer une pièce", "url": "https://puzzleten.com/fr/coin-flip/", "inLanguage": "fr", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "description": "Lancez une pièce en ligne et laissez le hasard décider : pile ou face ? Tirage gratuit 50/50, plusieurs pièces à la fois ou au meilleur des trois. Sans inscription.", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<link rel="stylesheet" href="/shared/style.css">
+<link rel="stylesheet" href="/shared/random-tools.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8141000664581999" crossorigin="anonymous"></script>
+</head>
+<body class="utility-page" data-utility="coin-flip">
+<main>
+<nav class="utility-nav" aria-label="Navigation principale"><a href="/">← PuzzleTen</a><a href="/#random-tools">Outils aléatoires</a></nav>
+<nav class="utility-language" aria-label="Langue"><a lang="en" hreflang="en" href="/coin-flip/">English</a><a lang="de" hreflang="de" href="/de/coin-flip/">Deutsch</a><a lang="es" hreflang="es" href="/es/coin-flip/">Español</a><span lang="fr" aria-current="page">Français</span></nav>
+<header class="utility-hero"><h1>Pile ou face – Lancer une pièce en ligne</h1><p>Pile ou face ? Lancez une seule pièce, jouez au meilleur des trois ou comparez les résultats de plusieurs pièces.</p></header>
+<section class="utility-card" aria-label="Tirage à pile ou face">
+<noscript><p>Activez JavaScript pour lancer une pièce. Les explications et les exemples ci-dessous restent lisibles sans JavaScript.</p></noscript>
+<form id="utility-form">
+<div class="utility-fields">
+<label for="coin-mode">Mode<select id="coin-mode"><option value="standard">Une ou plusieurs pièces</option><option value="best">Au meilleur des trois</option></select></label>
+<label for="quantity">Combien de pièces ?<input id="quantity" type="number" value="1" min="1" max="100" step="1" required></label></div>
+<div class="utility-actions"><button type="submit" class="btn-primary">Lancer la pièce</button></div>
+<p id="error" class="utility-error" role="alert"></p>
+<div class="utility-stage"><div id="coin-face" class="coin-face" aria-hidden="true">?</div><div id="results" class="utility-result" aria-label="Derniers résultats">Vos lancers s’afficheront ici.</div></div>
+<p id="totals" class="utility-hint">Face : 0 · Pile : 0 · Total des lancers : 0</p>
+<div class="utility-actions"><button type="button" id="copy-results" disabled>Copier les résultats</button><button type="button" id="clear-results">Effacer les résultats</button></div>
+<p id="status" class="utility-status" role="status" aria-live="polite" aria-atomic="true"></p>
+</form>
+<h2>Dernières manches</h2><p id="history-empty" class="utility-hint">Vos dix dernières manches s’afficheront ici. L’historique est effacé au rechargement de la page.</p><ol id="history" class="utility-history" aria-label="Dernières manches, les plus récentes en premier"></ol>
+</section>
+<section class="utility-copy" aria-label="Mode d’emploi et exemples">
+<h2>Comment lancer une pièce en ligne</h2>
+<p>Choisissez <strong>Lancer la pièce</strong> pour lancer immédiatement une pièce virtuelle. L’outil est gratuit et fonctionne sans téléchargement ni inscription. Le résultat apparaît sur la pièce et en toutes lettres. Ni le son ni l’animation ne sont nécessaires.</p>
+<h2>Pile ou face</h2>
+<p>Une pièce a deux côtés : pile et face. Avant de lancer, décidez ce que représente chaque côté. Par exemple, face signifie que vous commencez la partie, pile donne la main à votre adversaire.</p>
+<h2>Les chances sont-elles vraiment de 50/50 ?</h2>
+<p>Oui. À chaque lancer, le générateur de nombres aléatoires cryptographique de votre navigateur choisit l’un des deux résultats équiprobables : 50 % face et 50 % pile. L’animation ne fait qu’afficher le résultat et n’a aucune influence sur lui.</p>
+<p>Chaque lancer est indépendant. Même après plusieurs faces d’affilée, pile reste aussi probable que face au lancer suivant. Sur dix lancers, rien ne garantit cinq faces et cinq piles.</p>
+<h2>Quand utiliser un tirage à pile ou face ?</h2>
+<p>Décidez qui commence au jeu de société, départagez deux envies de goûter ou tentez une petite expérience de hasard. Le pile ou face convient parfaitement aux décisions simples du quotidien.</p>
+<h2>Au meilleur des trois</h2>
+<p>Choisissez <strong>Au meilleur des trois</strong> pour jouer une manche rapide. Le côté qui sort deux fois en premier gagne. Avec face, face, la manche se termine 2 à 0. Avec face, pile, pile, c’est pile qui gagne 2 à 1. Chaque manche dure deux ou trois lancers, et les deux côtés ont la même chance de gagner.</p>
+<h2>Lancer plusieurs pièces à la fois</h2>
+<p>Choisissez <strong>Une ou plusieurs pièces</strong> et saisissez un nombre de 1 à 100. Lancez deux pièces pour obtenir une paire de résultats, dix pour un essai rapide ou cent pour un plus grand échantillon. Chaque pièce est lancée indépendamment. L’affichage montre tous les résultats et compte le nombre de faces et de piles.</p>
+<p>Le total inclut tous les lancers, y compris ceux des manches au meilleur des trois. Vous pouvez copier les derniers résultats, consulter les dix dernières manches ou tout effacer. Le rechargement de la page remet toute la session à zéro.</p>
+<h2>Une petite expérience de hasard</h2>
+<p>Lancez d’abord dix pièces et comptez les faces. Recommencez avec cent pièces. Comparez les proportions : six faces sur dix lancers font 60 %, 53 faces sur cent lancers font 53 %. Plus l’échantillon est grand, plus la proportion se rapproche en général de 50 %. La moitié exacte n’est garantie dans aucun essai.</p>
+<h2>Questions fréquentes sur le pile ou face</h2>
+<details><summary>Comment lancer une pièce en ligne ?</summary><p>Laissez la quantité sur 1 et choisissez <strong>Lancer la pièce</strong>. Le résultat apparaît juste sous le bouton.</p></details>
+<details><summary>Le tirage en ligne est-il vraiment aléatoire ?</summary><p>L’outil utilise le générateur de nombres aléatoires cryptographique de votre navigateur. Chaque lancer est indépendant des précédents.</p></details>
+<details><summary>Pile et face sont-elles équiprobables ?</summary><p>Oui. À chaque lancer, chaque côté a une chance de 50 %. Même après cinq faces d’affilée, aucun côté n’est avantagé au lancer suivant.</p></details>
+<details><summary>Puis-je prendre une décision à pile ou face ?</summary><p>Oui. Avant de lancer, attribuez une option à face et l’autre à pile. C’est pratique pour les jeux et les petites décisions du quotidien.</p></details>
+<details><summary>Puis-je lancer plusieurs fois ?</summary><p>Oui. Choisissez à nouveau <strong>Lancer la pièce</strong>, saisissez un nombre de 1 à 100 ou choisissez <strong>Au meilleur des trois</strong>. Vous pouvez consulter les dernières manches et les totaux, ou copier les derniers résultats.</p></details>
+<h2>D’autres outils pour votre prochaine partie</h2>
+<div class="utility-links">
+<a data-utility-link="random-number-generator" href="/random-number-generator/">Générateur de nombres aléatoires<small>Tirez des nombres, avec ou sans répétition (en anglais).</small></a>
+<a data-utility-link="dice-roller" href="/dice-roller/">Lancer de dés en ligne<small>Lancez un D6, un D20 ou d’autres dés (en anglais).</small></a>
+<a data-utility-link="spin-the-wheel" href="/spin-the-wheel/">Roue de la fortune<small>Laissez la roue choisir dans votre liste (en anglais).</small></a>
+<a data-utility-link="yes-or-no-generator" href="/yes-or-no-generator/">Oui ou non<small>Obtenez une réponse aléatoire à votre question (en anglais).</small></a>
+</div>
+<p class="utility-hint">Créé par <a href="/about.html">Liad Barak</a> pour PuzzleTen. Vous avez repéré une erreur ? <a href="mailto:hello@puzzleten.com">Écrivez-nous</a>.</p>
+</section>
+</main>
+<script src="/shared/shell.js"></script>
+<script src="/shared/random-tools.js"></script>
+<script src="/shared/random-tools-ui.js"></script>
+<script>renderFooter('/');</script>
+</body>
+</html>
