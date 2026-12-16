@@ -27,8 +27,8 @@ async function visitMemoryGames(page, _, mobile) {
   };
   await follow('.hub .back', '/');
   await follow('#games a[href="/brain-games/"]', '/brain-games/');
-  await expect(page.locator('.theme-card')).toHaveCount(3);
-  for (const route of ['/brain-games/sequence-memory/', '/brain-games/number-memory/', '/memory-matching-game/']) {
+  await expect(page.locator('.theme-card')).toHaveCount(4);
+  for (const route of ['/brain-games/sequence-memory/', '/brain-games/number-memory/', '/brain-games/reaction-time/', '/memory-matching-game/']) {
     await follow('.theme-card[href="' + route + '"]', route);
     await follow('main a[href="/brain-games/"]', '/brain-games/');
   }

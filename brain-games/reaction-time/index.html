@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reaction Time Test – Measure Your Speed in Milliseconds | PuzzleTen</title>
+  <meta name="description" content="Take a free reaction time test. Wait for the panel to turn green, click as fast as you can and get your average over five rounds. No signup.">
+  <link rel="canonical" href="https://puzzleten.com/brain-games/reaction-time/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#5B8DEF">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Reaction Time Test – Measure Your Speed in Milliseconds | PuzzleTen">
+  <meta property="og:description" content="Take a free reaction time test. Wait for the panel to turn green, click as fast as you can and get your average over five rounds. No signup.">
+  <meta property="og:url" content="https://puzzleten.com/brain-games/reaction-time/">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"PuzzleTen Reaction Time Test","url":"https://puzzleten.com/brain-games/reaction-time/","applicationCategory":"GameApplication","operatingSystem":"Any","isAccessibleForFree":true,"description":"Free reaction time test: click when the panel turns green and get your average speed in milliseconds over five rounds.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+  <link rel="stylesheet" href="/shared/style.css">
+  <link rel="stylesheet" href="game.css">
+</head>
+<body>
+<main>
+  <nav><a href="/brain-games/">← Brain &amp; Memory Games</a><a href="#instructions">How to play</a></nav>
+  <h1>Reaction Time Test</h1>
+  <p>Click as soon as the panel turns green. Five rounds, averaged.</p>
+  <section aria-label="Reaction time test">
+    <div class="stats">
+      <div>Round<strong id="round">0 / 5</strong></div>
+      <div>Last<strong id="last">–</strong></div>
+      <div>Personal best<strong id="best">–</strong></div>
+    </div>
+    <p id="status" role="status" aria-atomic="true">Five rounds. Click when the panel turns green.</p>
+    <button id="pad" class="ready" disabled>Press Start below</button>
+    <button id="start">Start</button>
+    <noscript>Enable JavaScript to play.</noscript>
+  </section>
+  <article>
+    <h2 id="instructions">How the reaction time test works</h2>
+    <p>Press Start. The panel turns red while you wait. After a random delay of two to five seconds it turns green — click, tap or press Enter as fast as you can. Your time for that round is shown in milliseconds. After five rounds you get your average, and your best average is saved in this browser when local storage is available.</p>
+    <p>Clicking before the green counts as a false start: the round does not end your run, but it restarts with a new random delay, so guessing the rhythm does not pay off.</p>
+    <h2>What is a good reaction time?</h2>
+    <p>For a simple visual stimulus like this one, many adults land somewhere around 200–300 milliseconds per click, and averages improve a little with a few practice runs. Your device matters too: screen refresh rate, touch latency and a busy browser tab can each add or hide tens of milliseconds, so compare rounds on the same device rather than against other people's numbers.</p>
+    <p>This is an informal speed challenge, not a standardized clinical assessment. Being tired, distracted or mid-coffee can visibly change your result.</p>
+    <h2>Tips to react faster</h2>
+    <p>Keep your eyes on the center of the panel rather than scanning the page, and keep your finger resting on the mouse button or screen. React to the color change itself instead of trying to predict it — the delay is random on purpose. For challenges that test memory instead of speed, try <a href="/brain-games/number-memory/">Number Memory</a> or <a href="/brain-games/sequence-memory/">Sequence Memory</a>.</p>
+  </article>
+</main>
+<script src="/shared/shell.js"></script>
+<script src="model.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

@@ -102,10 +102,10 @@ test('homepage, exact category cards, return links, canonical and sitemap', () =
   const read = path => fs.readFileSync(path, 'utf8');
   const home = read('index.html');
   const hub = read('brain-games/index.html');
-  const routes = ['/brain-games/sequence-memory/', '/brain-games/number-memory/', '/memory-matching-game/'];
+  const routes = ['/brain-games/sequence-memory/', '/brain-games/number-memory/', '/brain-games/reaction-time/', '/memory-matching-game/'];
   assert.match(home, /class="game-card [^"]*" href="\/brain-games\/"/);
   assert.ok(home.includes('href="/memory-matching-game/"'));
-  for (const route of routes.slice(0, 2)) assert.ok(!home.includes('href="' + route + '"'));
+  for (const route of routes.slice(0, 3)) assert.ok(!home.includes('href="' + route + '"'));
   assert.deepEqual([...hub.matchAll(/class="theme-card" href="([^"]+)"/g)].map(m => m[1]), routes);
   for (const route of routes) assert.ok(read('.' + route + 'index.html').includes('href="/brain-games/"'));
   for (const route of ['/brain-games/', routes[1]]) {
