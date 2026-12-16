@@ -12,6 +12,7 @@ for (const utility of ['coin-flip', 'dice-roller', 'random-number-generator', 's
   test(`${utility} has independently discoverable language versions`, () => {
     const paths = { en: `/${utility}/`, de: `/de/${utility}/` };
     if (['dice-roller', 'coin-flip'].includes(utility)) paths.es = `/es/${utility}/`;
+    if (utility === 'coin-flip') paths.fr = `/fr/${utility}/`;
     const titles = new Set();
 
     for (const [lang, path] of Object.entries(paths)) {

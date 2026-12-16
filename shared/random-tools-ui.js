@@ -39,6 +39,23 @@
       quantityError: 'Gib eine ganze Zahl zwischen 1 und 100 ein.',
       rollError: 'Der Münzwurf ist fehlgeschlagen. Versuche es erneut.'
     },
+    fr: {
+      heads: 'Face',
+      tails: 'Pile',
+      flips: count => `${count} lancers`,
+      historyFlips: count => count === 1 ? '1 lancer' : `${count} lancers`,
+      best: 'Au meilleur des trois',
+      winner: (face, high, low) => `${face} gagne ${high} à ${low}.`,
+      summary: (heads, tails) => `${heads} ${heads === 1 ? 'face' : 'faces'} et ${tails} ${tails === 1 ? 'pile' : 'piles'}.`,
+      totals: (heads, tails) => `Face : ${heads} · Pile : ${tails} · Total des lancers : ${heads + tails}`,
+      bestHint: 'La manche s’arrête dès que face ou pile gagne deux fois.',
+      quantityHint: 'Choisissez combien de pièces lancer.',
+      cleared: 'Résultats et historique effacés.',
+      copied: 'Résultats copiés.',
+      copyUnavailable: 'La copie automatique n’est pas disponible ici. Sélectionnez les résultats ci-dessus pour les copier.',
+      quantityError: 'Saisissez un nombre entier entre 1 et 100.',
+      rollError: 'Le lancer a échoué. Réessayez.'
+    },
     es: {
       heads: 'Cara',
       tails: 'Cruz',

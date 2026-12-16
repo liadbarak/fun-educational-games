@@ -3,7 +3,7 @@ import { expect } from '@playwright/test';
 const submit = (page, form) => page.locator(`${form} button[type="submit"]`).click();
 
 async function coinFlip(page, { language }) {
-  const faces = { en: /^(Heads|Tails)$/, de: /^(Kopf|Zahl)$/, es: /^(Cara|Cruz)$/ };
+  const faces = { en: /^(Heads|Tails)$/, de: /^(Kopf|Zahl)$/, es: /^(Cara|Cruz)$/, fr: /^(Face|Pile)$/ };
   await page.locator('#quantity').fill('3');
   await submit(page, '#utility-form');
   await expect(page.locator('#results .result-chip')).toHaveText(Array(3).fill(faces[language]));
