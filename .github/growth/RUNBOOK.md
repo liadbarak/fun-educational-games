@@ -132,6 +132,9 @@ iteration reading documentation without performing market research.
 6. **Report.** Produce the report defined by the output contract in
    [METHODOLOGY.md](METHODOLOGY.md), including the completion status from
    `research_preflight.completion_status` with observed per-stage results.
+   Record the wall-clock start and end time of every stage as you go, and
+   include a stage-timing table (stage, duration) in the report, so
+   iterations can be compared and slow stages identified from measured data.
    Its canonical stage keys map onto this runbook as follows: `inputs`,
    `inventory` and `qa` are parts of stage 1 (context/PR/CI retrieval,
    inventory scan, test-suite sanity); `market_research` and `comparison` are
