@@ -3,6 +3,9 @@
 ## Purpose and scope
 PuzzleTen is a static, browser-based collection of games, utilities and content for a broad audience. Grow useful organic traffic and sustainable monetization without sacrificing existing user experience, privacy, correctness or maintainability. AdSense preparation is not authorization to enable advertising.
 
+## Growth research iterations
+To run a Growth Engine research iteration (read-only market/SEO research, no site changes), follow [.github/growth/RUNBOOK.md](.github/growth/RUNBOOK.md).
+
 ## Required context routing (before proposing or implementing changes)
 1. Inspect the current target branch, relevant source, existing routes, dependencies, tests, and all applicable repository and module instructions. Do not rely on a stale inventory or previous conversation.
 2. Read [architecture](docs/architecture.md), [development contract](docs/development-contract.md), and [testing contract](docs/testing-contract.md).
