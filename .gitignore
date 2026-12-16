@@ -5,3 +5,7 @@ tools/pins/
 
 # macOS Finder junk.
 .DS_Store
+
+# Python bytecode (never commit).
+__pycache__/
+*.pyc
