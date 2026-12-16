@@ -149,6 +149,26 @@ iteration reading documentation without performing market research.
    Guardian gate and `codex_prompt.build_prompt` — never directly from a
    research report.
 
+## Token budget discipline
+
+Research value concentrates in web evidence and in executing the
+deterministic code; most waste is context handling. On a limited budget:
+
+- **Never load the full inventory JSON into model context.** It is ~250KB.
+  Query it with code (the engine consumes it natively; filter with Python or
+  jq for anything else).
+- Redirect verbose command output to files and read only summaries or tails;
+  several validators print large JSON reports.
+- For optimization research, grep or script over page sources; read a whole
+  file only when a found location needs surrounding context.
+- Screen candidates cheaply first (preflight, ledger decision history, a
+  single SERP look) and spend deep research only on survivors. Dropping a
+  weak candidate early is budget discipline, not laziness.
+- Do not re-read documents already loaded this session; the three growth docs
+  plus the private context are designed to be read once.
+- If the budget runs low mid-iteration, finish fewer roles properly and
+  report PARTIAL rather than thinning the evidence of all four.
+
 ## Safety rails
 
 - No modification of site files, routes, tests, contracts or workflows during
