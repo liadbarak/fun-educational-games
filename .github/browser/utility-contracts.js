@@ -96,6 +96,21 @@ async function icebreakers(page) {
   expect(new Set(await questions.allTextContents()).size).toBe(5);
 }
 
+async function wouldYouRather(page) {
+  const questions = page.locator('#question-results .result-chip');
+  await expect(questions).toHaveCount(1);
+  await expect(questions).toHaveText(/^Would you rather .+\?$/);
+  const first = await questions.innerText();
+  await submit(page, '#wyr-form');
+  await expect(questions).not.toHaveText(first);
+
+  await page.locator('#question-count').selectOption('5');
+  await page.locator('#question-category').selectOption('funny');
+  await expect(questions).toHaveCount(5);
+  await expect(questions).toHaveText(Array(5).fill(/^Would you rather .+\?$/));
+  expect(new Set(await questions.allTextContents()).size).toBe(5);
+}
+
 async function spinWheel(page) {
   const options = await page.locator('.rw-option input').evaluateAll(
     inputs => inputs.map(input => input.value.trim()).filter(Boolean),
@@ -133,6 +148,7 @@ export const utilities = {
   '/coin-flip/': coinFlip,
   '/dice-roller/': diceRoller,
   '/icebreakers/': icebreakers,
+  '/icebreakers/would-you-rather/': wouldYouRather,
   '/random-letter-generator/': randomLetter,
   '/random-name-picker/': randomName,
   '/random-number-generator/': randomNumber,
