@@ -105,8 +105,10 @@ iteration reading documentation without performing market research.
    - after **scoring** (stage 4): the ranked results table;
    - before **finalizing recommendations** (end of stage 5): the intended
      shortlist.
-   When running unattended, include the same checkpoints in order inside the
-   final report.
+   When running unattended (including runs driven by another agent or a
+   scheduler), do not wait for responses at checkpoints: record each
+   checkpoint summary as you reach it and include them, in order, inside the
+   final report so the owner can replay the run's reasoning.
 
 4. **Validation and scoring.** Import research results through the engine so
    validation, deterministic scoring and ranking actually execute:
@@ -129,6 +131,34 @@ iteration reading documentation without performing market research.
    unless it was actually executed and its result verified. Missing or
    uncertain review blocks approval; that is intended.
 
+   `finalize(root, store, report, findings)` expects `findings` keyed by
+   opportunity id. Each entry copies the `fingerprint` from the matching
+   `semantic_requests` entry and covers all five dimensions
+   (`semantic_duplicates`, `reuse`, `impact`, `seo_privacy_security`,
+   `preferences`), each as `{"status": "clear"|"concern"|"unknown",
+   "reason": "..."}`:
+
+   ```json
+   {"<opportunity-id>": {
+     "fingerprint": "<semantic_requests[id]['fingerprint']>",
+     "findings": {
+       "semantic_duplicates": {"status": "clear", "reason": "..."},
+       "reuse": {"status": "clear", "reason": "..."},
+       "impact": {"status": "clear", "reason": "..."},
+       "seo_privacy_security": {"status": "clear", "reason": "..."},
+       "preferences": {"status": "clear", "reason": "..."}}}}
+   ```
+
+   Any status other than `clear` blocks that packet
+   (`semantic_review_required`) for owner escalation. In a single-agent run
+   the same agent writes and reviews these findings; the owner accepts this
+   self-review (standing practice, confirmed with iteration 5, 2026-12-17)
+   provided every reason is grounded in the current source and recorded per
+   dimension. Key names to expect in engine output: ranked candidates carry
+   `scoring` (with `score_lower_bound`/`score_upper_bound`) and
+   `technical_precheck`; each Guardian packet carries its candidate under
+   `packet["opportunity"]`.
+
 6. **Report.** Produce the report defined by the output contract in
    [METHODOLOGY.md](METHODOLOGY.md), including the completion status from
    `research_preflight.completion_status` with observed per-stage results.
@@ -143,10 +173,15 @@ iteration reading documentation without performing market research.
    the private `portfolio/state.json` history plus one (any different number
    mentioned in historical contract text is superseded by this rule).
 
-7. **Owner review and persistence.** Present recommendations and the questions
+7. **Owner review and persistence.** Draft the report file outside both
+   checkouts (for example in a scratch directory); copy it into the private
+   `reports/` directory only together with the owner-approved ledger and
+   portfolio commit. Present recommendations and the questions
    requiring owner decisions. Propose the ledger events (decisions) and
    portfolio delta, but persist them to the private repository only after
-   explicit owner approval. An owner approval given in conversation must be
+   explicit owner approval. If research surfaced competitors (new or
+   re-checked), update `competitors/registry.json` in the private repository
+   per its README as part of the same persistence commit. An owner approval given in conversation must be
    recorded as a ledger decision event; chat history is not durable state.
    Implementation handoff happens only after a recorded approval, through the
    Guardian gate and `codex_prompt.build_prompt` — never directly from a
