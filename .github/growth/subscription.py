@@ -1,4 +1,4 @@
-"""Offline orchestration for research performed in an existing ChatGPT session."""
+"""Offline orchestration for research performed by the executing agent (any coding agent or chat assistant)."""
 import json
 import os
 from pathlib import Path
@@ -11,7 +11,7 @@ from scan import scan
 
 
 def prepare(root, store, *, gsc_files=None):
-    """No model calls; caller uses public inventory and reviewed context in ChatGPT."""
+    """No model calls; the caller researches from the public inventory and reviewed context."""
     inventory = scan(root, "HEAD")
     baseline = run(root, gsc_files=gsc_files, revision=inventory["commit_sha"])
     return {"commit_sha": inventory["commit_sha"], "inventory": inventory,
