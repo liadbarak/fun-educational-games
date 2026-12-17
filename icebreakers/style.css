@@ -1,0 +1,11 @@
+/* Small additions to the shared utility components, scoped to this page. */
+.icebreaker-results { list-style: none; padding: 0; margin: 0; max-height: none; overflow: visible; flex-direction: column; align-items: stretch; }
+.icebreaker-results .result-chip { font-weight: 600; font-size: 17px; line-height: 1.5; text-align: left; padding: 11px 15px; }
+.icebreaker-results.single .result-chip { background: none; border: 0; font-weight: 800; font-size: clamp(20px, 4.5vw, 30px); line-height: 1.4; text-align: center; }
+.icebreaker-actions { justify-content: center; }
+.icebreaker-copy-field { display: grid; gap: 7px; font-size: 14px; }
+.icebreaker-copy-field textarea { width: 100%; min-height: 100px; border: 1px solid #a7b7d0; border-radius: 10px; padding: 12px; font: inherit; resize: vertical; }
+.utility-page[data-utility="icebreakers"] .utility-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.utility-page[data-utility="icebreakers"] .utility-fields label:last-child { grid-column: auto; }
+.utility-page[data-utility="icebreakers"] #generate-questions { min-width: 190px; }
+@media (max-width: 360px) { .utility-page[data-utility="icebreakers"] .utility-fields { grid-template-columns: 1fr; } }

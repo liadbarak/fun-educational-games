@@ -1,0 +1,20 @@
+name: Icebreaker Questions checks
+on:
+  pull_request:
+    paths: ['icebreakers/**', 'shared/random-tools.js', 'tests/icebreakers*', '.github/workflows/icebreakers.yml']
+  push:
+    branches: [main]
+    paths: ['icebreakers/**', 'shared/random-tools.js', 'tests/icebreakers*', '.github/workflows/icebreakers.yml']
+permissions:
+  contents: read
+jobs:
+  icebreakers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/icebreakers-model.test.js tests/random-tools-model.test.js
+      - run: node --check icebreakers/generator.js
+      - run: node --check tests/icebreakers.tests.js
