@@ -80,6 +80,13 @@ iteration reading documentation without performing market research.
    PY
    ```
 
+   **Search Console data:** when the private repository has
+   `analytics/gsc/<date>/` folders, pass the newest one as `gsc_files`
+   (its `analytics/README.md` shows the exact mapping) so scoring and
+   measurement use real impressions and clicks instead of unknowns. Check
+   that export's `filters.csv` date range and treat pages absent from it as
+   unmeasured, never as zero-demand.
+
    Also record: open and recently merged PRs, latest CI conclusions (missing
    CI is unknown, not passed), and dated owner-provided GA/GSC snapshots when
    available (use privately; never publish raw private analytics). Record
