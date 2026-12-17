@@ -1,0 +1,20 @@
+name: Would You Rather checks
+on:
+  pull_request:
+    paths: ['icebreakers/would-you-rather/**', 'shared/random-tools.js', 'tests/would-you-rather*', '.github/workflows/would-you-rather.yml']
+  push:
+    branches: [main]
+    paths: ['icebreakers/would-you-rather/**', 'shared/random-tools.js', 'tests/would-you-rather*', '.github/workflows/would-you-rather.yml']
+permissions:
+  contents: read
+jobs:
+  would-you-rather:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/would-you-rather-model.test.js tests/random-tools-model.test.js
+      - run: node --check icebreakers/would-you-rather/generator.js
+      - run: node --check tests/would-you-rather.tests.js
