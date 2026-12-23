@@ -1,0 +1,20 @@
+name: Never Have I Ever checks
+on:
+  pull_request:
+    paths: ['icebreakers/never-have-i-ever/**', 'shared/random-tools.js', 'tests/never-have-i-ever*', '.github/workflows/never-have-i-ever.yml']
+  push:
+    branches: [main]
+    paths: ['icebreakers/never-have-i-ever/**', 'shared/random-tools.js', 'tests/never-have-i-ever*', '.github/workflows/never-have-i-ever.yml']
+permissions:
+  contents: read
+jobs:
+  never-have-i-ever:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/never-have-i-ever-model.test.js tests/random-tools-model.test.js
+      - run: node --check icebreakers/never-have-i-ever/generator.js
+      - run: node --check tests/never-have-i-ever.tests.js

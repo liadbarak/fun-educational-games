@@ -96,6 +96,21 @@ async function icebreakers(page) {
   expect(new Set(await questions.allTextContents()).size).toBe(5);
 }
 
+async function neverHaveIEver(page) {
+  const statements = page.locator('#statement-results .result-chip');
+  await expect(statements).toHaveCount(1);
+  await expect(statements).toHaveText(/^Never have I ever .+\.$/);
+  const first = await statements.innerText();
+  await submit(page, '#nhie-form');
+  await expect(statements).not.toHaveText(first);
+
+  await page.locator('#statement-count').selectOption('5');
+  await page.locator('#statement-category').selectOption('funny');
+  await expect(statements).toHaveCount(5);
+  await expect(statements).toHaveText(Array(5).fill(/^Never have I ever .+\.$/));
+  expect(new Set(await statements.allTextContents()).size).toBe(5);
+}
+
 async function wouldYouRather(page) {
   const questions = page.locator('#question-results .result-chip');
   await expect(questions).toHaveCount(1);
@@ -148,6 +163,7 @@ export const utilities = {
   '/coin-flip/': coinFlip,
   '/dice-roller/': diceRoller,
   '/icebreakers/': icebreakers,
+  '/icebreakers/never-have-i-ever/': neverHaveIEver,
   '/icebreakers/would-you-rather/': wouldYouRather,
   '/random-letter-generator/': randomLetter,
   '/random-name-picker/': randomName,
