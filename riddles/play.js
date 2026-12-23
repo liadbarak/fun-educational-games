@@ -69,7 +69,19 @@
     addOptions('difficulty', labels(taxonomy.difficulty));
     addOptions('topic', labels(taxonomy.topics.filter(topic => bank.some(row => row.topics.includes(topic)))));
     addOptions('activity', labels(taxonomy.activities));
-    startDeck();
+    // Category pages link here with a preset filter, e.g. /riddles/?difficulty=easy
+    const params = new URLSearchParams(location.search);
+    const preset = {};
+    for (const name of ['age', 'difficulty', 'topic', 'activity']) {
+      const select = form.elements.namedItem(name);
+      const value = params.get(name);
+      if (value && [...select.options].some(option => option.value === value)) {
+        select.value = value;
+        preset[name] = value;
+      }
+    }
+    startDeck(preset);
+    if (Object.keys(preset).length) get('riddle-filters').open = true;
     filters.hidden = false;
     if (retryFocused) get('toggle-hint').focus();
   }
