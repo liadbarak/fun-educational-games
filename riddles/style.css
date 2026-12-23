@@ -52,3 +52,11 @@
   .riddle-actions #next-riddle { flex-basis: 100%; }
   .riddle-filters .utility-fields { grid-template-columns: 1fr; }
 }
+
+/* Category pages: static sample lists with details reveals. */
+.riddle-sample-list { padding-left: 22px; display: grid; gap: 14px; }
+.riddle-sample-list .riddle-q { margin: 0 0 4px; font-weight: 700; }
+.riddle-sample-list details { font-size: 14px; }
+.riddle-sample-list summary { cursor: pointer; color: #285ba8; }
+.riddle-sample-list .riddle-a { margin: 6px 0 0; }
+a.riddle-play-cta { text-decoration: none; display: inline-block; }
