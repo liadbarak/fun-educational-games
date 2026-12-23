@@ -8,7 +8,7 @@
     "desktop/%2F--initial.png": "243410bb3d6d81549ef71f996de053a417d81aa741dccac7e85ef37a67a4b3cb",
     "desktop/%2Fabout.html--initial.png": "d1ef6ee862bfadb8c06eb66d1f3893d6f93b925f0cacc7975a9909f11dcb9784",
     "desktop/%2Fblocks%2F--initial.png": "9f49fb4314a832498990fef818de07bf2eb96d6ae1362dad825f8264780ac6be",
-    "desktop/%2Fbrain-games%2F--initial.png": "32e45124a4d02e2cfc224dad2667b9d2815f60624ab55b1519ac839b9790b77d",
+    "desktop/%2Fbrain-games%2F--initial.png": "77e346daaaa2061d1e197fc489a287a51410673f187ababbb9fde94542bcefaa",
     "desktop/%2Fbrain-games%2Fnumber-memory%2F--initial.png": "50f2600e0b4fe85c0e42b5afe3e20f273fb08b1dbeb03baa81087611aab213a4",
     "desktop/%2Fbrain-games%2Freaction-time%2F--initial.png": "94e84808836fc77c6bf868a270823606695cbef69c5c0ab9d1e020af43b38f90",
     "desktop/%2Fbrain-games%2Fsequence-memory%2F--initial.png": "4125d44b204674a32218e10f6760def02c75dbecdfcfcd52ccf19166dba348b4",
@@ -32,14 +32,14 @@
     "desktop/%2Fes%2Fspin-the-wheel%2F--initial.png": "a5d1863b98f62017cd7acab57f13ad2022c15e1b931fd9a1dd14f0df866c43d0",
     "desktop/%2Ffr%2Fcoin-flip%2F--initial.png": "3ce17e8e4985484859a1342b4db585ecf0cd7d2cb833029adeebdf8995a9ba53",
     "desktop/%2Fgo-fish%2F--initial.png": "e851ef4ed576383170e75f32b87e9571d1e5e5c110112171e6f2f0df2b31725b",
-    "desktop/%2Fguides%2F--initial.png": "d77398f5acad604e3a3e505599afd9dae943aa2fad051c2ddfa22213ff4ee979",
+    "desktop/%2Fguides%2F--initial.png": "a3aabb03ae7d79de581b8abaa6dc3bc8a7c5e122a0e56c7927906f8167ea08a2",
     "desktop/%2Fguides%2Fdo-brain-games-work.html--initial.png": "7d20a9f909275e830b20395477a92ea1491f90cf2e339e3cae0bea2a06b8721d",
     "desktop/%2Fguides%2Ffood-rescue-strategy.html--initial.png": "3b195895fdb49c1a04c9582800a9be598821298624b8919906fc8c7882c0179d",
     "desktop/%2Fguides%2Ffood-waste-at-home.html--initial.png": "7acbd1513e9f6175ed2c73c65553bda5f8eec9a710057a82835e16d852528192",
     "desktop/%2Fguides%2Fmake10-strategy.html--initial.png": "e4f636da7c3727eee46c7f96729b98c2bb56a20839e735affb3ec9eeb5d03a9e",
     "desktop/%2Fguides%2Fmental-math-adding.html--initial.png": "27fbf78a63a2a9b787c5097337a584f6ddcb0800d8489db719e6aad88368b4d6",
     "desktop/%2Fguides%2Fnumber-bonds.html--initial.png": "fe982b89a52adc53c1a042796ecd2ca24ff1bed2edc48acf496685cfe85dc4b1",
-    "desktop/%2Ficebreakers%2F--initial.png": "3a2af57efc790e57845f3fa73151960e68b2eba5d6792689448f47a66a4e2c7e",
+    "desktop/%2Ficebreakers%2F--initial.png": "05c00f7e053242c0a0edaa2a3f5f788ae6c6f8ec8e93846f9e4f97d76d886c3b",
     "desktop/%2Ficebreakers%2Fwould-you-rather%2F--initial.png": "1a355484b1505b51555873757cf5476b1e1ec6951bfb24197a02048b63286fc5",
     "desktop/%2Fmaketen%2F--initial.png": "ef05f27a14fffccf8feea33d35bdba846e2e894267d4912e2f0fa14587f5cde7",
     "desktop/%2Fmaketen%2F--started.png": "4eed7d8ca377df2e0c7bbdc8f02f27651d65ede89c5d23eafd50a5742bc11693",
@@ -84,7 +84,7 @@
     "mobile/%2F--initial.png": "9142c540be1b852c5e6af244bd33d07fc7c3067da349f024c9f260e23e20c4f1",
     "mobile/%2Fabout.html--initial.png": "d4736eb9d8662f08c6b1b345ce75eee3ffa2394db720d77d5721435a23e4a692",
     "mobile/%2Fblocks%2F--initial.png": "486698de592122fe72d1efe523f18532e0ca0ffda9f7a6e3778fbeb0379a38da",
-    "mobile/%2Fbrain-games%2F--initial.png": "bc129166109cad70e9e980c51028cf4062d9e59d00a216b7343a6fba8db578e8",
+    "mobile/%2Fbrain-games%2F--initial.png": "3ba02cefa479c7f2d4e4e1efcc0e76461a444c7b13ebe09ab4ee6259cb723278",
     "mobile/%2Fbrain-games%2Fnumber-memory%2F--initial.png": "83178ccd6092597be6404c6ee6e608d38bb9da11243d97176f9bf95a2ba76389",
     "mobile/%2Fbrain-games%2Freaction-time%2F--initial.png": "e863ec9417709b458bc9c74f2564024d79dd4fdb7842f078ebe1630b8f234069",
     "mobile/%2Fbrain-games%2Fsequence-memory%2F--initial.png": "14def7f353e1c24c952b9ce45295f0c447d990c2a58c6a5901d9824ca4babe75",
@@ -108,14 +108,14 @@
     "mobile/%2Fes%2Fspin-the-wheel%2F--initial.png": "90c1a4ac2b09527b922858c6a8feec7aaf7d5f888c6d27c6fbcac0f8d81d0470",
     "mobile/%2Ffr%2Fcoin-flip%2F--initial.png": "b7dcba441e1461fa04666e883fe8581013425a66e1ab5b96ea9a67addbbf09f1",
     "mobile/%2Fgo-fish%2F--initial.png": "6299b1d39c6e9f49cb109d1f6c38d728baba27bf56e4508442a74fc3c09f0a49",
-    "mobile/%2Fguides%2F--initial.png": "f447ba93a0b759a6d48c8fed00fd1e12a4811a2a4696067321a1b8cc490a09b4",
+    "mobile/%2Fguides%2F--initial.png": "dd58df31df0d0490b729810dcbd652df902d5af3227edf35470fbdba13c52fae",
     "mobile/%2Fguides%2Fdo-brain-games-work.html--initial.png": "0ea5c759511b514123ebe89809dc7e811f119b008d52d72e43824a16abd529b2",
     "mobile/%2Fguides%2Ffood-rescue-strategy.html--initial.png": "9a7b9d61bd2fb7e6baf461feeef2ff52bd83dcf14f8dd6b36b4a6291a8c489b6",
     "mobile/%2Fguides%2Ffood-waste-at-home.html--initial.png": "607f0653575754d663c90b3141cde9db32f371f4a21460346a3f80f4515f5fee",
     "mobile/%2Fguides%2Fmake10-strategy.html--initial.png": "ca47a368363f06bc1593133fba22c34699960e93e32820c3871ba80332f743e9",
     "mobile/%2Fguides%2Fmental-math-adding.html--initial.png": "be6aa35e26d48441dbaed73ae4763fac06ab38b80d47ffc5d14382d1f7ee0a3c",
     "mobile/%2Fguides%2Fnumber-bonds.html--initial.png": "2f83efcf3018eb83d03c5ccae9df632dad1181b3db9a27d50ccc77ec0f04b37a",
-    "mobile/%2Ficebreakers%2F--initial.png": "0ee18be3bdeafbb37d64a85b389c21240f8994b0f919219f3e75e42ccce235f9",
+    "mobile/%2Ficebreakers%2F--initial.png": "378c4b09c24fbe8ae22d5cdafa319580a133d30e3071aac94756d2bd9f47ea65",
     "mobile/%2Ficebreakers%2Fwould-you-rather%2F--initial.png": "4209784f6d632403aec839786b618d7cbd871469358bc390404b774616861bed",
     "mobile/%2Fmaketen%2F--initial.png": "d5ef4219f235955f1f8142b4602c73a21c5bc5dbbb933e1765f9260f4a7d2cd2",
     "mobile/%2Fmaketen%2F--started.png": "1efdbf9bc94dab205b720fb74650ebf3619f668113af7ae2af0899ced9b11f45",
@@ -157,5 +157,19 @@
     "mobile/%2Fwordsearch%2Fweather.html--initial.png": "e4af29b727c25705f55de55a3d7d00e5e06b0ef5435c6fcdd2a5db7bd34d74bf",
     "mobile/%2Fwordsearch%2Fwinter.html--initial.png": "7bd239b7964544dbcaad65512947dc60cd8ba57292b897a7dd80b0d5a00fa366",
     "mobile/%2Fyes-or-no-generator%2F--initial.png": "cce4a55c83f99dd4ac51d4604d424567a5a431385482ee02ed64966f1fb28aaf"
-  }
+  },
+  "updates": [
+    {
+      "approvalReference": "Owner-approved coin-flip CTR experiment (iteration 6, decision-it6-coin-flip-ctr, 2026-12-23): hub-link additions on guides, brain-games and icebreakers pages; captures from the PR #81 comparison run.",
+      "runId": "51311515235",
+      "images": [
+        "desktop/%2Fbrain-games%2F--initial.png",
+        "desktop/%2Fguides%2F--initial.png",
+        "desktop/%2Ficebreakers%2F--initial.png",
+        "mobile/%2Fbrain-games%2F--initial.png",
+        "mobile/%2Fguides%2F--initial.png",
+        "mobile/%2Ficebreakers%2F--initial.png"
+      ]
+    }
+  ]
 }
