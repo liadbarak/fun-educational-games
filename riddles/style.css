@@ -59,4 +59,4 @@
 .riddle-sample-list details { font-size: 14px; }
 .riddle-sample-list summary { cursor: pointer; color: #285ba8; }
 .riddle-sample-list .riddle-a { margin: 6px 0 0; }
-a.riddle-play-cta { text-decoration: none; display: inline-block; }
+a.riddle-play-cta { text-decoration: none; display: inline-block; color: #fff; }
