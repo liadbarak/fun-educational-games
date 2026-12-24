@@ -49,3 +49,13 @@ test('classic browser scripts share the taxonomy and random source', () => {
   }
   assert.equal(browser.RiddlePlay.makeDeck(bank, () => 0)().id, bank[0].id);
 });
+
+test('type filter narrows to one riddle_type and combines with other filters', () => {
+  const whatAmI = matchingRiddles(bank, { type: 'what-am-i' });
+  assert.ok(whatAmI.length > 0);
+  assert.ok(whatAmI.every(riddle => riddle.riddle_type === 'what-am-i'));
+  const combined = matchingRiddles(bank, { type: 'what-am-i', difficulty: 'medium' });
+  assert.ok(combined.every(riddle => riddle.riddle_type === 'what-am-i' && riddle.difficulty === 'medium'));
+  assert.ok(combined.length < whatAmI.length);
+  assert.deepEqual(matchingRiddles(bank, { type: 'unknown-type' }), []);
+});

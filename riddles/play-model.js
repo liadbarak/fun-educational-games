@@ -5,13 +5,14 @@
     root.RiddlePlay = factory(root.RiddleTaxonomy, RandomTools);
   }
 })(globalThis, function({ ageGroups, isEligible }, random) {
-  function matchingRiddles(bank, { age, activity, topic, difficulty } = {}) {
+  function matchingRiddles(bank, { age, activity, topic, difficulty, type } = {}) {
     const group = ageGroups.find(group => group.name === age);
     return bank.filter(riddle =>
       (!group || isEligible(riddle, group.min, group.max)) &&
       (!activity || riddle.activities.includes(activity)) &&
       (!topic || riddle.topics.includes(topic)) &&
-      (!difficulty || riddle.difficulty === difficulty));
+      (!difficulty || riddle.difficulty === difficulty) &&
+      (!type || riddle.riddle_type === type));
   }
 
   function makeDeck(riddles, source) {
