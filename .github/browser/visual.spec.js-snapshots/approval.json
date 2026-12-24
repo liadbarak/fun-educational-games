@@ -5,7 +5,7 @@
   "runId": "50057911705",
   "approvalReference": "Owner-directed baseline refresh on 2026-12-17 ('Visual CI is red - fix it', implementation chat): full recapture after PRs #63-#78; icebreakers and homepage candidates reviewed in chat.",
   "images": {
-    "desktop/%2F--initial.png": "9f983552cbddff6187f071c15bb72bd39f25aa9c511b13cf3f6ed951ad1d16c7",
+    "desktop/%2F--initial.png": "d83cb81531beedea1b896cfadaaf8dd59579d679413f3fb3247f58e698798c77",
     "desktop/%2Fabout.html--initial.png": "d1ef6ee862bfadb8c06eb66d1f3893d6f93b925f0cacc7975a9909f11dcb9784",
     "desktop/%2Fblocks%2F--initial.png": "9f49fb4314a832498990fef818de07bf2eb96d6ae1362dad825f8264780ac6be",
     "desktop/%2Fbrain-games%2F--initial.png": "77e346daaaa2061d1e197fc489a287a51410673f187ababbb9fde94542bcefaa",
@@ -39,8 +39,9 @@
     "desktop/%2Fguides%2Fmake10-strategy.html--initial.png": "e4f636da7c3727eee46c7f96729b98c2bb56a20839e735affb3ec9eeb5d03a9e",
     "desktop/%2Fguides%2Fmental-math-adding.html--initial.png": "27fbf78a63a2a9b787c5097337a584f6ddcb0800d8489db719e6aad88368b4d6",
     "desktop/%2Fguides%2Fnumber-bonds.html--initial.png": "fe982b89a52adc53c1a042796ecd2ca24ff1bed2edc48acf496685cfe85dc4b1",
-    "desktop/%2Ficebreakers%2F--initial.png": "437299bb6588c12a1c52280049b0696015ba2d8876814bdc1ce8ba672fd77282",
+    "desktop/%2Ficebreakers%2F--initial.png": "c3d14f23e57cd9669ed7a1af38f164883c977a3a53076925a0fdd9b667bb766f",
     "desktop/%2Ficebreakers%2Fnever-have-i-ever%2F--initial.png": "83b7b9161f2b33668de8bfcb99d8a8761aac32b71926ae7f2671ab3888daf526",
+    "desktop/%2Ficebreakers%2Ftruth-or-dare%2F--initial.png": "ab50d72f37be744f4c1f3e3957659fe31ddfeabd77323f23350bf8b7bb30001d",
     "desktop/%2Ficebreakers%2Fwould-you-rather%2F--initial.png": "d62efabbd57b0e0adffa9fba78cca1967c1e2b16f7c6268c6abaed9f5fcd8511",
     "desktop/%2Fmaketen%2F--initial.png": "ef05f27a14fffccf8feea33d35bdba846e2e894267d4912e2f0fa14587f5cde7",
     "desktop/%2Fmaketen%2F--started.png": "4eed7d8ca377df2e0c7bbdc8f02f27651d65ede89c5d23eafd50a5742bc11693",
@@ -87,7 +88,7 @@
     "desktop/%2Fwordsearch%2Fweather.html--initial.png": "0a3a2a95709c1705ad8b38ec3d39f1014f294e23666cfe2235714fd8b9a39c13",
     "desktop/%2Fwordsearch%2Fwinter.html--initial.png": "8e490ac8d29b1fb9d19cdc4e692ddfdddb79a315d64e0c88a11c8f220a792ace",
     "desktop/%2Fyes-or-no-generator%2F--initial.png": "77b1e8158f7c7d7bacb6099c0fba877c191124fe1e16980cce9d98d535be0655",
-    "mobile/%2F--initial.png": "b859f6eb527653b0440cb2cfbe127eaccf882cff27eafb53d2c6b15e4beff012",
+    "mobile/%2F--initial.png": "00af98ba92696de8dc64dfd5957078a39cc72d741a193a9746cf8ea990b0f7f9",
     "mobile/%2Fabout.html--initial.png": "d4736eb9d8662f08c6b1b345ce75eee3ffa2394db720d77d5721435a23e4a692",
     "mobile/%2Fblocks%2F--initial.png": "486698de592122fe72d1efe523f18532e0ca0ffda9f7a6e3778fbeb0379a38da",
     "mobile/%2Fbrain-games%2F--initial.png": "3ba02cefa479c7f2d4e4e1efcc0e76461a444c7b13ebe09ab4ee6259cb723278",
@@ -121,8 +122,9 @@
     "mobile/%2Fguides%2Fmake10-strategy.html--initial.png": "ca47a368363f06bc1593133fba22c34699960e93e32820c3871ba80332f743e9",
     "mobile/%2Fguides%2Fmental-math-adding.html--initial.png": "be6aa35e26d48441dbaed73ae4763fac06ab38b80d47ffc5d14382d1f7ee0a3c",
     "mobile/%2Fguides%2Fnumber-bonds.html--initial.png": "2f83efcf3018eb83d03c5ccae9df632dad1181b3db9a27d50ccc77ec0f04b37a",
-    "mobile/%2Ficebreakers%2F--initial.png": "148c7677edfc5ad8d49ca36887fce79f8453160ae27c1abafffcab88faf148b1",
+    "mobile/%2Ficebreakers%2F--initial.png": "9b9010fe37b9304ae1fefc60e9d912da1113002d68c54d3c00a73faf1fb0af31",
     "mobile/%2Ficebreakers%2Fnever-have-i-ever%2F--initial.png": "75c6112831a26b57cf0a783635b2b787011467568511bf4e85413288d2a9c5e4",
+    "mobile/%2Ficebreakers%2Ftruth-or-dare%2F--initial.png": "8d4119635858abe321ef7f040840c442fbeedd1072791ed9c7f4c9b6a964d889",
     "mobile/%2Ficebreakers%2Fwould-you-rather%2F--initial.png": "451422eb987c453406460c92997487b836bb631b1b2b7d9f8784a484f94ca99d",
     "mobile/%2Fmaketen%2F--initial.png": "d5ef4219f235955f1f8142b4602c73a21c5bc5dbbb933e1765f9260f4a7d2cd2",
     "mobile/%2Fmaketen%2F--started.png": "1efdbf9bc94dab205b720fb74650ebf3619f668113af7ae2af0899ced9b11f45",
@@ -233,6 +235,18 @@
       "images": [
         "desktop/%2F--initial.png",
         "mobile/%2F--initial.png"
+      ]
+    },
+    {
+      "approvalReference": "Owner-approved Truth or Dare game (decision-it7-truth-or-dare, 2026-12-24): new /icebreakers/truth-or-dare/ references plus homepage and icebreakers page updates; mobile capture reviewed in chat. Captures from the PR #87 comparison run.",
+      "runId": "51544168889",
+      "images": [
+        "desktop/%2F--initial.png",
+        "desktop/%2Ficebreakers%2F--initial.png",
+        "desktop/%2Ficebreakers%2Ftruth-or-dare%2F--initial.png",
+        "mobile/%2F--initial.png",
+        "mobile/%2Ficebreakers%2F--initial.png",
+        "mobile/%2Ficebreakers%2Ftruth-or-dare%2F--initial.png"
       ]
     }
   ]
