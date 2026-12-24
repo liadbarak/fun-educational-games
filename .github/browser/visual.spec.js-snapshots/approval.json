@@ -230,6 +230,14 @@
       ]
     },
     {
+      "approvalReference": "Owner-approved German discoverability fix (decision-it7-de-discoverability, 2026-12-24): homepage language line; mobile capture reviewed in chat. Captures from the PR #86 comparison run.",
+      "runId": "51542336281",
+      "images": [
+        "desktop/%2F--initial.png",
+        "mobile/%2F--initial.png"
+      ]
+    },
+    {
       "approvalReference": "Owner-approved Truth or Dare game (decision-it7-truth-or-dare, 2026-12-24): new /icebreakers/truth-or-dare/ references plus homepage and icebreakers page updates; mobile capture reviewed in chat. Captures from the PR #87 comparison run.",
       "runId": "51544168889",
       "images": [
