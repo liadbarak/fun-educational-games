@@ -114,6 +114,61 @@ const TESTS = [
     },
   },
   {
+    name: 'pages can configure their own quick rolls',
+    async run() {
+      const mount = document.createElement('div');
+      document.getElementById('fixture').appendChild(mount);
+      const custom = new DiceRoller(mount, {
+        animationDuration: 1,
+        sides: 10,
+        presets: [
+          { sides: 10, count: 1, label: 'Roll 1 D10' },
+          { sides: 10, count: 2, label: 'Roll 2 D10s' },
+          { sides: 7, count: 1, label: 'Unsupported, must be dropped' },
+        ],
+      });
+      try {
+        if (custom.sides !== 10) return `initial die was D${custom.sides}`;
+        const buttons = [...mount.querySelectorAll('.dr-preset')];
+        const shapes = buttons.map(button => `${button.dataset.count}xD${button.dataset.sides}`);
+        if (shapes.join() !== '1xD10,2xD10') return `presets were ${shapes}`;
+        custom.randomInt = () => 7;
+        buttons[1].click();
+        await until(() => !custom.isRolling);
+        if (custom.sides !== 10 || custom.count !== 2) return `${custom.count} × D${custom.sides}`;
+        const total = mount.querySelector('.dr-total').textContent.trim();
+        if (total !== 'Total: 14') return total;
+      } finally {
+        custom.destroy();
+        mount.remove();
+      }
+    },
+  },
+  {
+    name: 'the D10 page has its own title, canonical URL and copy',
+    async run() {
+      const html = await fetch('../dice-roller/d10/').then(response => response.text());
+      const page = new DOMParser().parseFromString(html, 'text/html');
+      if (page.title !== 'D10 Roller – Roll a 10 Sided Dice Online | PuzzleTen') return `title was ${page.title}`;
+      if (page.querySelector('h1')?.textContent.trim() !== 'D10 ROLLER') return 'H1 is wrong';
+      const canonical = page.querySelector('link[rel=canonical]')?.href;
+      if (canonical !== 'https://puzzleten.com/dice-roller/d10/') return `canonical was ${canonical}`;
+      if (!html.includes('PERCENTILE ROLLS (D100)')) return 'percentile copy is missing';
+      if (!html.includes('href="../"')) return 'link back to the full dice roller is missing';
+    },
+  },
+  {
+    name: 'the dice roller page and sitemap expose the D10 page',
+    async run() {
+      const [dicePage, sitemap] = await Promise.all([
+        fetch('../dice-roller/').then(response => response.text()),
+        fetch('../sitemap.xml').then(response => response.text()),
+      ]);
+      if (!dicePage.includes('href="d10/"')) return 'dice roller page has no D10 link';
+      if (!sitemap.includes('https://puzzleten.com/dice-roller/d10/')) return 'sitemap has no D10 URL';
+    },
+  },
+  {
     name: 'roll analytics contains the selected type, count and total',
     run({ events }) {
       const rolls = events.filter(event => event.name === 'dice_roll');

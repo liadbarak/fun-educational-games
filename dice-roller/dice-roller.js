@@ -73,6 +73,14 @@ class DiceRoller {
     this.count = Math.min(10, Math.max(1, this.count));
     this.analytics = typeof config.analytics === 'function' ? config.analytics : () => {};
     this.pageName = config.pageName || 'dice-roller';
+    const defaultPresets = [
+      { sides: 6, count: 1, label: this.text.one },
+      { sides: 6, count: 2, label: this.text.two },
+      { sides: 20, count: 1, label: this.text.d20 },
+    ];
+    this.presets = (Array.isArray(config.presets) && config.presets.length
+      ? config.presets : defaultPresets)
+      .filter(preset => this.supportedSides.includes(Number(preset.sides)));
     this.animationDuration = config.animationDuration ?? 560;
     this.randomInt = typeof config.randomInt === 'function'
       ? config.randomInt
@@ -116,10 +124,8 @@ class DiceRoller {
           <select class="dr-count" aria-label="${text.count}">${countOptions}</select>
         </label>
         <p class="dr-presets-title">${text.quick}</p>
-        <div class="dr-presets">
-          <button class="dr-preset" type="button" data-sides="6" data-count="1">${text.one}</button>
-          <button class="dr-preset" type="button" data-sides="6" data-count="2">${text.two}</button>
-          <button class="dr-preset" type="button" data-sides="20" data-count="1">${text.d20}</button>
+        <div class="dr-presets">${this.presets.map(preset =>
+          `<button class="dr-preset" type="button" data-sides="${Number(preset.sides)}" data-count="${Number(preset.count)}">${preset.label}</button>`).join('')}
         </div>
         <p class="dr-note">${text.note}</p>
       </aside>`;

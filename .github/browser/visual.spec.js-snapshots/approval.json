@@ -20,7 +20,8 @@
     "desktop/%2Fde%2Frandom-number-generator%2F--initial.png": "0f3721f329ae6f9afc444b7b95f0f2b11b10fdb8f1e2041fdcb211c7f60a1885",
     "desktop/%2Fde%2Fspin-the-wheel%2F--initial.png": "bb6c1c7ed9b61001471240a47d6082ecb1d4fcd60513b97957f4e7f704fd4734",
     "desktop/%2Fde%2Fyes-or-no-generator%2F--initial.png": "2b6beae4dbd52a3fc9866f264a20dc783f4aaf69ea7e076110998fc5ba946dd7",
-    "desktop/%2Fdice-roller%2F--initial.png": "5193d0ebfffd541733483a69445d0ad4bf9f25a02eea4f7693e47f400d3c59f4",
+    "desktop/%2Fdice-roller%2F--initial.png": "cea2556cfe31d4e32830384a91eac12fea375abb2fe57a2c9ba9eb7bc61f6e0b",
+    "desktop/%2Fdice-roller%2Fd10%2F--initial.png": "4d9184189ae56387f7fe50542965ff00f726bce6ece6b99084918a2098e73bf1",
     "desktop/%2Fdinosaur-matching-game%2F--initial.png": "a4b304b45c32ac396aac0895a922a217df26b2b5a0409406621bbb4c51b4dd81",
     "desktop/%2Fdraw%2F--initial.png": "475dc1ea99091418dd3a5f029e8a9a647dc90b8e118a1ebe1a38ef83996075eb",
     "desktop/%2Fdraw%2Fowl.html--initial.png": "d37dcf63a41b3a6200f6acd62196f0044fdb70fca097456ccf18e623091708e9",
@@ -103,7 +104,8 @@
     "mobile/%2Fde%2Frandom-number-generator%2F--initial.png": "49c141bc34550db3edcd69062c0e3ea8924a5a18c72a31d02d892f8f5da09fc2",
     "mobile/%2Fde%2Fspin-the-wheel%2F--initial.png": "0f878c0fbb46c5dce994d46ee672938b575321d18cb59fe3968d05371da7ef79",
     "mobile/%2Fde%2Fyes-or-no-generator%2F--initial.png": "f1986fa4dec10aa2351aa3d5acc2137e0bbe874d647cfa9975184412b7d51393",
-    "mobile/%2Fdice-roller%2F--initial.png": "8f632c4699641b4f6092426d2b0b4497c8fc5eb7ccb3a9b1aff15a51afcae714",
+    "mobile/%2Fdice-roller%2F--initial.png": "5e203e125f6a95bd4cbef07f5eb349b91923412604b1108037bfcecc69c12844",
+    "mobile/%2Fdice-roller%2Fd10%2F--initial.png": "85e8419f55fd4dbc8a360f685b023202b99d2c7aed93cfb176e3057657976c48",
     "mobile/%2Fdinosaur-matching-game%2F--initial.png": "82d7beec5110973ebb4557cac23bae65a5cfa81f359291a48bc0741f6eb52509",
     "mobile/%2Fdraw%2F--initial.png": "4226037a5b5928bdf374e3e94226fd2a95d9770774a2de3e4b4ac5c80a563af3",
     "mobile/%2Fdraw%2Fowl.html--initial.png": "0894ce9f52cad11dce198fc6051146ccefd7147ed015122b45abb055cd12752f",
@@ -247,6 +249,16 @@
         "mobile/%2F--initial.png",
         "mobile/%2Ficebreakers%2F--initial.png",
         "mobile/%2Ficebreakers%2Ftruth-or-dare%2F--initial.png"
+      ]
+    },
+    {
+      "approvalReference": "Owner-approved D10 page (decision-it7-d10-page, 2026-12-24 'build 5'): new /dice-roller/d10/ references plus the dice roller cross-link sentence; desktop and mobile captures reviewed in chat. Captures from the PR #88 comparison run.",
+      "runId": "51595958197",
+      "images": [
+        "desktop/%2Fdice-roller%2F--initial.png",
+        "desktop/%2Fdice-roller%2Fd10%2F--initial.png",
+        "mobile/%2Fdice-roller%2F--initial.png",
+        "mobile/%2Fdice-roller%2Fd10%2F--initial.png"
       ]
     }
   ]
