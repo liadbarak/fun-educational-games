@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Truth or Dare generator tests</title><link rel="stylesheet" href="../shared/style.css"><link rel="stylesheet" href="../shared/random-tools.css"><link rel="stylesheet" href="../icebreakers/style.css"><style>.pass{color:#17663b}.fail{color:#a01930}</style></head><body class="utility-page" data-utility="icebreakers"><main><h1>Truth or Dare generator tests</h1><p id="summary">Running…</p><ol id="test-results"></ol><div id="fixture"><section class="utility-card" id="tod-tool" aria-label="Truth or Dare generator tool">
+<noscript><p>Enable JavaScript to generate prompts. The instructions and examples below are still available.</p></noscript>
+<form id="tod-form">
+<div class="utility-presets tod-kinds" role="group" aria-label="Prompt kind"><button type="button" data-tod-kind="truth" aria-pressed="false">Truth</button><button type="button" data-tod-kind="dare" aria-pressed="false">Dare</button><button type="button" data-tod-kind="any" aria-pressed="true">Surprise me</button></div>
+<div class="utility-fields">
+<label for="prompt-count">Number of prompts<select id="prompt-count"><option value="1">1</option><option value="5">5</option><option value="10">10</option></select></label>
+</div>
+<div class="utility-stage"><p id="result-label" class="utility-hint">Truth or Dare</p><ul id="prompt-results" class="utility-result icebreaker-results" aria-label="Generated truth-or-dare prompts"><li>Your prompt will appear here.</li></ul></div>
+<div class="utility-actions icebreaker-actions"><button type="submit" class="btn-primary" id="generate-prompts">New Prompt</button><button type="button" id="copy-prompts" disabled>Copy Prompts</button></div>
+<p id="prompt-error" class="utility-error" role="alert"></p>
+<p id="prompt-status" class="utility-status" role="status" aria-live="polite" aria-atomic="true"></p>
+<div id="copy-fallback" hidden><label class="icebreaker-copy-field" for="manual-copy">Copy manually<textarea id="manual-copy" readonly spellcheck="false"></textarea></label></div>
+</form>
+</section></div></main><script src="../shared/random-tools.js"></script><script src="../icebreakers/truth-or-dare/questions.js"></script><script src="../icebreakers/truth-or-dare/model.js"></script><script src="../icebreakers/truth-or-dare/generator.js"></script><script src="truth-or-dare.tests.js"></script></body></html>

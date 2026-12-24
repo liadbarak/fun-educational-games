@@ -9,3 +9,5 @@
 .utility-page[data-utility="icebreakers"] .utility-fields label:last-child { grid-column: auto; }
 .utility-page[data-utility="icebreakers"] #generate-questions { min-width: 190px; }
 @media (max-width: 360px) { .utility-page[data-utility="icebreakers"] .utility-fields { grid-template-columns: 1fr; } }
+.tod-kinds { justify-content: center; }
+.tod-kinds button[aria-pressed="true"] { background: #285ba8; border-color: #285ba8; color: white; }

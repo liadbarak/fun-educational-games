@@ -111,6 +111,24 @@ async function neverHaveIEver(page) {
   expect(new Set(await statements.allTextContents()).size).toBe(5);
 }
 
+async function truthOrDare(page) {
+  const prompts = page.locator('#prompt-results .result-chip');
+  await expect(prompts).toHaveCount(1);
+  await expect(prompts).toHaveText(/[?.]$/);
+  const first = await prompts.innerText();
+  await submit(page, '#tod-form');
+  await expect(prompts).not.toHaveText(first);
+
+  await page.locator('[data-tod-kind="truth"]').click();
+  await expect(prompts).toHaveText(/\?$/);
+  await page.locator('[data-tod-kind="dare"]').click();
+  await expect(prompts).toHaveText(/\.$/);
+
+  await page.locator('#prompt-count').selectOption('5');
+  await expect(prompts).toHaveCount(5);
+  expect(new Set(await prompts.allTextContents()).size).toBe(5);
+}
+
 async function wouldYouRather(page) {
   const questions = page.locator('#question-results .result-chip');
   await expect(questions).toHaveCount(1);
@@ -164,6 +182,7 @@ export const utilities = {
   '/dice-roller/': diceRoller,
   '/icebreakers/': icebreakers,
   '/icebreakers/never-have-i-ever/': neverHaveIEver,
+  '/icebreakers/truth-or-dare/': truthOrDare,
   '/icebreakers/would-you-rather/': wouldYouRather,
   '/random-letter-generator/': randomLetter,
   '/random-name-picker/': randomName,
