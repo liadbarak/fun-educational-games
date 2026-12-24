@@ -14,6 +14,7 @@ const categories = {
   hard: { preset: 'difficulty=hard', fits: riddle => riddle.difficulty === 'hard' },
   math: { preset: 'topic=math-and-numbers', fits: riddle => riddle.topics.includes('math-and-numbers') },
   'for-kids': { preset: 'age=Early%20Elementary', fits: riddle => isEligible(riddle, 7, 9) },
+  'what-am-i': { preset: 'type=what-am-i', fits: riddle => riddle.riddle_type === 'what-am-i' },
 };
 
 function samples(html) {

@@ -18,6 +18,7 @@ const indexes = {
   '/riddles/for-kids/': ['a.riddle-play-cta', '/riddles/'],
   '/riddles/hard/': ['a.riddle-play-cta', '/riddles/'],
   '/riddles/math/': ['a.riddle-play-cta', '/riddles/'],
+  '/riddles/what-am-i/': ['a.riddle-play-cta', '/riddles/'],
   '/wordsearch/': ['.theme-card', '/wordsearch/animals.html'],
 };
 
