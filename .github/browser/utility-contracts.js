@@ -9,6 +9,20 @@ async function coinFlip(page, { language }) {
   await expect(page.locator('#results .result-chip')).toHaveText(Array(3).fill(faces[language]));
 }
 
+async function diceRollerD10(page) {
+  await expect(page.locator('.dr-summary')).toHaveText('1 × D10');
+  const presets = page.locator('.dr-preset');
+  await expect(presets).toHaveText(['Roll 1 D10', 'Roll 2 D10s', 'Percentile (D100)']);
+  await page.locator('.dr-roll').click();
+  const face = page.locator('.dr-results .dr-number');
+  await expect(page.locator('.dr-roll')).toBeEnabled();
+  await expect(face).toHaveText(/^(?:[1-9]|10)$/);
+  await expect(page.locator('.dr-total span')).toHaveText(await face.innerText());
+  await presets.last().click();
+  await expect(page.locator('.dr-roll')).toBeEnabled();
+  await expect(page.locator('.dr-results .dr-number')).toHaveText(/^(?:[1-9]\d?|100)$/);
+}
+
 async function diceRoller(page) {
   await page.locator('.dr-preset[data-sides="20"]').click();
   await page.locator('.dr-roll').click();
@@ -180,6 +194,7 @@ async function riddles(page) {
 export const utilities = {
   '/coin-flip/': coinFlip,
   '/dice-roller/': diceRoller,
+  '/dice-roller/d10/': diceRollerD10,
   '/icebreakers/': icebreakers,
   '/icebreakers/never-have-i-ever/': neverHaveIEver,
   '/icebreakers/truth-or-dare/': truthOrDare,
