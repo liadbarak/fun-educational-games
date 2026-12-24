@@ -1049,6 +1049,7 @@ body.is-themed .ws-words li.is-found { background: #D6F2E3; color: #226B47; }
 .home-extras a:focus-visible { outline: 3px solid #285ba8; outline-offset: 3px; }
 .home-credit a { color: inherit; text-underline-offset: 3px; }
 .home-credit { margin: 18px 0 0; font-size: 13px; line-height: 1.7; }
+.home-languages { margin: 10px 0 0; font-size: 13px; line-height: 1.9; color: #525d75; }
 .home-page #site-footer { position: static; padding: 0 18px 24px; line-height: 2; }
 .home-page #site-footer a { display: inline-block; }
 @media (max-width: 600px) {
