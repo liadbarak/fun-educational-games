@@ -143,6 +143,22 @@ async function truthOrDare(page) {
   expect(new Set(await prompts.allTextContents()).size).toBe(5);
 }
 
+async function mostLikelyTo(page) {
+  const questions = page.locator('#question-results .result-chip');
+  await expect(questions).toHaveCount(1);
+  await expect(questions).toHaveText(/^Who is most likely to .+\?$/);
+  const first = await questions.innerText();
+  await submit(page, '#mlt-form');
+  await expect(questions).not.toHaveText(first);
+
+  await page.locator('[data-mlt-category="work"]').click();
+  await expect(page.locator('#result-label')).toHaveText('Team and office');
+  await page.locator('#question-count').selectOption('5');
+  await expect(questions).toHaveCount(5);
+  await expect(questions).toHaveText(Array(5).fill(/^Who is most likely to .+\?$/));
+  expect(new Set(await questions.allTextContents()).size).toBe(5);
+}
+
 async function twoTruthsAndALie(page) {
   const ideas = page.locator('#idea-results .result-chip');
   await expect(ideas).toHaveCount(5);
@@ -213,6 +229,7 @@ export const utilities = {
   '/dice-roller/': diceRoller,
   '/dice-roller/d10/': diceRollerD10,
   '/icebreakers/': icebreakers,
+  '/icebreakers/most-likely-to/': mostLikelyTo,
   '/icebreakers/never-have-i-ever/': neverHaveIEver,
   '/icebreakers/truth-or-dare/': truthOrDare,
   '/icebreakers/two-truths-and-a-lie/': twoTruthsAndALie,

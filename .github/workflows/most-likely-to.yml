@@ -1,0 +1,20 @@
+name: Most Likely To checks
+on:
+  pull_request:
+    paths: ['icebreakers/most-likely-to/**', 'shared/random-tools.js', 'tests/most-likely-to*', '.github/workflows/most-likely-to.yml']
+  push:
+    branches: [main]
+    paths: ['icebreakers/most-likely-to/**', 'shared/random-tools.js', 'tests/most-likely-to*', '.github/workflows/most-likely-to.yml']
+permissions:
+  contents: read
+jobs:
+  most-likely-to:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/most-likely-to-model.test.js tests/random-tools-model.test.js
+      - run: node --check icebreakers/most-likely-to/generator.js
+      - run: node --check tests/most-likely-to.tests.js
