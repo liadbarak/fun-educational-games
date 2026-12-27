@@ -143,6 +143,23 @@ async function truthOrDare(page) {
   expect(new Set(await prompts.allTextContents()).size).toBe(5);
 }
 
+async function twoTruthsAndALie(page) {
+  const ideas = page.locator('#idea-results .result-chip');
+  await expect(ideas).toHaveCount(5);
+  await expect(ideas).toHaveText(Array(5).fill(/…/));
+  expect(new Set(await ideas.allTextContents()).size).toBe(5);
+  const first = (await ideas.allTextContents()).join('|');
+  await submit(page, '#ttl-form');
+  await expect(ideas).toHaveCount(5);
+  expect((await ideas.allTextContents()).join('|')).not.toBe(first);
+
+  await page.locator('[data-ttl-theme="travel"]').click();
+  await expect(page.locator('#result-label')).toHaveText('Travel ideas');
+  await page.locator('#idea-count').selectOption('10');
+  await expect(ideas).toHaveCount(10);
+  expect(new Set(await ideas.allTextContents()).size).toBe(10);
+}
+
 async function wouldYouRather(page) {
   const questions = page.locator('#question-results .result-chip');
   await expect(questions).toHaveCount(1);
@@ -198,6 +215,7 @@ export const utilities = {
   '/icebreakers/': icebreakers,
   '/icebreakers/never-have-i-ever/': neverHaveIEver,
   '/icebreakers/truth-or-dare/': truthOrDare,
+  '/icebreakers/two-truths-and-a-lie/': twoTruthsAndALie,
   '/icebreakers/would-you-rather/': wouldYouRather,
   '/random-letter-generator/': randomLetter,
   '/random-name-picker/': randomName,
