@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Two Truths and a Lie generator tests</title><link rel="stylesheet" href="../shared/style.css"><link rel="stylesheet" href="../shared/random-tools.css"><link rel="stylesheet" href="../icebreakers/style.css"><style>.pass{color:#17663b}.fail{color:#a01930}</style></head><body class="utility-page" data-utility="icebreakers"><main><h1>Two Truths and a Lie generator tests</h1><p id="summary">Running…</p><ol id="test-results"></ol><div id="fixture"><section class="utility-card" id="ttl-tool" aria-label="Two Truths and a Lie idea generator tool">
+<noscript><p>Enable JavaScript to generate ideas. The instructions and examples below are still available.</p></noscript>
+<form id="ttl-form">
+<div class="utility-presets tod-kinds" role="group" aria-label="Idea theme"><button type="button" data-ttl-theme="any" aria-pressed="true">Any theme</button><button type="button" data-ttl-theme="travel" aria-pressed="false">Travel</button><button type="button" data-ttl-theme="food" aria-pressed="false">Food</button><button type="button" data-ttl-theme="school" aria-pressed="false">Classroom</button></div>
+<div class="utility-fields">
+<label for="idea-count">Number of ideas<select id="idea-count"><option value="3">3</option><option value="5" selected>5</option><option value="10">10</option></select></label>
+</div>
+<div class="utility-stage"><p id="result-label" class="utility-hint">Statement ideas</p><ul id="idea-results" class="utility-result icebreaker-results" aria-label="Generated statement ideas"><li>Your ideas will appear here.</li></ul></div>
+<div class="utility-actions icebreaker-actions"><button type="submit" class="btn-primary" id="generate-ideas">New Ideas</button><button type="button" id="copy-ideas" disabled>Copy Ideas</button></div>
+<p id="idea-error" class="utility-error" role="alert"></p>
+<p id="idea-status" class="utility-status" role="status" aria-live="polite" aria-atomic="true"></p>
+<div id="copy-fallback" hidden><label class="icebreaker-copy-field" for="manual-copy">Copy manually<textarea id="manual-copy" readonly spellcheck="false"></textarea></label></div>
+</form>
+</section></div></main><script src="../shared/random-tools.js"></script><script src="../icebreakers/two-truths-and-a-lie/ideas.js"></script><script src="../icebreakers/two-truths-and-a-lie/model.js"></script><script src="../icebreakers/two-truths-and-a-lie/generator.js"></script><script src="two-truths-and-a-lie.tests.js"></script></body></html>
