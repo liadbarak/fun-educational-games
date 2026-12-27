@@ -12,15 +12,21 @@
 
 (function initAnalytics() {
   const ID = 'G-DT4R40PW7C';
-  const tag = document.createElement('script');
-  tag.async = true;
-  tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;
-  document.head.appendChild(tag);
-
   window.dataLayer = window.dataLayer || [];
   window.gtag = function () { window.dataLayer.push(arguments); };
   gtag('js', new Date());
   gtag('config', ID);
+
+  /* Automated browsers (navigator.webdriver, e.g. this repo's own CI
+     visiting the live site) must not count as visitors: events still reach
+     the local dataLayer, but the Google script that would send them —
+     page views included — is never loaded. */
+  if (navigator.webdriver) return;
+
+  const tag = document.createElement('script');
+  tag.async = true;
+  tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;
+  document.head.appendChild(tag);
 })();
 
 /* ── event tracking ────────────────────────────────────────── */
