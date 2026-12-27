@@ -5,7 +5,7 @@
   "runId": "50057911705",
   "approvalReference": "Owner-directed baseline refresh on 2026-12-17 ('Visual CI is red - fix it', implementation chat): full recapture after PRs #63-#78; icebreakers and homepage candidates reviewed in chat.",
   "images": {
-    "desktop/%2F--initial.png": "fbad884bc8cd91ed92cd40aab59aad013ae5f5150079f78d862758a8258e311e",
+    "desktop/%2F--initial.png": "9c5d049e9817fa54cfdd54608ccc4e256b790464d2abf248806c089203501801",
     "desktop/%2Fabout.html--initial.png": "d1ef6ee862bfadb8c06eb66d1f3893d6f93b925f0cacc7975a9909f11dcb9784",
     "desktop/%2Fblocks%2F--initial.png": "9f49fb4314a832498990fef818de07bf2eb96d6ae1362dad825f8264780ac6be",
     "desktop/%2Fbrain-games%2F--initial.png": "77e346daaaa2061d1e197fc489a287a51410673f187ababbb9fde94542bcefaa",
@@ -40,7 +40,8 @@
     "desktop/%2Fguides%2Fmake10-strategy.html--initial.png": "e4f636da7c3727eee46c7f96729b98c2bb56a20839e735affb3ec9eeb5d03a9e",
     "desktop/%2Fguides%2Fmental-math-adding.html--initial.png": "27fbf78a63a2a9b787c5097337a584f6ddcb0800d8489db719e6aad88368b4d6",
     "desktop/%2Fguides%2Fnumber-bonds.html--initial.png": "fe982b89a52adc53c1a042796ecd2ca24ff1bed2edc48acf496685cfe85dc4b1",
-    "desktop/%2Ficebreakers%2F--initial.png": "62449eb483cd0984a84beee3a429e3cc2d2f7baa7afb58acb3b191e1717be1e0",
+    "desktop/%2Ficebreakers%2F--initial.png": "261cdc5474dfa65221d4af7090b7c9031baadd97203ed719276c19acc8075b12",
+    "desktop/%2Ficebreakers%2Fmost-likely-to%2F--initial.png": "cbedc8ead581af2ca900c4551d85c52cc48721a80fceac0b43fe8f3a4b5a1478",
     "desktop/%2Ficebreakers%2Fnever-have-i-ever%2F--initial.png": "83b7b9161f2b33668de8bfcb99d8a8761aac32b71926ae7f2671ab3888daf526",
     "desktop/%2Ficebreakers%2Ftruth-or-dare%2F--initial.png": "ab50d72f37be744f4c1f3e3957659fe31ddfeabd77323f23350bf8b7bb30001d",
     "desktop/%2Ficebreakers%2Ftwo-truths-and-a-lie%2F--initial.png": "add016e56d3451f7e2964a63f5074111ebdebd60ee9be443b616cb644b612b4b",
@@ -90,7 +91,7 @@
     "desktop/%2Fwordsearch%2Fweather.html--initial.png": "0a3a2a95709c1705ad8b38ec3d39f1014f294e23666cfe2235714fd8b9a39c13",
     "desktop/%2Fwordsearch%2Fwinter.html--initial.png": "8e490ac8d29b1fb9d19cdc4e692ddfdddb79a315d64e0c88a11c8f220a792ace",
     "desktop/%2Fyes-or-no-generator%2F--initial.png": "77b1e8158f7c7d7bacb6099c0fba877c191124fe1e16980cce9d98d535be0655",
-    "mobile/%2F--initial.png": "32783cf4d22572c4bfaa829e061f169797a7b875ce3c82fbaf1f63fd99c24854",
+    "mobile/%2F--initial.png": "4bf045fe69b6647293446223d0f9b9430da92ba7a84e415a0f8ff9998d7c61ad",
     "mobile/%2Fabout.html--initial.png": "d4736eb9d8662f08c6b1b345ce75eee3ffa2394db720d77d5721435a23e4a692",
     "mobile/%2Fblocks%2F--initial.png": "486698de592122fe72d1efe523f18532e0ca0ffda9f7a6e3778fbeb0379a38da",
     "mobile/%2Fbrain-games%2F--initial.png": "3ba02cefa479c7f2d4e4e1efcc0e76461a444c7b13ebe09ab4ee6259cb723278",
@@ -125,7 +126,8 @@
     "mobile/%2Fguides%2Fmake10-strategy.html--initial.png": "ca47a368363f06bc1593133fba22c34699960e93e32820c3871ba80332f743e9",
     "mobile/%2Fguides%2Fmental-math-adding.html--initial.png": "be6aa35e26d48441dbaed73ae4763fac06ab38b80d47ffc5d14382d1f7ee0a3c",
     "mobile/%2Fguides%2Fnumber-bonds.html--initial.png": "2f83efcf3018eb83d03c5ccae9df632dad1181b3db9a27d50ccc77ec0f04b37a",
-    "mobile/%2Ficebreakers%2F--initial.png": "e428ea60d0d076a04468ec68e43812896d4c8652e3e214317462ede567858399",
+    "mobile/%2Ficebreakers%2F--initial.png": "6e41e53e1f630c45958af2e8df7c9d012fd687a0ae765782e82233b92cd146b1",
+    "mobile/%2Ficebreakers%2Fmost-likely-to%2F--initial.png": "862418474a12865d4b53ff1a716dd63f70812c96a47d22a16cbdfcfa8551e44a",
     "mobile/%2Ficebreakers%2Fnever-have-i-ever%2F--initial.png": "75c6112831a26b57cf0a783635b2b787011467568511bf4e85413288d2a9c5e4",
     "mobile/%2Ficebreakers%2Ftruth-or-dare%2F--initial.png": "8d4119635858abe321ef7f040840c442fbeedd1072791ed9c7f4c9b6a964d889",
     "mobile/%2Ficebreakers%2Ftwo-truths-and-a-lie%2F--initial.png": "0b178c3f9f3bff80a99181fd8dfedd06e42f3e097f98554fecf9b4f5eca9bebd",
@@ -273,6 +275,18 @@
         "mobile/%2F--initial.png",
         "mobile/%2Ficebreakers%2F--initial.png",
         "mobile/%2Ficebreakers%2Ftwo-truths-and-a-lie%2F--initial.png"
+      ]
+    },
+    {
+      "approvalReference": "Owner-approved Most Likely To page (decision-it7-most-likely-to, 2026-12-27 'ok go ahead' after artifact/PNG preview): new /icebreakers/most-likely-to/ captures plus the homepage and icebreakers hub link rows; desktop and mobile mockups reviewed in chat. Captures from the PR #91 comparison run.",
+      "runId": "52125444793",
+      "images": [
+        "desktop/%2F--initial.png",
+        "desktop/%2Ficebreakers%2F--initial.png",
+        "desktop/%2Ficebreakers%2Fmost-likely-to%2F--initial.png",
+        "mobile/%2F--initial.png",
+        "mobile/%2Ficebreakers%2F--initial.png",
+        "mobile/%2Ficebreakers%2Fmost-likely-to%2F--initial.png"
       ]
     }
   ]
