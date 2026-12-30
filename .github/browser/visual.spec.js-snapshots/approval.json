@@ -5,7 +5,7 @@
   "runId": "50057911705",
   "approvalReference": "Owner-directed baseline refresh on 2026-12-17 ('Visual CI is red - fix it', implementation chat): full recapture after PRs #63-#78; icebreakers and homepage candidates reviewed in chat.",
   "images": {
-    "desktop/%2F--initial.png": "9c5d049e9817fa54cfdd54608ccc4e256b790464d2abf248806c089203501801",
+    "desktop/%2F--initial.png": "f35f75b5903e8be1896549dbf020cdecf426b0761cac4643112552c4abad97ee",
     "desktop/%2Fabout.html--initial.png": "d1ef6ee862bfadb8c06eb66d1f3893d6f93b925f0cacc7975a9909f11dcb9784",
     "desktop/%2Fblocks%2F--initial.png": "9f49fb4314a832498990fef818de07bf2eb96d6ae1362dad825f8264780ac6be",
     "desktop/%2Fbrain-games%2F--initial.png": "77e346daaaa2061d1e197fc489a287a51410673f187ababbb9fde94542bcefaa",
@@ -40,12 +40,12 @@
     "desktop/%2Fguides%2Fmake10-strategy.html--initial.png": "e4f636da7c3727eee46c7f96729b98c2bb56a20839e735affb3ec9eeb5d03a9e",
     "desktop/%2Fguides%2Fmental-math-adding.html--initial.png": "27fbf78a63a2a9b787c5097337a584f6ddcb0800d8489db719e6aad88368b4d6",
     "desktop/%2Fguides%2Fnumber-bonds.html--initial.png": "fe982b89a52adc53c1a042796ecd2ca24ff1bed2edc48acf496685cfe85dc4b1",
-    "desktop/%2Ficebreakers%2F--initial.png": "261cdc5474dfa65221d4af7090b7c9031baadd97203ed719276c19acc8075b12",
+    "desktop/%2Ficebreakers%2F--initial.png": "7a4396546de738e6c6ee7fccd1023f577e7600714f67fa816b234f438a73ca18",
     "desktop/%2Ficebreakers%2Fmost-likely-to%2F--initial.png": "cbedc8ead581af2ca900c4551d85c52cc48721a80fceac0b43fe8f3a4b5a1478",
     "desktop/%2Ficebreakers%2Fnever-have-i-ever%2F--initial.png": "83b7b9161f2b33668de8bfcb99d8a8761aac32b71926ae7f2671ab3888daf526",
     "desktop/%2Ficebreakers%2Ftruth-or-dare%2F--initial.png": "ab50d72f37be744f4c1f3e3957659fe31ddfeabd77323f23350bf8b7bb30001d",
     "desktop/%2Ficebreakers%2Ftwo-truths-and-a-lie%2F--initial.png": "add016e56d3451f7e2964a63f5074111ebdebd60ee9be443b616cb644b612b4b",
-    "desktop/%2Ficebreakers%2Fwould-you-rather%2F--initial.png": "d62efabbd57b0e0adffa9fba78cca1967c1e2b16f7c6268c6abaed9f5fcd8511",
+    "desktop/%2Ficebreakers%2Fwould-you-rather%2F--initial.png": "47259c04cce462e496aa471991e3fdc13e03400bea466c86b1eec3ad8558d21f",
     "desktop/%2Fmaketen%2F--initial.png": "ef05f27a14fffccf8feea33d35bdba846e2e894267d4912e2f0fa14587f5cde7",
     "desktop/%2Fmaketen%2F--started.png": "4eed7d8ca377df2e0c7bbdc8f02f27651d65ede89c5d23eafd50a5742bc11693",
     "desktop/%2Fmemory-matching-game%2F--initial.png": "8d11f3cff2362d7635c44fc66506fb7cc1a3a429eafc0efe92c152f03c5e3394",
@@ -91,7 +91,7 @@
     "desktop/%2Fwordsearch%2Fweather.html--initial.png": "0a3a2a95709c1705ad8b38ec3d39f1014f294e23666cfe2235714fd8b9a39c13",
     "desktop/%2Fwordsearch%2Fwinter.html--initial.png": "8e490ac8d29b1fb9d19cdc4e692ddfdddb79a315d64e0c88a11c8f220a792ace",
     "desktop/%2Fyes-or-no-generator%2F--initial.png": "77b1e8158f7c7d7bacb6099c0fba877c191124fe1e16980cce9d98d535be0655",
-    "mobile/%2F--initial.png": "4bf045fe69b6647293446223d0f9b9430da92ba7a84e415a0f8ff9998d7c61ad",
+    "mobile/%2F--initial.png": "5cbe33456b25f1d3af77a5eb930ca3d2e9d68586786d076e7cd20e484ba17487",
     "mobile/%2Fabout.html--initial.png": "d4736eb9d8662f08c6b1b345ce75eee3ffa2394db720d77d5721435a23e4a692",
     "mobile/%2Fblocks%2F--initial.png": "486698de592122fe72d1efe523f18532e0ca0ffda9f7a6e3778fbeb0379a38da",
     "mobile/%2Fbrain-games%2F--initial.png": "3ba02cefa479c7f2d4e4e1efcc0e76461a444c7b13ebe09ab4ee6259cb723278",
@@ -126,12 +126,12 @@
     "mobile/%2Fguides%2Fmake10-strategy.html--initial.png": "ca47a368363f06bc1593133fba22c34699960e93e32820c3871ba80332f743e9",
     "mobile/%2Fguides%2Fmental-math-adding.html--initial.png": "be6aa35e26d48441dbaed73ae4763fac06ab38b80d47ffc5d14382d1f7ee0a3c",
     "mobile/%2Fguides%2Fnumber-bonds.html--initial.png": "2f83efcf3018eb83d03c5ccae9df632dad1181b3db9a27d50ccc77ec0f04b37a",
-    "mobile/%2Ficebreakers%2F--initial.png": "6e41e53e1f630c45958af2e8df7c9d012fd687a0ae765782e82233b92cd146b1",
+    "mobile/%2Ficebreakers%2F--initial.png": "2259cf194eb92f4e2e54574f61fde86c8a6e5f1920c5e07ffedf45a36da20ee7",
     "mobile/%2Ficebreakers%2Fmost-likely-to%2F--initial.png": "862418474a12865d4b53ff1a716dd63f70812c96a47d22a16cbdfcfa8551e44a",
     "mobile/%2Ficebreakers%2Fnever-have-i-ever%2F--initial.png": "75c6112831a26b57cf0a783635b2b787011467568511bf4e85413288d2a9c5e4",
     "mobile/%2Ficebreakers%2Ftruth-or-dare%2F--initial.png": "8d4119635858abe321ef7f040840c442fbeedd1072791ed9c7f4c9b6a964d889",
     "mobile/%2Ficebreakers%2Ftwo-truths-and-a-lie%2F--initial.png": "0b178c3f9f3bff80a99181fd8dfedd06e42f3e097f98554fecf9b4f5eca9bebd",
-    "mobile/%2Ficebreakers%2Fwould-you-rather%2F--initial.png": "451422eb987c453406460c92997487b836bb631b1b2b7d9f8784a484f94ca99d",
+    "mobile/%2Ficebreakers%2Fwould-you-rather%2F--initial.png": "614860e56f4ade2282cec00042f8735647defa01147ecf39c6e21ab7a02e3f6b",
     "mobile/%2Fmaketen%2F--initial.png": "d5ef4219f235955f1f8142b4602c73a21c5bc5dbbb933e1765f9260f4a7d2cd2",
     "mobile/%2Fmaketen%2F--started.png": "1efdbf9bc94dab205b720fb74650ebf3619f668113af7ae2af0899ced9b11f45",
     "mobile/%2Fmemory-matching-game%2F--initial.png": "76aef972af7ddf58540f37d9534619148a2f8821c6a9185e47b45c41ec5dd90d",
@@ -180,7 +180,9 @@
     "desktop/%2Fguides%2Fheads-or-tails-probability.html--initial.png": "0804680ee6c8c09c88a30563e4a2051e4f4ec62e60f5f764415cbe6d2d84c3ca",
     "mobile/%2Fguides%2Fheads-or-tails-probability.html--initial.png": "74314fb249f1123a9099f298bb492475c8ab08fe929aeb0731341574b4e088c3",
     "desktop/%2Friddles%2Ffor-adults%2F--initial.png": "f65ca25113cb955906e8b9ba7151820ad17967b685e7766ab47531fceb2d18bd",
-    "mobile/%2Friddles%2Ffor-adults%2F--initial.png": "dbbc2afb41408f1a2dcbd1889b6408b6e38593fe2b5f629e5f71f3d512036dc9"
+    "mobile/%2Friddles%2Ffor-adults%2F--initial.png": "dbbc2afb41408f1a2dcbd1889b6408b6e38593fe2b5f629e5f71f3d512036dc9",
+    "desktop/%2Ficebreakers%2Fthis-or-that%2F--initial.png": "707d5302b98323ee2bdc209048e56e363b906a5b2a22ef60b6e6d1ed0c65f313",
+    "mobile/%2Ficebreakers%2Fthis-or-that%2F--initial.png": "c56cbd107f65c06908b8e153de0946f9b6a786ed4689d1a00977e7e1e45c2f66"
   },
   "updates": [
     {
@@ -323,6 +325,20 @@
         "mobile/%2Friddles%2Fhard%2F--initial.png",
         "mobile/%2Friddles%2Fmath%2F--initial.png",
         "mobile/%2Friddles%2Fwhat-am-i%2F--initial.png"
+      ]
+    },
+    {
+      "approvalReference": "decision-it8-ng-this-or-that",
+      "runId": "52811039244",
+      "images": [
+        "desktop/%2F--initial.png",
+        "desktop/%2Ficebreakers%2F--initial.png",
+        "desktop/%2Ficebreakers%2Fthis-or-that%2F--initial.png",
+        "desktop/%2Ficebreakers%2Fwould-you-rather%2F--initial.png",
+        "mobile/%2F--initial.png",
+        "mobile/%2Ficebreakers%2F--initial.png",
+        "mobile/%2Ficebreakers%2Fthis-or-that%2F--initial.png",
+        "mobile/%2Ficebreakers%2Fwould-you-rather%2F--initial.png"
       ]
     }
   ]
