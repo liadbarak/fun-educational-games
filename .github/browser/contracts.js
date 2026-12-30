@@ -16,6 +16,7 @@ const indexes = {
   '/draw/': ['.theme-card', '/draw/swan.html'],
   '/guides/': ['a[href$="make10-strategy.html"]', '/guides/make10-strategy.html'],
   '/riddles/easy/': ['a.riddle-play-cta', '/riddles/'],
+  '/riddles/for-adults/': ['a.riddle-play-cta', '/riddles/'],
   '/riddles/for-kids/': ['a.riddle-play-cta', '/riddles/'],
   '/riddles/hard/': ['a.riddle-play-cta', '/riddles/'],
   '/riddles/math/': ['a.riddle-play-cta', '/riddles/'],
