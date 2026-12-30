@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-96.png" sizes="96x96" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="theme-color" content="#5B8DEF">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8141000664581999"
+          crossorigin="anonymous"></script>
+  <title>Heads or Tails: The Real Probability of a Coin Flip</title>
+  <meta name="description" content="A coin flip isn't exactly 50/50 — real flips land same-side-up about 51% of the time. Where the bias comes from, how to flip fairly, and when a digital flip is the honest option.">
+  <link rel="canonical" href="https://puzzleten.com/guides/heads-or-tails-probability.html">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Heads or Tails: The Real Probability of a Coin Flip">
+  <meta property="og:description" content="A coin flip isn't exactly 50/50 — real flips land same-side-up about 51% of the time. Where the bias comes from and how to flip fairly.">
+  <meta property="og:url" content="https://puzzleten.com/guides/heads-or-tails-probability.html">
+
+  <link rel="stylesheet" href="../shared/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Heads or Tails: The Real Probability of a Coin Flip","url":"https://puzzleten.com/guides/heads-or-tails-probability.html","description":"A coin flip isn't exactly 50/50 — real flips land same-side-up about 51% of the time. Where the bias comes from, how to flip fairly, and when a digital flip is the honest option.","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"PuzzleTen","url":"https://puzzleten.com/"}}</script>
+</head>
+<body>
+
+<main class="content">
+
+<a class="back" href="./">← All guides</a>
+
+<h1>HEADS OR TAILS: THE REAL ODDS</h1>
+
+<p>
+  Everyone knows a coin flip is 50/50. It's the one probability fact the whole
+  world agrees on, which makes it slightly awkward that it isn't quite true.
+</p>
+
+<h2>THE SHORT VERSION</h2>
+
+<p>
+  A tossed coin is very slightly more likely to land the same way up as it
+  started. Not because heads is heavier or tails is luckier — the bias has
+  nothing to do with which side is which. It comes from how coins spin, and it's
+  about 51% to 49%. Small, real, and measurable.
+</p>
+
+<p>
+  If the starting side is hidden from both of you, that bias cancels out and the
+  flip is fair for all practical purposes. A
+  <a href="../coin-flip/">digital coin flip</a> skips the physics entirely and
+  is exactly 50/50 by construction. More on both below.
+</p>
+
+<div class="ad-slot" data-slot="in-article"></div>
+
+<h2>WHERE THE 51% COMES FROM</h2>
+
+<p>
+  In 2007, the mathematician Persi Diaconis and colleagues analysed the physics
+  of a real toss and predicted something odd: a flipped coin doesn't just spin
+  end over end, it also wobbles, like a thrown pizza. Because of that wobble,
+  the coin spends a little more of its airborne time with the starting side
+  facing up — so it's a little more likely to land that way too. Their estimate
+  was about 51%.
+</p>
+
+<p>
+  For sixteen years that was a prediction with thin data behind it. Then in 2023
+  a team of researchers did the obvious, absurd thing: they recruited 48 people
+  to flip coins 350,757 times, on camera, in 46 different currencies. The coins
+  landed same-side-up 50.8% of the time — almost exactly what the physics said.
+  Which side was heads made no difference at all.
+</p>
+
+<p>
+  So the folk theories are wrong in both directions. "Heads comes up more" —
+  no. "It's perfectly 50/50" — also no. The coin doesn't care about its faces;
+  it mildly favours wherever it started.
+</p>
+
+<h2>HOW TO MAKE A REAL FLIP FAIR</h2>
+
+<ul>
+  <li>
+    <b>Hide the starting side.</b> The bias only helps someone who saw which way
+    up the coin began. Shake it between cupped hands first, or have the caller
+    call while it's in the air. No information, no edge.
+  </li>
+  <li>
+    <b>Catch it; don't let it bounce.</b> A coin that bounces or spins on a
+    table picks up new, less-studied biases — a spinning coin can favour its
+    heavier side quite strongly. Catching it in the palm keeps the physics
+    honest.
+  </li>
+  <li>
+    <b>Make it tumble properly.</b> A feeble toss that barely turns over is the
+    easiest flip to bias, deliberately or not. Height and spin are your friends.
+  </li>
+</ul>
+
+<p>
+  Do those three things and a physical coin is as fair as anything you'll find
+  in your pocket. The 0.8% edge was only ever worth worrying about if someone
+  knows the starting side — or flips coins several hundred thousand times.
+</p>
+
+<h2>WHEN THE DIGITAL FLIP IS THE HONEST ONE</h2>
+
+<p>
+  A software flip doesn't wobble, so it has nothing to cancel out. Our
+  <a href="../coin-flip/">coin flip</a> draws from the browser's cryptographic
+  random number generator — the same source used for encryption keys — and maps
+  it straight to heads or tails. Each flip is exactly 50/50, independent of
+  every flip before it.
+</p>
+
+<p>
+  That independence matters more than the 50/50. After four tails in a row, a
+  fifth tail is still exactly as likely as a head. The feeling that a head is
+  now "due" is the gambler's fallacy, and it survives contact with every
+  statistics course ever taught. The coin — metal or digital — has no memory.
+</p>
+
+<h2>SETTLING THINGS WITH A COIN, PROPERLY</h2>
+
+<p>
+  One flip settles a two-way decision. For anything else, a coin still works if
+  you're willing to flip more than once:
+</p>
+
+<ul>
+  <li>
+    <b>Three options?</b> Flip twice: heads-heads is option one, heads-tails is
+    option two, tails-heads is option three, and tails-tails means flip again.
+    Each option gets exactly a one-in-three chance.
+  </li>
+  <li>
+    <b>Best of three</b> doesn't change the odds — each side still wins half the
+    time — but it does make the loser feel better, which is usually the actual
+    problem being solved.
+  </li>
+  <li>
+    <b>More sides than a coin can offer?</b> That's what
+    <a href="../dice-roller/">dice</a> are for, and a
+    <a href="../random-number-generator/">random number</a> covers everything
+    past six.
+  </li>
+</ul>
+
+<p style="margin-top:32px;">
+  <a href="../coin-flip/">→ Flip a coin now</a>
+</p>
+
+<div class="ad-slot" data-slot="end-of-article"></div>
+
+</main>
+
+<script src="../shared/shell.js"></script>
+<script>renderFooter('../');</script>
+</body>
+</html>
