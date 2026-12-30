@@ -343,6 +343,11 @@
     <loc>https://puzzleten.com/riddles/what-am-i/</loc>
     <lastmod>2026-12-24</lastmod>
   </url>
+  <url>
+    <loc>https://puzzleten.com/riddles/for-adults/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.8</priority>
+  </url>
   <url><loc>https://puzzleten.com/random-team-generator/</loc></url>
   <url><loc>https://puzzleten.com/brain-games/</loc></url>
   <url><loc>https://puzzleten.com/brain-games/number-memory/</loc></url>

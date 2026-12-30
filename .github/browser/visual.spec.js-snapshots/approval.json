@@ -54,13 +54,13 @@
     "desktop/%2Frandom-number-generator%2F--initial.png": "eda3b821aa5ca552ef82a1eddd4531da230a342c6cd6dece2604133beee586ab",
     "desktop/%2Frandom-team-generator%2F--initial.png": "bd2f1bbd83c95c4d6153a288830a083df8609b92c2eff0b8766aee7653736a1e",
     "desktop/%2Frandom-word-generator%2F--initial.png": "3800bf18e2bc82685243546ca3c4431b01b704e78782d4f8a124e7aed1cfbba8",
-    "desktop/%2Friddles%2F--answer-revealed.png": "c810a9ed6c4609f21c1bb3f1237f2968252feaf150e0164a41898bb99cbcde3f",
-    "desktop/%2Friddles%2F--initial.png": "b63a3bc1c949efd07fd7d65ae55e0cbf42402d7430f51ac6033ebccf83c5c942",
-    "desktop/%2Friddles%2Feasy%2F--initial.png": "0f21483e8ba295f1ffbf4caeca4f954502b07e1183c92dfecc67bf6af7f25dc0",
-    "desktop/%2Friddles%2Ffor-kids%2F--initial.png": "f4d06ecdf38a19c4e99bf044357fe504387c349a2e222a1b95aada5a22276570",
-    "desktop/%2Friddles%2Fhard%2F--initial.png": "109d729d55099b0e8e0395487417e16e9970f1c9e49dfc9725da687b2399fd29",
-    "desktop/%2Friddles%2Fmath%2F--initial.png": "112e6af2db032ff9253888bf0e8b291e4ef79f4c79166038d3bfe81ac8429568",
-    "desktop/%2Friddles%2Fwhat-am-i%2F--initial.png": "3e29bb5f59e6444c6edaff05c311096cbc8d098af0a94998651d0e8f252940c3",
+    "desktop/%2Friddles%2F--answer-revealed.png": "927458bb11b61eca64dbfa214b5a2f059e38a01fe80bf116d70fa4f8f9b501e3",
+    "desktop/%2Friddles%2F--initial.png": "a2688dc55eb2ccc8b84908599e460632a0c2bed011c0052dc7d4ac2e6507d05f",
+    "desktop/%2Friddles%2Feasy%2F--initial.png": "ba71d483b6904e1e85aa0b9ab73aa872c775549f628a6148edadc2ad157997aa",
+    "desktop/%2Friddles%2Ffor-kids%2F--initial.png": "3734e1223ecf7b18820ceae1e1e41834462ae4aedef12135d865b5bac3e30537",
+    "desktop/%2Friddles%2Fhard%2F--initial.png": "1ee091d0f2d6330cbbab225fb67ad135799b358b8e15ec3319d73b7c4d387d6a",
+    "desktop/%2Friddles%2Fmath%2F--initial.png": "d1c393dcc2cb59b406d4e1e98911414d89be7c9d8908f9a30857905d42f2f1e4",
+    "desktop/%2Friddles%2Fwhat-am-i%2F--initial.png": "55d9b7546013299c7e449a2db9ce5ec929cdfbc242bd4d6e322823d66e3ebdf5",
     "desktop/%2Fshape-slice%2F--initial.png": "1a7d4e21e229415df164006a9cc2e4599b39b0a7f1ac96541160f406dda58cd3",
     "desktop/%2Fsnake%2F--initial.png": "1d8494ef10a265e9edea9521057dc3e3a9b9dab2899723989a8c76f4bcb1ba04",
     "desktop/%2Fsnake%2F--started.png": "092fe3592d68304aa0a10b9a822b376899bfbc7a94bdb4c1c6aef626e1313ea5",
@@ -140,13 +140,13 @@
     "mobile/%2Frandom-number-generator%2F--initial.png": "1c2067b5edbc8cffdfd80aee1dbc45b4c06226e985bf7f592c18ff09c51fed1d",
     "mobile/%2Frandom-team-generator%2F--initial.png": "e50cdab3ff25abdbf5b6b5fe7025080dfee1cb1313486e73e391ddf4de1956fe",
     "mobile/%2Frandom-word-generator%2F--initial.png": "9f3f924f18d24c561bafd0129f2793f8e52952c7806801d7af325e773be71aac",
-    "mobile/%2Friddles%2F--answer-revealed.png": "0d7a08acaa86d8b6d93f9f45fbd3411975bf004ecab0b7484f1d8f1fcbb2db10",
-    "mobile/%2Friddles%2F--initial.png": "2ac44838eae5d4efde71cd873af326f862f66fd7cdfdfc5cf27d25f27f88e1d4",
-    "mobile/%2Friddles%2Feasy%2F--initial.png": "c4770b9e766b0aae4fdc32d32a6245f2da229bd6403b5d975384b34a87f3f99c",
-    "mobile/%2Friddles%2Ffor-kids%2F--initial.png": "f8373d6a1d5e4b634ea6ef27ecaf046dece75b1b09d89bf833e6fd586f7635d7",
-    "mobile/%2Friddles%2Fhard%2F--initial.png": "4f740f35b517e7612850a69e75b6c2a6757419fa0d65b9e83a2f87a69b48d59c",
-    "mobile/%2Friddles%2Fmath%2F--initial.png": "93a60658041b1a6e3979c304aa261937aac6510e756c37887127bf5e6d4ecba3",
-    "mobile/%2Friddles%2Fwhat-am-i%2F--initial.png": "b02acc3f06d150381b7f1ed0678e5e28f3cdd6777628a8efa9c08c30a626c5e6",
+    "mobile/%2Friddles%2F--answer-revealed.png": "6a29460f0e2769c99abc654a71d772ade41fc27552464cde27c28b4ea3f632d0",
+    "mobile/%2Friddles%2F--initial.png": "d9510dbcde5849b2f0bf8ca3f574664bd475cc3e778c5f72b93992e9325fd95f",
+    "mobile/%2Friddles%2Feasy%2F--initial.png": "a392ac0b361a7e7cce281241326fa55e7655d1aa9600c2dbfe5d00aa28447746",
+    "mobile/%2Friddles%2Ffor-kids%2F--initial.png": "ab17ac54844f8577f979b47bfa0545f0be2ea2f8703a619239532776e6e2b550",
+    "mobile/%2Friddles%2Fhard%2F--initial.png": "24754fae8c22de5f5fb6fc727912b8dd3e1b08a14fbcb98a43f71f05aeb563be",
+    "mobile/%2Friddles%2Fmath%2F--initial.png": "8d8ed4687ba23462f43eea2fba55566027e89953659d7b6e54c12345a9b562f3",
+    "mobile/%2Friddles%2Fwhat-am-i%2F--initial.png": "01954c6e25b51a438766d53eaa2d4d275e527cc2664f1f1e168e52d0a2cdaaa2",
     "mobile/%2Fshape-slice%2F--initial.png": "53f0f35a38230f9611eff3a8247cc1f9c8a2100d2c6ecfb62e063fbacbb46585",
     "mobile/%2Fsnake%2F--initial.png": "35df0764f55cecfdcd2ac26f31dc541b50ab68c9046aab091985397c0296b2e9",
     "mobile/%2Fsnake%2F--started.png": "21bd480050da6afc60d7869250526c0d6a8ef0197eb90cbc3cfcda4a85226989",
@@ -178,7 +178,9 @@
     "mobile/%2Fwordsearch%2Fwinter.html--initial.png": "7bd239b7964544dbcaad65512947dc60cd8ba57292b897a7dd80b0d5a00fa366",
     "mobile/%2Fyes-or-no-generator%2F--initial.png": "cce4a55c83f99dd4ac51d4604d424567a5a431385482ee02ed64966f1fb28aaf",
     "desktop/%2Fguides%2Fheads-or-tails-probability.html--initial.png": "0804680ee6c8c09c88a30563e4a2051e4f4ec62e60f5f764415cbe6d2d84c3ca",
-    "mobile/%2Fguides%2Fheads-or-tails-probability.html--initial.png": "74314fb249f1123a9099f298bb492475c8ab08fe929aeb0731341574b4e088c3"
+    "mobile/%2Fguides%2Fheads-or-tails-probability.html--initial.png": "74314fb249f1123a9099f298bb492475c8ab08fe929aeb0731341574b4e088c3",
+    "desktop/%2Friddles%2Ffor-adults%2F--initial.png": "f65ca25113cb955906e8b9ba7151820ad17967b685e7766ab47531fceb2d18bd",
+    "mobile/%2Friddles%2Ffor-adults%2F--initial.png": "dbbc2afb41408f1a2dcbd1889b6408b6e38593fe2b5f629e5f71f3d512036dc9"
   },
   "updates": [
     {
@@ -299,6 +301,28 @@
         "mobile/%2Fguides%2Fheads-or-tails-probability.html--initial.png",
         "desktop/%2Fguides%2F--initial.png",
         "mobile/%2Fguides%2F--initial.png"
+      ]
+    },
+    {
+      "approvalReference": "decision-it8-ce-riddles-for-adults",
+      "runId": "52784023082",
+      "images": [
+        "desktop/%2Friddles%2F--answer-revealed.png",
+        "desktop/%2Friddles%2F--initial.png",
+        "desktop/%2Friddles%2Feasy%2F--initial.png",
+        "desktop/%2Friddles%2Ffor-adults%2F--initial.png",
+        "desktop/%2Friddles%2Ffor-kids%2F--initial.png",
+        "desktop/%2Friddles%2Fhard%2F--initial.png",
+        "desktop/%2Friddles%2Fmath%2F--initial.png",
+        "desktop/%2Friddles%2Fwhat-am-i%2F--initial.png",
+        "mobile/%2Friddles%2F--answer-revealed.png",
+        "mobile/%2Friddles%2F--initial.png",
+        "mobile/%2Friddles%2Feasy%2F--initial.png",
+        "mobile/%2Friddles%2Ffor-adults%2F--initial.png",
+        "mobile/%2Friddles%2Ffor-kids%2F--initial.png",
+        "mobile/%2Friddles%2Fhard%2F--initial.png",
+        "mobile/%2Friddles%2Fmath%2F--initial.png",
+        "mobile/%2Friddles%2Fwhat-am-i%2F--initial.png"
       ]
     }
   ]
