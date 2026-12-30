@@ -33,7 +33,7 @@
     "desktop/%2Fes%2Fspin-the-wheel%2F--initial.png": "a5d1863b98f62017cd7acab57f13ad2022c15e1b931fd9a1dd14f0df866c43d0",
     "desktop/%2Ffr%2Fcoin-flip%2F--initial.png": "3ce17e8e4985484859a1342b4db585ecf0cd7d2cb833029adeebdf8995a9ba53",
     "desktop/%2Fgo-fish%2F--initial.png": "e851ef4ed576383170e75f32b87e9571d1e5e5c110112171e6f2f0df2b31725b",
-    "desktop/%2Fguides%2F--initial.png": "a3aabb03ae7d79de581b8abaa6dc3bc8a7c5e122a0e56c7927906f8167ea08a2",
+    "desktop/%2Fguides%2F--initial.png": "19974d6d60cd857f9907498d7f39e52ae5c8c68459831eda6803f002e65797d0",
     "desktop/%2Fguides%2Fdo-brain-games-work.html--initial.png": "7d20a9f909275e830b20395477a92ea1491f90cf2e339e3cae0bea2a06b8721d",
     "desktop/%2Fguides%2Ffood-rescue-strategy.html--initial.png": "3b195895fdb49c1a04c9582800a9be598821298624b8919906fc8c7882c0179d",
     "desktop/%2Fguides%2Ffood-waste-at-home.html--initial.png": "7acbd1513e9f6175ed2c73c65553bda5f8eec9a710057a82835e16d852528192",
@@ -119,7 +119,7 @@
     "mobile/%2Fes%2Fspin-the-wheel%2F--initial.png": "90c1a4ac2b09527b922858c6a8feec7aaf7d5f888c6d27c6fbcac0f8d81d0470",
     "mobile/%2Ffr%2Fcoin-flip%2F--initial.png": "b7dcba441e1461fa04666e883fe8581013425a66e1ab5b96ea9a67addbbf09f1",
     "mobile/%2Fgo-fish%2F--initial.png": "6299b1d39c6e9f49cb109d1f6c38d728baba27bf56e4508442a74fc3c09f0a49",
-    "mobile/%2Fguides%2F--initial.png": "dd58df31df0d0490b729810dcbd652df902d5af3227edf35470fbdba13c52fae",
+    "mobile/%2Fguides%2F--initial.png": "18a746cfdd532f3e4610c0fcd8c9f420b95abb86abc7db14e13b069d225ce44d",
     "mobile/%2Fguides%2Fdo-brain-games-work.html--initial.png": "0ea5c759511b514123ebe89809dc7e811f119b008d52d72e43824a16abd529b2",
     "mobile/%2Fguides%2Ffood-rescue-strategy.html--initial.png": "9a7b9d61bd2fb7e6baf461feeef2ff52bd83dcf14f8dd6b36b4a6291a8c489b6",
     "mobile/%2Fguides%2Ffood-waste-at-home.html--initial.png": "607f0653575754d663c90b3141cde9db32f371f4a21460346a3f80f4515f5fee",
@@ -176,7 +176,9 @@
     "mobile/%2Fwordsearch%2Fvalentines.html--initial.png": "f9743d775f08fdf2baa078c019c1953e7422f797ec278bdfdd7b6ca9aed2b706",
     "mobile/%2Fwordsearch%2Fweather.html--initial.png": "e4af29b727c25705f55de55a3d7d00e5e06b0ef5435c6fcdd2a5db7bd34d74bf",
     "mobile/%2Fwordsearch%2Fwinter.html--initial.png": "7bd239b7964544dbcaad65512947dc60cd8ba57292b897a7dd80b0d5a00fa366",
-    "mobile/%2Fyes-or-no-generator%2F--initial.png": "cce4a55c83f99dd4ac51d4604d424567a5a431385482ee02ed64966f1fb28aaf"
+    "mobile/%2Fyes-or-no-generator%2F--initial.png": "cce4a55c83f99dd4ac51d4604d424567a5a431385482ee02ed64966f1fb28aaf",
+    "desktop/%2Fguides%2Fheads-or-tails-probability.html--initial.png": "0804680ee6c8c09c88a30563e4a2051e4f4ec62e60f5f764415cbe6d2d84c3ca",
+    "mobile/%2Fguides%2Fheads-or-tails-probability.html--initial.png": "74314fb249f1123a9099f298bb492475c8ab08fe929aeb0731341574b4e088c3"
   },
   "updates": [
     {
@@ -287,6 +289,16 @@
         "mobile/%2F--initial.png",
         "mobile/%2Ficebreakers%2F--initial.png",
         "mobile/%2Ficebreakers%2Fmost-likely-to%2F--initial.png"
+      ]
+    },
+    {
+      "approvalReference": "decision-it8-ce-heads-or-tails-guide",
+      "runId": "52781619652",
+      "images": [
+        "desktop/%2Fguides%2Fheads-or-tails-probability.html--initial.png",
+        "mobile/%2Fguides%2Fheads-or-tails-probability.html--initial.png",
+        "desktop/%2Fguides%2F--initial.png",
+        "mobile/%2Fguides%2F--initial.png"
       ]
     }
   ]

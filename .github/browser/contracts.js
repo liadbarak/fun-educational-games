@@ -6,6 +6,7 @@ const articles = new Set([
   '/guides/do-brain-games-work.html',
   '/guides/food-rescue-strategy.html',
   '/guides/food-waste-at-home.html',
+  '/guides/heads-or-tails-probability.html',
   '/guides/make10-strategy.html',
   '/guides/mental-math-adding.html',
   '/guides/number-bonds.html',
