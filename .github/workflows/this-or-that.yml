@@ -1,0 +1,20 @@
+name: This or That checks
+on:
+  pull_request:
+    paths: ['icebreakers/this-or-that/**', 'shared/random-tools.js', 'tests/this-or-that*', '.github/workflows/this-or-that.yml']
+  push:
+    branches: [main]
+    paths: ['icebreakers/this-or-that/**', 'shared/random-tools.js', 'tests/this-or-that*', '.github/workflows/this-or-that.yml']
+permissions:
+  contents: read
+jobs:
+  this-or-that:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/this-or-that-model.test.js tests/random-tools-model.test.js
+      - run: node --check icebreakers/this-or-that/generator.js
+      - run: node --check tests/this-or-that.tests.js
