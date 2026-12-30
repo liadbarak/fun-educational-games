@@ -1078,3 +1078,19 @@ body.is-themed .ws-words li.is-found { background: #D6F2E3; color: #226B47; }
 }
 .utility-language [aria-current="page"] { font-weight: 700; }
 .utility-language a { text-decoration: underline; }
+
+/* Compact related-tools row injected by shell.js under the tool card
+   on pages that opt in with <body data-related-tools>. */
+.related-tools-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 4px; }
+.related-tools-row a {
+  background: #fff;
+  border: 1px solid #d8dfeb;
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-weight: 600;
+  font-size: 0.92rem;
+  line-height: 1.2;
+  text-decoration: none;
+  color: inherit;
+}
+.related-tools-row a:hover, .related-tools-row a:focus-visible { border-color: #5B8DEF; }

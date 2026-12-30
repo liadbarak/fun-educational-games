@@ -152,6 +152,34 @@ const footerText = {
   es: ['Todos los juegos', 'Guías', 'Sobre PuzzleTen', 'Privacidad', 'Contacto', 'Apoya el sitio']
 };
 
+/* Compact related-tools row, opt-in via <body data-related-tools>. It clones the
+ * page's existing bottom cross-link block into pill links placed directly under
+ * the tool, so link targets, labels and analytics attributes stay defined once,
+ * in the page. Runs at script parse time (shell.js loads at the end of <body>),
+ * before each page's inline script binds its analytics click handlers, so the
+ * clones are picked up by those bindings too. */
+(function renderRelatedTools() {
+  if (!document.body || !document.body.hasAttribute('data-related-tools')) return;
+  const anchor = document.querySelector('[data-related-anchor]') || document.querySelector('main .utility-card');
+  const links = document.querySelector('.utility-copy .utility-links, .dice-links, .wheel-links');
+  if (!anchor || !links || anchor.contains(links)) return;
+  const row = document.createElement('nav');
+  row.className = 'related-tools-row';
+  const heading = links.previousElementSibling;
+  row.setAttribute('aria-label', heading && heading.tagName === 'H2' ? heading.textContent.trim() : 'More tools');
+  for (const link of links.querySelectorAll('a')) {
+    const pill = document.createElement('a');
+    pill.href = link.getAttribute('href');
+    const bold = link.querySelector('b');
+    pill.textContent = (bold ? bold.textContent : link.childNodes[0].textContent).trim();
+    for (const name of ['utilityLink', 'gameLink']) {
+      if (link.dataset[name] !== undefined) pill.dataset[name] = link.dataset[name];
+    }
+    row.append(pill);
+  }
+  anchor.insertAdjacentElement('afterend', row);
+})();
+
 /* `base` is the relative path back to the site root: '' from the hub, '../' from a game. */
 function renderFooter(base) {
   const language = document.documentElement?.lang;
