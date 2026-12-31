@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Category game generator tests</title><link rel="stylesheet" href="../shared/style.css"><link rel="stylesheet" href="../shared/random-tools.css"><style>.pass{color:#17663b}.fail{color:#a01930}</style></head><body class="utility-page" data-utility="category-game"><main><h1>Category game generator tests</h1><p id="summary">Running…</p><ol id="test-results"></ol><div id="fixture"><section class="utility-card" id="cg-tool" aria-label="Category game round generator">
+<noscript><p>Enable JavaScript to generate rounds. The instructions and examples below are still available.</p></noscript>
+<form id="cg-form">
+<div class="utility-presets tod-kinds" role="group" aria-label="Category theme"><button type="button" data-cg-theme="any" aria-pressed="true">All</button><button type="button" data-cg-theme="classic" aria-pressed="false">Classic</button><button type="button" data-cg-theme="food" aria-pressed="false">Food</button><button type="button" data-cg-theme="kids" aria-pressed="false">Kids</button></div>
+<div class="utility-fields">
+<label for="category-count">Categories per round<select id="category-count"><option value="8">8</option><option value="10" selected>10</option><option value="12">12</option></select></label>
+</div>
+<div class="utility-stage"><p id="round-label" class="utility-hint">All categories</p><div class="cg-letter" id="round-letter" aria-label="Round letter">?</div><ol id="category-results" class="cg-categories" aria-label="Round categories"><li>Your categories will appear here.</li></ol></div>
+<div class="utility-actions icebreaker-actions"><button type="submit" class="btn-primary" id="new-round">New Round</button><button type="button" id="copy-list" disabled>Copy List</button></div>
+<div class="cg-timer" role="group" aria-label="Round timer">
+<label for="timer-minutes">Timer<select id="timer-minutes"><option value="2">2 minutes</option><option value="3" selected>3 minutes</option><option value="4">4 minutes</option><option value="5">5 minutes</option></select></label>
+<b id="timer-display" aria-live="off">03:00</b>
+<button type="button" id="timer-toggle">Start timer</button>
+<button type="button" id="timer-reset">Reset</button>
+</div>
+<p id="round-error" class="utility-error" role="alert"></p>
+<p id="round-status" class="utility-status" role="status" aria-live="polite" aria-atomic="true"></p>
+<div id="copy-fallback" hidden><label class="icebreaker-copy-field" for="manual-copy">Copy manually<textarea id="manual-copy" readonly spellcheck="false"></textarea></label></div>
+</form>
+</section></div></main><script src="../shared/random-tools.js"></script><script src="../category-game/categories.js"></script><script src="../category-game/model.js"></script><script src="../category-game/generator.js"></script><script src="category-game.tests.js"></script></body></html>

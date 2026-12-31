@@ -159,6 +159,27 @@ async function mostLikelyTo(page) {
   expect(new Set(await questions.allTextContents()).size).toBe(5);
 }
 
+async function categoryGame(page) {
+  const letter = page.locator('#round-letter');
+  await expect(letter).toHaveText(/^[A-Z]$/);
+  const items = page.locator('#category-results li');
+  await expect(items).toHaveCount(10);
+  const first = await letter.innerText();
+  await submit(page, '#cg-form');
+  await expect(letter).not.toHaveText(first);
+
+  await page.locator('[data-cg-theme="food"]').click();
+  await expect(page.locator('#round-label')).toHaveText('Food');
+  await page.locator('#category-count').selectOption('12');
+  await expect(items).toHaveCount(12);
+  expect(new Set(await items.allTextContents()).size).toBe(12);
+
+  await page.locator('#timer-toggle').click();
+  await expect(page.locator('#timer-toggle')).toHaveText('Pause timer');
+  await page.locator('#timer-reset').click();
+  await expect(page.locator('#timer-toggle')).toHaveText('Start timer');
+}
+
 async function werWuerdeEher(page) {
   const questions = page.locator('#question-results .result-chip');
   await expect(questions).toHaveCount(1);
@@ -257,6 +278,7 @@ async function riddles(page) {
 }
 
 export const utilities = {
+  '/category-game/': categoryGame,
   '/coin-flip/': coinFlip,
   '/dice-roller/': diceRoller,
   '/dice-roller/d10/': diceRollerD10,
