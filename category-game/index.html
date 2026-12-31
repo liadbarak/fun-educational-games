@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Category Game List Generator — Random Letter & Lists | PuzzleTen</title>
+<meta name="description" content="Generate a random letter and a fresh category list for your next round: classic, food or kids categories, with a built-in round timer. Great for Scattergories-style play. Free, no sign-up.">
+<link rel="canonical" href="https://puzzleten.com/category-game/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#5B8DEF">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Category Game List Generator — Random Letter & Lists | PuzzleTen">
+<meta property="og:description" content="Generate a random letter and a fresh category list for your next round: classic, food or kids categories, with a built-in round timer. Free, no sign-up.">
+<meta property="og:url" content="https://puzzleten.com/category-game/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Category Game List Generator","url":"https://puzzleten.com/category-game/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","description":"Generate a random letter and a list of categories for letter-based list games, with a built-in round timer. Classic, food and kids themes — no sign-up.","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<link rel="stylesheet" href="../shared/style.css">
+<link rel="stylesheet" href="../shared/random-tools.css">
+<style>.cg-letter{font-size:3.2rem;font-weight:700;line-height:1;text-align:center;margin:.2em 0;color:#2b4a86}.cg-categories{columns:2;column-gap:2rem;margin:0;padding-left:1.4rem}.cg-categories li{break-inside:avoid;margin:.25em 0}.cg-timer{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin-top:1rem}.cg-timer b{font-variant-numeric:tabular-nums;font-size:1.3rem}@media (max-width:540px){.cg-categories{columns:1}}</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8141000664581999" crossorigin="anonymous"></script>
+</head>
+<body class="utility-page" data-utility="category-game" data-related-tools>
+<main>
+<nav class="utility-nav" aria-label="Main navigation"><a href="../">← PuzzleTen</a><a href="../#random-tools">Random tools</a></nav>
+<header class="utility-hero"><h1>Category Game List Generator</h1><p>One letter, a fresh list of categories, and a timer. Everyone writes an answer per category starting with the letter — unique answers score.</p></header>
+<section class="utility-card" id="cg-tool" aria-label="Category game round generator">
+<noscript><p>Enable JavaScript to generate rounds. The instructions and examples below are still available.</p></noscript>
+<form id="cg-form">
+<div class="utility-presets tod-kinds" role="group" aria-label="Category theme"><button type="button" data-cg-theme="any" aria-pressed="true">All</button><button type="button" data-cg-theme="classic" aria-pressed="false">Classic</button><button type="button" data-cg-theme="food" aria-pressed="false">Food</button><button type="button" data-cg-theme="kids" aria-pressed="false">Kids</button></div>
+<div class="utility-fields">
+<label for="category-count">Categories per round<select id="category-count"><option value="8">8</option><option value="10" selected>10</option><option value="12">12</option></select></label>
+</div>
+<div class="utility-stage"><p id="round-label" class="utility-hint">All categories</p><div class="cg-letter" id="round-letter" aria-label="Round letter">?</div><ol id="category-results" class="cg-categories" aria-label="Round categories"><li>Your categories will appear here.</li></ol></div>
+<div class="utility-actions icebreaker-actions"><button type="submit" class="btn-primary" id="new-round">New Round</button><button type="button" id="copy-list" disabled>Copy List</button></div>
+<div class="cg-timer" role="group" aria-label="Round timer">
+<label for="timer-minutes">Timer<select id="timer-minutes"><option value="2">2 minutes</option><option value="3" selected>3 minutes</option><option value="4">4 minutes</option><option value="5">5 minutes</option></select></label>
+<b id="timer-display" aria-live="off">03:00</b>
+<button type="button" id="timer-toggle">Start timer</button>
+<button type="button" id="timer-reset">Reset</button>
+</div>
+<p id="round-error" class="utility-error" role="alert"></p>
+<p id="round-status" class="utility-status" role="status" aria-live="polite" aria-atomic="true"></p>
+<div id="copy-fallback" hidden><label class="icebreaker-copy-field" for="manual-copy">Copy manually<textarea id="manual-copy" readonly spellcheck="false"></textarea></label></div>
+</form>
+</section>
+<section class="utility-copy" aria-label="Instructions and ideas">
+<h2>How to Play the Category List Game</h2>
+<p>Generate a round: you get <strong>one letter and a list of categories</strong>. Start the timer, and every player writes one answer per category that begins with the round's letter — the letter R with the category "Fruits" could be raspberry. When time runs out, compare answers out loud: an answer <strong>scores one point only if nobody else wrote it</strong>. Duplicate answers cancel out, so the game rewards the odd, creative picks over the obvious ones.</p>
+<h2>House Rules Worth Trying</h2>
+<ul><li><strong>Alliteration bonus:</strong> an answer whose words all start with the round letter ("red roses") scores a point per word.</li><li><strong>Challenge votes:</strong> if players doubt an answer fits the category, the table votes — majority decides.</li><li><strong>No articles:</strong> "a rainbow" counts as R only if you drop the "a".</li><li><strong>Three rounds, new letter each:</strong> the generator never repeats the previous round's letter.</li></ul>
+<h2>Why These Twenty Letters?</h2>
+<p>The round letter is drawn from the twenty letters used by the classic category-game die: Q, U, V, X, Y and Z are left out because too few common words start with them. Every remaining letter has an equal chance, drawn with your browser's cryptographic random-number generator — the selection happens locally, without a server.</p>
+<h2>Lists for Parties, Road Trips and Classrooms</h2>
+<p>The <strong>Classic</strong> theme mirrors the categories most players know; it fits mixed groups and works well for Scattergories-style rounds with pencil and paper. The <strong>Food</strong> theme turns dinner parties and waiting-for-the-pizza time into a game. The <strong>Kids</strong> theme keeps every category concrete and school-friendly — great for vocabulary practice, early writers and rainy-day classrooms. Copy a round into your notes to prepare a game night, or generate live and let the timer run.</p>
+<h2>Category Game FAQ</h2>
+<details><summary>How many players do I need?</summary><p>Two players already work, but the scoring shines with three or more: the more players, the harder it is to find an answer nobody else wrote.</p></details>
+<details><summary>Can I use my own categories?</summary><p>The round list comes from the built-in bank of 90 original categories across three themes. Copy a list and swap any line in your notes if your group has favorites.</p></details>
+<details><summary>What if a category is impossible for the letter?</summary><p>That is part of the fun — a blank line simply scores zero. If the table agrees a combination is truly impossible, skip that category for the round.</p></details>
+<details><summary>Do I need an account?</summary><p>No. Rounds are generated freely in your browser without signing in. Nothing is saved between visits.</p></details>
+<h2>More tools for your next game</h2>
+<div class="utility-links"><a data-utility-link="random-letter-generator" href="../random-letter-generator/">Random Letter Generator<small>Just the letter — vowels, consonants, or the full alphabet.</small></a><a data-utility-link="random-word-generator" href="../random-word-generator/">Random Word Generator<small>Words for drawing, acting and writing games.</small></a><a data-utility-link="icebreakers" href="../icebreakers/">Icebreaker Questions<small>Conversation starters for meetings and classrooms.</small></a><a data-utility-link="random-name-picker" href="../random-name-picker/">Random Name Picker<small>Choose who reads the categories out loud.</small></a></div>
+<p class="utility-hint">Built by <a href="../about.html">Liad Barak</a> for PuzzleTen. Found a problem? <a href="mailto:hello@puzzleten.com">Send feedback</a>.</p>
+</section></main>
+<script src="../shared/shell.js"></script><script src="../shared/random-tools.js"></script><script src="categories.js"></script><script src="model.js"></script><script src="generator.js"></script>
+<script>
+new CategoryGamePage(document.getElementById('cg-tool'), {analytics: track});
+document.querySelectorAll('[data-utility-link]').forEach(link => link.addEventListener('click', () => track('utility_to_utility', {utility_name:'category-game',from_utility:'category-game',to_utility:link.dataset.utilityLink})));
+renderFooter('../');
+</script>
+</body></html>
