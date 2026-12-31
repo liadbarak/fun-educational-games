@@ -5,7 +5,7 @@
   "runId": "50057911705",
   "approvalReference": "Owner-directed baseline refresh on 2026-12-17 ('Visual CI is red - fix it', implementation chat): full recapture after PRs #63-#78; icebreakers and homepage candidates reviewed in chat.",
   "images": {
-    "desktop/%2F--initial.png": "f35f75b5903e8be1896549dbf020cdecf426b0761cac4643112552c4abad97ee",
+    "desktop/%2F--initial.png": "56e833e451b8c5b8c88dd12194deb3a410b74e2e89290836d8579b6e57de6e62",
     "desktop/%2Fabout.html--initial.png": "d1ef6ee862bfadb8c06eb66d1f3893d6f93b925f0cacc7975a9909f11dcb9784",
     "desktop/%2Fblocks%2F--initial.png": "9f49fb4314a832498990fef818de07bf2eb96d6ae1362dad825f8264780ac6be",
     "desktop/%2Fbrain-games%2F--initial.png": "77e346daaaa2061d1e197fc489a287a51410673f187ababbb9fde94542bcefaa",
@@ -91,7 +91,7 @@
     "desktop/%2Fwordsearch%2Fweather.html--initial.png": "0a3a2a95709c1705ad8b38ec3d39f1014f294e23666cfe2235714fd8b9a39c13",
     "desktop/%2Fwordsearch%2Fwinter.html--initial.png": "8e490ac8d29b1fb9d19cdc4e692ddfdddb79a315d64e0c88a11c8f220a792ace",
     "desktop/%2Fyes-or-no-generator%2F--initial.png": "10e3222741d74408ebfbe64ef7c20f621e960df98897064dd7f1835df9dd6c1f",
-    "mobile/%2F--initial.png": "5cbe33456b25f1d3af77a5eb930ca3d2e9d68586786d076e7cd20e484ba17487",
+    "mobile/%2F--initial.png": "8aff2169fe5c11d4abcfe336559ceaf7e2ef56a8da4f58b4a52463211cd7aa9a",
     "mobile/%2Fabout.html--initial.png": "d4736eb9d8662f08c6b1b345ce75eee3ffa2394db720d77d5721435a23e4a692",
     "mobile/%2Fblocks%2F--initial.png": "486698de592122fe72d1efe523f18532e0ca0ffda9f7a6e3778fbeb0379a38da",
     "mobile/%2Fbrain-games%2F--initial.png": "3ba02cefa479c7f2d4e4e1efcc0e76461a444c7b13ebe09ab4ee6259cb723278",
@@ -409,6 +409,14 @@
         "mobile/%2Fde%2Fspin-the-wheel%2F--initial.png",
         "mobile/%2Fde%2Fyes-or-no-generator%2F--initial.png",
         "mobile/%2Ficebreakers%2Fmost-likely-to%2F--initial.png"
+      ]
+    },
+    {
+      "approvalReference": "decision-it9-loc-de-wer-wuerde-eher",
+      "runId": "52944102545",
+      "images": [
+        "desktop/%2F--initial.png",
+        "mobile/%2F--initial.png"
       ]
     }
   ]
