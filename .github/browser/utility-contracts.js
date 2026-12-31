@@ -159,6 +159,22 @@ async function mostLikelyTo(page) {
   expect(new Set(await questions.allTextContents()).size).toBe(5);
 }
 
+async function werWuerdeEher(page) {
+  const questions = page.locator('#question-results .result-chip');
+  await expect(questions).toHaveCount(1);
+  await expect(questions).toHaveText(/^Wer würde am ehesten .+\?$/);
+  const first = await questions.innerText();
+  await submit(page, '#wwe-form');
+  await expect(questions).not.toHaveText(first);
+
+  await page.locator('[data-wwe-category="arbeit"]').click();
+  await expect(page.locator('#result-label')).toHaveText('Team und Büro');
+  await page.locator('#question-count').selectOption('5');
+  await expect(questions).toHaveCount(5);
+  await expect(questions).toHaveText(Array(5).fill(/^Wer würde am ehesten .+\?$/));
+  expect(new Set(await questions.allTextContents()).size).toBe(5);
+}
+
 async function thisOrThat(page) {
   const pairs = page.locator('#question-results .result-chip');
   await expect(pairs).toHaveCount(1);
@@ -246,6 +262,7 @@ export const utilities = {
   '/dice-roller/d10/': diceRollerD10,
   '/icebreakers/': icebreakers,
   '/icebreakers/most-likely-to/': mostLikelyTo,
+  '/icebreakers/wer-wuerde-eher/': werWuerdeEher,
   '/icebreakers/this-or-that/': thisOrThat,
   '/icebreakers/never-have-i-ever/': neverHaveIEver,
   '/icebreakers/truth-or-dare/': truthOrDare,
