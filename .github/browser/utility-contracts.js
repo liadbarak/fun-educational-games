@@ -159,6 +159,22 @@ async function mostLikelyTo(page) {
   expect(new Set(await questions.allTextContents()).size).toBe(5);
 }
 
+async function drawingWords(page) {
+  const words = page.locator('#word-results .result-chip');
+  await expect(words).toHaveCount(1);
+  await expect(words).toHaveText(/^[A-Z][a-z]+( [a-z]+){0,2}$/);
+  const first = await words.innerText();
+  await submit(page, '#dw-form');
+  await expect(words).not.toHaveText(first);
+
+  await page.locator('[data-dw-category="actions"]').click();
+  await expect(page.locator('#result-label')).toHaveText('Actions');
+  await expect(words).toHaveText(/ing$/);
+  await page.locator('#word-count').selectOption('5');
+  await expect(words).toHaveCount(5);
+  expect(new Set(await words.allTextContents()).size).toBe(5);
+}
+
 async function categoryGame(page) {
   const letter = page.locator('#round-letter');
   await expect(letter).toHaveText(/^[A-Z]$/);
@@ -281,6 +297,7 @@ export const utilities = {
   '/category-game/': categoryGame,
   '/coin-flip/': coinFlip,
   '/dice-roller/': diceRoller,
+  '/drawing-words/': drawingWords,
   '/dice-roller/d10/': diceRollerD10,
   '/icebreakers/': icebreakers,
   '/icebreakers/most-likely-to/': mostLikelyTo,

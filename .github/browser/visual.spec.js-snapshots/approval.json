@@ -5,7 +5,7 @@
   "runId": "50057911705",
   "approvalReference": "Owner-directed baseline refresh on 2026-12-17 ('Visual CI is red - fix it', implementation chat): full recapture after PRs #63-#78; icebreakers and homepage candidates reviewed in chat.",
   "images": {
-    "desktop/%2F--initial.png": "395e44a1f590057d1263c77d57e127cf521553818cb3db5a06f62ebec068b347",
+    "desktop/%2F--initial.png": "a51fc47e62eb5bdc997dbc77fd4d2c4e38ea3d197a75df0b0bac7b11555b506a",
     "desktop/%2Fabout.html--initial.png": "d1ef6ee862bfadb8c06eb66d1f3893d6f93b925f0cacc7975a9909f11dcb9784",
     "desktop/%2Fblocks%2F--initial.png": "9f49fb4314a832498990fef818de07bf2eb96d6ae1362dad825f8264780ac6be",
     "desktop/%2Fbrain-games%2F--initial.png": "77e346daaaa2061d1e197fc489a287a51410673f187ababbb9fde94542bcefaa",
@@ -53,7 +53,7 @@
     "desktop/%2Frandom-name-picker%2F--initial.png": "c956162ad6c7d72e01cef3255b3201046ff29ef134ea4035e513dc2c67b178b1",
     "desktop/%2Frandom-number-generator%2F--initial.png": "48c84f7b596792479328e97c6d970d6b8498969eb607aa37dfcd1ae1cf83f0ac",
     "desktop/%2Frandom-team-generator%2F--initial.png": "746954dbe967ef96f159fc8bc23aa52690fabc4f3218d4465e161cd25ee484f7",
-    "desktop/%2Frandom-word-generator%2F--initial.png": "515433d2c4572d6326feca5e62e1e84c77a4eb5b97aa24d7a130d6ec45020917",
+    "desktop/%2Frandom-word-generator%2F--initial.png": "15e9bd3427267578081d5d97b6742c6ff6988420f884ee23504ff5e9ad0f05f2",
     "desktop/%2Friddles%2F--answer-revealed.png": "927458bb11b61eca64dbfa214b5a2f059e38a01fe80bf116d70fa4f8f9b501e3",
     "desktop/%2Friddles%2F--initial.png": "a2688dc55eb2ccc8b84908599e460632a0c2bed011c0052dc7d4ac2e6507d05f",
     "desktop/%2Friddles%2Feasy%2F--initial.png": "ba71d483b6904e1e85aa0b9ab73aa872c775549f628a6148edadc2ad157997aa",
@@ -91,7 +91,7 @@
     "desktop/%2Fwordsearch%2Fweather.html--initial.png": "0a3a2a95709c1705ad8b38ec3d39f1014f294e23666cfe2235714fd8b9a39c13",
     "desktop/%2Fwordsearch%2Fwinter.html--initial.png": "8e490ac8d29b1fb9d19cdc4e692ddfdddb79a315d64e0c88a11c8f220a792ace",
     "desktop/%2Fyes-or-no-generator%2F--initial.png": "10e3222741d74408ebfbe64ef7c20f621e960df98897064dd7f1835df9dd6c1f",
-    "mobile/%2F--initial.png": "6b1e733acffbac53f28378e8adb710053075ec27a4e543ea0177c9cd4f7211da",
+    "mobile/%2F--initial.png": "ef0b54a2bce38321bc5a84b4c3a7b5a83d51a49058c5f80277b67d48957d39f3",
     "mobile/%2Fabout.html--initial.png": "d4736eb9d8662f08c6b1b345ce75eee3ffa2394db720d77d5721435a23e4a692",
     "mobile/%2Fblocks%2F--initial.png": "486698de592122fe72d1efe523f18532e0ca0ffda9f7a6e3778fbeb0379a38da",
     "mobile/%2Fbrain-games%2F--initial.png": "3ba02cefa479c7f2d4e4e1efcc0e76461a444c7b13ebe09ab4ee6259cb723278",
@@ -139,7 +139,7 @@
     "mobile/%2Frandom-name-picker%2F--initial.png": "2e57c74885b3e46cd9a0f89a8351ede4b5a3827335666d93f250ab699be2eeed",
     "mobile/%2Frandom-number-generator%2F--initial.png": "a7d643a489570883ff4eca42590f4162c4bc0efe183c10c2738c0f878ae4400a",
     "mobile/%2Frandom-team-generator%2F--initial.png": "726b7b606916f6a585c77ca2061e83cc14b1e21b503d6312e2f1dfd367005231",
-    "mobile/%2Frandom-word-generator%2F--initial.png": "990b48ae77eb671319119b4acb53a544837ef40a8bb6cde2253c303be2b2a9e3",
+    "mobile/%2Frandom-word-generator%2F--initial.png": "4a29af39ba7882c105b45f4f4aec0f6ab92c47d05e56c52093c963f046c97153",
     "mobile/%2Friddles%2F--answer-revealed.png": "6a29460f0e2769c99abc654a71d772ade41fc27552464cde27c28b4ea3f632d0",
     "mobile/%2Friddles%2F--initial.png": "d9510dbcde5849b2f0bf8ca3f574664bd475cc3e778c5f72b93992e9325fd95f",
     "mobile/%2Friddles%2Feasy%2F--initial.png": "a392ac0b361a7e7cce281241326fa55e7655d1aa9600c2dbfe5d00aa28447746",
@@ -186,7 +186,9 @@
     "desktop/%2Fde%2Ficebreakers%2Fwer-wuerde-eher%2F--initial.png": "f1bfa99e75d3db62e976a41814f4e2d8349537e9c9ec8d7493738061d7a256a3",
     "mobile/%2Fde%2Ficebreakers%2Fwer-wuerde-eher%2F--initial.png": "8fcaac420fe10be74cfa2e613af01fe9a7f87e24f62567defad7a1385c304337",
     "desktop/%2Fcategory-game%2F--initial.png": "80ba6669ca87e5d53b618bae4a2331150a4e619f3ae768eaacf4a9c410a74aa0",
-    "mobile/%2Fcategory-game%2F--initial.png": "31b5f4e8d6d0329e0353fd9b69ed22b00b3353f02e3ad0b35798699a5df83815"
+    "mobile/%2Fcategory-game%2F--initial.png": "31b5f4e8d6d0329e0353fd9b69ed22b00b3353f02e3ad0b35798699a5df83815",
+    "desktop/%2Fdrawing-words%2F--initial.png": "293123ae5d76927d2795a75eb4daabbc78f347abd6a98b8d60b8cfc2f947c955",
+    "mobile/%2Fdrawing-words%2F--initial.png": "4d75fdfb2fdf0a87b157c7707d5a46fb83dcbf58382d4ae312d92619978fda45"
   },
   "updates": [
     {
@@ -439,6 +441,18 @@
         "mobile/%2F--initial.png",
         "mobile/%2Fcategory-game%2F--initial.png",
         "mobile/%2Frandom-letter-generator%2F--initial.png"
+      ]
+    },
+    {
+      "approvalReference": "decision-it9-ng-pictionary-words",
+      "runId": "52950648919",
+      "images": [
+        "desktop/%2F--initial.png",
+        "desktop/%2Fdrawing-words%2F--initial.png",
+        "desktop/%2Frandom-word-generator%2F--initial.png",
+        "mobile/%2F--initial.png",
+        "mobile/%2Fdrawing-words%2F--initial.png",
+        "mobile/%2Frandom-word-generator%2F--initial.png"
       ]
     }
   ]

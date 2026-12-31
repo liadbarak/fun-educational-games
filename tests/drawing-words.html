@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Drawing word generator tests</title><link rel="stylesheet" href="../shared/style.css"><link rel="stylesheet" href="../shared/random-tools.css"><link rel="stylesheet" href="../icebreakers/style.css"><style>.pass{color:#17663b}.fail{color:#a01930}</style></head><body class="utility-page" data-utility="drawing-words"><main><h1>Drawing word generator tests</h1><p id="summary">Running…</p><ol id="test-results"></ol><div id="fixture"><section class="utility-card" id="dw-tool" aria-label="Drawing word generator tool">
+<noscript><p>Enable JavaScript to generate words. The instructions and examples below are still available.</p></noscript>
+<form id="dw-form">
+<div class="utility-presets tod-kinds" role="group" aria-label="Word difficulty"><button type="button" data-dw-category="any" aria-pressed="true">Any</button><button type="button" data-dw-category="easy" aria-pressed="false">Easy</button><button type="button" data-dw-category="hard" aria-pressed="false">Hard</button><button type="button" data-dw-category="actions" aria-pressed="false">Actions</button></div>
+<div class="utility-fields">
+<label for="word-count">Number of words<select id="word-count"><option value="1">1</option><option value="5">5</option><option value="10">10</option></select></label>
+</div>
+<div class="utility-stage"><p id="result-label" class="utility-hint">Drawing words</p><ul id="word-results" class="utility-result icebreaker-results" aria-label="Generated drawing words"><li>Your word will appear here.</li></ul></div>
+<div class="utility-actions icebreaker-actions"><button type="submit" class="btn-primary" id="generate-words">New Word</button><button type="button" id="copy-words" disabled>Copy Words</button></div>
+<p id="word-error" class="utility-error" role="alert"></p>
+<p id="word-status" class="utility-status" role="status" aria-live="polite" aria-atomic="true"></p>
+<div id="copy-fallback" hidden><label class="icebreaker-copy-field" for="manual-copy">Copy manually<textarea id="manual-copy" readonly spellcheck="false"></textarea></label></div>
+</form>
+</section></div></main><script src="../shared/random-tools.js"></script><script src="../drawing-words/words.js"></script><script src="../drawing-words/model.js"></script><script src="../drawing-words/generator.js"></script><script src="drawing-words.tests.js"></script></body></html>
