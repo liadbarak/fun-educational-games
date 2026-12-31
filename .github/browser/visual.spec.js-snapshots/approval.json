@@ -15,11 +15,11 @@
     "desktop/%2Fcat-merge%2F--initial.png": "db7c8313231888493071d1fc0ff28d160829859320e671063ef44a55eb0cb3b0",
     "desktop/%2Fcoin-flip%2F--initial.png": "eb9a5797832c08b4a59f293349da4d49430cffdbb49a356b74910dfd095abdd1",
     "desktop/%2Fcolor-pop%2F--initial.png": "7bee56c07328380d7ea0e11614ef3dc2c21dd63e866e938cd13033b961b82fd3",
-    "desktop/%2Fde%2Fcoin-flip%2F--initial.png": "849ee8933f494bdb1796790106083ee63845c2b571fe297f218b039cff9e2898",
-    "desktop/%2Fde%2Fdice-roller%2F--initial.png": "3857b110d35127c5527c1d713a7734a26fb0ef0774b74f05d51a7c0eefbb6b90",
-    "desktop/%2Fde%2Frandom-number-generator%2F--initial.png": "16f369a465c734dff7a712952db604feacdf43ee4f2d7c353856e1c12b91d4b6",
-    "desktop/%2Fde%2Fspin-the-wheel%2F--initial.png": "bb6c1c7ed9b61001471240a47d6082ecb1d4fcd60513b97957f4e7f704fd4734",
-    "desktop/%2Fde%2Fyes-or-no-generator%2F--initial.png": "e5a6e29e78b5ee79784aabb5a9a85eade038a90f99c439d76dc2c71f2bdb6d76",
+    "desktop/%2Fde%2Fcoin-flip%2F--initial.png": "b7de5b55f365a0b6843fad2754e38296386b4c882af0cf4b228fa6baab557d64",
+    "desktop/%2Fde%2Fdice-roller%2F--initial.png": "b220758b8bc479aa26753dba8207fdf627b85341336ac1bebd204db9fdd80a60",
+    "desktop/%2Fde%2Frandom-number-generator%2F--initial.png": "bc9e5b9048745eb359625064aaaf6f8abc989de43a24981fc1392d56fa25def5",
+    "desktop/%2Fde%2Fspin-the-wheel%2F--initial.png": "7962c1a8812575c71a2a4ce450282e28a7be76fe001d259077a9f3b0512d8cc8",
+    "desktop/%2Fde%2Fyes-or-no-generator%2F--initial.png": "6faeb6f18919eda542f138efe7f8de237a6400647121e0cb102eae6d55bb62e2",
     "desktop/%2Fdice-roller%2F--initial.png": "1c5c4e48159ff9cd3ba6c5b19a036498db38d1b34c794303eaee7922de3479b0",
     "desktop/%2Fdice-roller%2Fd10%2F--initial.png": "4d9184189ae56387f7fe50542965ff00f726bce6ece6b99084918a2098e73bf1",
     "desktop/%2Fdinosaur-matching-game%2F--initial.png": "a4b304b45c32ac396aac0895a922a217df26b2b5a0409406621bbb4c51b4dd81",
@@ -41,7 +41,7 @@
     "desktop/%2Fguides%2Fmental-math-adding.html--initial.png": "27fbf78a63a2a9b787c5097337a584f6ddcb0800d8489db719e6aad88368b4d6",
     "desktop/%2Fguides%2Fnumber-bonds.html--initial.png": "fe982b89a52adc53c1a042796ecd2ca24ff1bed2edc48acf496685cfe85dc4b1",
     "desktop/%2Ficebreakers%2F--initial.png": "7a4396546de738e6c6ee7fccd1023f577e7600714f67fa816b234f438a73ca18",
-    "desktop/%2Ficebreakers%2Fmost-likely-to%2F--initial.png": "8e106e8879cd82faf62f53f7573ec0ea7b149fb31305868866a6d2a91479c951",
+    "desktop/%2Ficebreakers%2Fmost-likely-to%2F--initial.png": "b881c22e388599e7825e6ff11988b13bacb04ae8c92cbb5dcd86ae884c4a11f6",
     "desktop/%2Ficebreakers%2Fnever-have-i-ever%2F--initial.png": "ae593ef90462994575c092d417e8d93d969d5ebcfb3cb2fff1a50203cdf52462",
     "desktop/%2Ficebreakers%2Ftruth-or-dare%2F--initial.png": "fe990bfaecc75d2ae550a344f8de17faa2b6e335dd33789f8e498fcba1f7da30",
     "desktop/%2Ficebreakers%2Ftwo-truths-and-a-lie%2F--initial.png": "b05eba01fd5cb1dfd284d53a715af15131574ce08eb26141233329d7085db452",
@@ -101,11 +101,11 @@
     "mobile/%2Fcat-merge%2F--initial.png": "ebf5c412cc576faaff1802577ca8f926b425706775f9a89e1a3d8bdc34f54ac8",
     "mobile/%2Fcoin-flip%2F--initial.png": "f3c48ebda685bfc010cf1bf691a64fd2c84338a5dd8747eeff3d44d7c69f5405",
     "mobile/%2Fcolor-pop%2F--initial.png": "f1d8f5bc97e79e5c775c89e83b65f1aa25703aca3828c8ea43e26043ce197a7f",
-    "mobile/%2Fde%2Fcoin-flip%2F--initial.png": "f20993b1e7e14874bfe0f7ebfb6b5f10444e8f5a6ccc7e1d8e24a1b9167ba048",
-    "mobile/%2Fde%2Fdice-roller%2F--initial.png": "bb5ccb2f56424a35c7893e21ed08821b231552da62514e40a39e60102c8956b2",
-    "mobile/%2Fde%2Frandom-number-generator%2F--initial.png": "59a84d4699bb5fb09040ff8b5275de4e4d4308ee00ba49ed173256258cf28dae",
-    "mobile/%2Fde%2Fspin-the-wheel%2F--initial.png": "0f878c0fbb46c5dce994d46ee672938b575321d18cb59fe3968d05371da7ef79",
-    "mobile/%2Fde%2Fyes-or-no-generator%2F--initial.png": "b2db5e7294b170bb8891df9ad8ef9e8316beb74e97ac6f52fed9435bfe850e74",
+    "mobile/%2Fde%2Fcoin-flip%2F--initial.png": "58358eb3f8219d78966f56ff3fb3a2eaf6134d8ac3aee4691d613fae5e7afe91",
+    "mobile/%2Fde%2Fdice-roller%2F--initial.png": "9793e7670d830f181b6adcbbce462928e2d4c30ff2ed30604eac3ea261c38f89",
+    "mobile/%2Fde%2Frandom-number-generator%2F--initial.png": "b7e681bd10fa35bf5f5c98fc39cd09c07902f0dc9ab57f4cd84deba31e516cd7",
+    "mobile/%2Fde%2Fspin-the-wheel%2F--initial.png": "77dcd2b72ca6d63ea4fad835fee08177a68c005ec96b8340b8be38a8eae329aa",
+    "mobile/%2Fde%2Fyes-or-no-generator%2F--initial.png": "f1e2f57971e9b9250abbbf12eeb81993745036caf5fbc99b08cbcf6525c79284",
     "mobile/%2Fdice-roller%2F--initial.png": "18676dd8e7ddd278eb2b1e1ffc356d4bc104ff3b7d44cc6144f9b9a87ec70c68",
     "mobile/%2Fdice-roller%2Fd10%2F--initial.png": "85e8419f55fd4dbc8a360f685b023202b99d2c7aed93cfb176e3057657976c48",
     "mobile/%2Fdinosaur-matching-game%2F--initial.png": "82d7beec5110973ebb4557cac23bae65a5cfa81f359291a48bc0741f6eb52509",
@@ -127,7 +127,7 @@
     "mobile/%2Fguides%2Fmental-math-adding.html--initial.png": "be6aa35e26d48441dbaed73ae4763fac06ab38b80d47ffc5d14382d1f7ee0a3c",
     "mobile/%2Fguides%2Fnumber-bonds.html--initial.png": "2f83efcf3018eb83d03c5ccae9df632dad1181b3db9a27d50ccc77ec0f04b37a",
     "mobile/%2Ficebreakers%2F--initial.png": "2259cf194eb92f4e2e54574f61fde86c8a6e5f1920c5e07ffedf45a36da20ee7",
-    "mobile/%2Ficebreakers%2Fmost-likely-to%2F--initial.png": "612da96e48149070856adec8a8c6995ff1d5ecdc9df3c88547174c735472e6b1",
+    "mobile/%2Ficebreakers%2Fmost-likely-to%2F--initial.png": "1e972b2c496848e475ef20ea55ec53d7abb7046249d6a055c26572e2893a05f6",
     "mobile/%2Ficebreakers%2Fnever-have-i-ever%2F--initial.png": "ecbbf5ca63518619d6eb9c426ec776d43a0a7b1b256ce66c2bf66772b8d3b0da",
     "mobile/%2Ficebreakers%2Ftruth-or-dare%2F--initial.png": "721a8c3a6882078b2348869d7fe17e62916ccf428096801c38f90bb906e3be33",
     "mobile/%2Ficebreakers%2Ftwo-truths-and-a-lie%2F--initial.png": "ecb6035ce3c9f7ebd7676f54a763ecc61edcca8a018488c1b9bba5ce0e54bd38",
@@ -182,7 +182,9 @@
     "desktop/%2Friddles%2Ffor-adults%2F--initial.png": "f65ca25113cb955906e8b9ba7151820ad17967b685e7766ab47531fceb2d18bd",
     "mobile/%2Friddles%2Ffor-adults%2F--initial.png": "dbbc2afb41408f1a2dcbd1889b6408b6e38593fe2b5f629e5f71f3d512036dc9",
     "desktop/%2Ficebreakers%2Fthis-or-that%2F--initial.png": "57949a0ce4ca0bed70d14258b24ef016f9aa3a4cd5c02ec01af5377163220ab8",
-    "mobile/%2Ficebreakers%2Fthis-or-that%2F--initial.png": "58708ff3a3ba16e18a237c48bdcd40411d61d592016edc616a3ea7b47461f62f"
+    "mobile/%2Ficebreakers%2Fthis-or-that%2F--initial.png": "58708ff3a3ba16e18a237c48bdcd40411d61d592016edc616a3ea7b47461f62f",
+    "desktop/%2Fde%2Ficebreakers%2Fwer-wuerde-eher%2F--initial.png": "f1bfa99e75d3db62e976a41814f4e2d8349537e9c9ec8d7493738061d7a256a3",
+    "mobile/%2Fde%2Ficebreakers%2Fwer-wuerde-eher%2F--initial.png": "8fcaac420fe10be74cfa2e613af01fe9a7f87e24f62567defad7a1385c304337"
   },
   "updates": [
     {
@@ -387,6 +389,26 @@
         "mobile/%2Frandom-word-generator%2F--initial.png",
         "mobile/%2Fspin-the-wheel%2F--initial.png",
         "mobile/%2Fyes-or-no-generator%2F--initial.png"
+      ]
+    },
+    {
+      "approvalReference": "decision-it9-loc-de-wer-wuerde-eher",
+      "runId": "52942685213",
+      "images": [
+        "desktop/%2Fde%2Fcoin-flip%2F--initial.png",
+        "desktop/%2Fde%2Fdice-roller%2F--initial.png",
+        "desktop/%2Fde%2Ficebreakers%2Fwer-wuerde-eher%2F--initial.png",
+        "desktop/%2Fde%2Frandom-number-generator%2F--initial.png",
+        "desktop/%2Fde%2Fspin-the-wheel%2F--initial.png",
+        "desktop/%2Fde%2Fyes-or-no-generator%2F--initial.png",
+        "desktop/%2Ficebreakers%2Fmost-likely-to%2F--initial.png",
+        "mobile/%2Fde%2Fcoin-flip%2F--initial.png",
+        "mobile/%2Fde%2Fdice-roller%2F--initial.png",
+        "mobile/%2Fde%2Ficebreakers%2Fwer-wuerde-eher%2F--initial.png",
+        "mobile/%2Fde%2Frandom-number-generator%2F--initial.png",
+        "mobile/%2Fde%2Fspin-the-wheel%2F--initial.png",
+        "mobile/%2Fde%2Fyes-or-no-generator%2F--initial.png",
+        "mobile/%2Ficebreakers%2Fmost-likely-to%2F--initial.png"
       ]
     }
   ]

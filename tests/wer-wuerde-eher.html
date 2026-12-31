@@ -1,0 +1,14 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Wer würde eher? Generator-Tests</title><link rel="stylesheet" href="../shared/style.css"><link rel="stylesheet" href="../shared/random-tools.css"><link rel="stylesheet" href="../icebreakers/style.css"><style>.pass{color:#17663b}.fail{color:#a01930}</style></head><body class="utility-page" data-utility="icebreakers"><main><h1>Wer würde eher? Generator-Tests</h1><p id="summary">Running…</p><ol id="test-results"></ol><div id="fixture"><section class="utility-card" id="wwe-tool" aria-label="Wer-würde-eher-Fragen-Generator">
+<noscript><p>Aktiviere JavaScript, um Fragen zu generieren. Die Anleitung und die Beispiele unten kannst du auch ohne JavaScript lesen.</p></noscript>
+<form id="wwe-form">
+<div class="utility-presets tod-kinds" role="group" aria-label="Fragenkategorie"><button type="button" data-wwe-category="any" aria-pressed="true">Alle</button><button type="button" data-wwe-category="lustig" aria-pressed="false">Lustig</button><button type="button" data-wwe-category="arbeit" aria-pressed="false">Team &amp; Büro</button><button type="button" data-wwe-category="schule" aria-pressed="false">Klassenzimmer</button></div>
+<div class="utility-fields">
+<label for="question-count">Anzahl der Fragen<select id="question-count"><option value="1">1</option><option value="5">5</option><option value="10">10</option></select></label>
+</div>
+<div class="utility-stage"><p id="result-label" class="utility-hint">Wer würde eher?</p><ul id="question-results" class="utility-result icebreaker-results" aria-label="Generierte Wer-würde-eher-Fragen"><li>Deine Frage erscheint hier.</li></ul></div>
+<div class="utility-actions icebreaker-actions"><button type="submit" class="btn-primary" id="generate-questions">Neue Frage</button><button type="button" id="copy-questions" disabled>Fragen kopieren</button></div>
+<p id="question-error" class="utility-error" role="alert"></p>
+<p id="question-status" class="utility-status" role="status" aria-live="polite" aria-atomic="true"></p>
+<div id="copy-fallback" hidden><label class="icebreaker-copy-field" for="manual-copy">Manuell kopieren<textarea id="manual-copy" readonly spellcheck="false"></textarea></label></div>
+</form>
+</section></div></main><script src="../shared/random-tools.js"></script><script src="../de/icebreakers/wer-wuerde-eher/fragen.js"></script><script src="../de/icebreakers/wer-wuerde-eher/model.js"></script><script src="../de/icebreakers/wer-wuerde-eher/generator.js"></script><script src="wer-wuerde-eher.tests.js"></script></body></html>
