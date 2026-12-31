@@ -16,7 +16,7 @@
     "desktop/%2Fcoin-flip%2F--initial.png": "eb9a5797832c08b4a59f293349da4d49430cffdbb49a356b74910dfd095abdd1",
     "desktop/%2Fcolor-pop%2F--initial.png": "7bee56c07328380d7ea0e11614ef3dc2c21dd63e866e938cd13033b961b82fd3",
     "desktop/%2Fde%2Fcoin-flip%2F--initial.png": "b7de5b55f365a0b6843fad2754e38296386b4c882af0cf4b228fa6baab557d64",
-    "desktop/%2Fde%2Fdice-roller%2F--initial.png": "b220758b8bc479aa26753dba8207fdf627b85341336ac1bebd204db9fdd80a60",
+    "desktop/%2Fde%2Fdice-roller%2F--initial.png": "97d3a30ebfc9e94760fb8cee4c8f199a47424c3b7f6bf2fa223469321543700d",
     "desktop/%2Fde%2Frandom-number-generator%2F--initial.png": "bc9e5b9048745eb359625064aaaf6f8abc989de43a24981fc1392d56fa25def5",
     "desktop/%2Fde%2Fspin-the-wheel%2F--initial.png": "7962c1a8812575c71a2a4ce450282e28a7be76fe001d259077a9f3b0512d8cc8",
     "desktop/%2Fde%2Fyes-or-no-generator%2F--initial.png": "6faeb6f18919eda542f138efe7f8de237a6400647121e0cb102eae6d55bb62e2",
@@ -102,7 +102,7 @@
     "mobile/%2Fcoin-flip%2F--initial.png": "f3c48ebda685bfc010cf1bf691a64fd2c84338a5dd8747eeff3d44d7c69f5405",
     "mobile/%2Fcolor-pop%2F--initial.png": "f1d8f5bc97e79e5c775c89e83b65f1aa25703aca3828c8ea43e26043ce197a7f",
     "mobile/%2Fde%2Fcoin-flip%2F--initial.png": "58358eb3f8219d78966f56ff3fb3a2eaf6134d8ac3aee4691d613fae5e7afe91",
-    "mobile/%2Fde%2Fdice-roller%2F--initial.png": "9793e7670d830f181b6adcbbce462928e2d4c30ff2ed30604eac3ea261c38f89",
+    "mobile/%2Fde%2Fdice-roller%2F--initial.png": "283f6a5a8bc35c8d6ffc5189be6e7ac15e78a7e1bf64371c9d45cb9fc868c507",
     "mobile/%2Fde%2Frandom-number-generator%2F--initial.png": "b7e681bd10fa35bf5f5c98fc39cd09c07902f0dc9ab57f4cd84deba31e516cd7",
     "mobile/%2Fde%2Fspin-the-wheel%2F--initial.png": "77dcd2b72ca6d63ea4fad835fee08177a68c005ec96b8340b8be38a8eae329aa",
     "mobile/%2Fde%2Fyes-or-no-generator%2F--initial.png": "f1e2f57971e9b9250abbbf12eeb81993745036caf5fbc99b08cbcf6525c79284",
@@ -417,6 +417,14 @@
       "images": [
         "desktop/%2F--initial.png",
         "mobile/%2F--initial.png"
+      ]
+    },
+    {
+      "approvalReference": "decision-it9-opt-de-dice-visibility",
+      "runId": "52948849373",
+      "images": [
+        "desktop/%2Fde%2Fdice-roller%2F--initial.png",
+        "mobile/%2Fde%2Fdice-roller%2F--initial.png"
       ]
     }
   ]
