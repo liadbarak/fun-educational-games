@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drawing Word Generator — Easy & Hard Words to Draw | PuzzleTen</title>
+<meta name="description" content="Generate words to draw for your next sketching game: easy objects, hard challenges and actions. Great for Pictionary-style rounds and classroom drawing games. Free, no sign-up.">
+<link rel="canonical" href="https://puzzleten.com/drawing-words/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#5B8DEF">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Drawing Word Generator — Easy & Hard Words to Draw | PuzzleTen">
+<meta property="og:description" content="Generate words to draw for your next sketching game: easy objects, hard challenges and actions. Free, no sign-up.">
+<meta property="og:url" content="https://puzzleten.com/drawing-words/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Drawing Word Generator","url":"https://puzzleten.com/drawing-words/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","description":"Generate words to draw for sketching and guessing games. Easy, hard and action words — no sign-up.","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<link rel="stylesheet" href="../shared/style.css">
+<link rel="stylesheet" href="../shared/random-tools.css">
+<link rel="stylesheet" href="../icebreakers/style.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8141000664581999" crossorigin="anonymous"></script>
+</head>
+<body class="utility-page" data-utility="drawing-words" data-related-tools>
+<main>
+<nav class="utility-nav" aria-label="Main navigation"><a href="../">← PuzzleTen</a><a href="../#random-tools">Random tools</a></nav>
+<header class="utility-hero"><h1>Drawing Word Generator</h1><p>Draw the word, no letters or sounds allowed, while your team guesses against the clock. Easy objects for kids, hard challenges for rematches.</p></header>
+<section class="utility-card" id="dw-tool" aria-label="Drawing word generator tool">
+<noscript><p>Enable JavaScript to generate words. The instructions and examples below are still available.</p></noscript>
+<form id="dw-form">
+<div class="utility-presets tod-kinds" role="group" aria-label="Word difficulty"><button type="button" data-dw-category="any" aria-pressed="true">Any</button><button type="button" data-dw-category="easy" aria-pressed="false">Easy</button><button type="button" data-dw-category="hard" aria-pressed="false">Hard</button><button type="button" data-dw-category="actions" aria-pressed="false">Actions</button></div>
+<div class="utility-fields">
+<label for="word-count">Number of words<select id="word-count"><option value="1">1</option><option value="5">5</option><option value="10">10</option></select></label>
+</div>
+<div class="utility-stage"><p id="result-label" class="utility-hint">Drawing words</p><ul id="word-results" class="utility-result icebreaker-results" aria-label="Generated drawing words"><li>Your word will appear here.</li></ul></div>
+<div class="utility-actions icebreaker-actions"><button type="submit" class="btn-primary" id="generate-words">New Word</button><button type="button" id="copy-words" disabled>Copy Words</button></div>
+<p id="word-error" class="utility-error" role="alert"></p>
+<p id="word-status" class="utility-status" role="status" aria-live="polite" aria-atomic="true"></p>
+<div id="copy-fallback" hidden><label class="icebreaker-copy-field" for="manual-copy">Copy manually<textarea id="manual-copy" readonly spellcheck="false"></textarea></label></div>
+</form>
+</section>
+<section class="utility-copy" aria-label="Instructions and ideas">
+<h2>How to Play a Drawing Game</h2>
+<p>One player generates a word, keeps it secret, and <strong>draws it</strong> — no letters, no numbers, no talking — while their team shouts guesses. Set a time limit of 60 to 90 seconds: a correct guess before time runs out scores a point. The drawer alone peeks at the screen, or a neutral host copies a batch of 5 or 10 words and whispers one to each drawer. The same words work for Pictionary-style board game rounds, whiteboard games at the office, and charades if you act instead of draw.</p>
+<h2>Picking the Right Difficulty</h2>
+<ul><li><strong>Easy:</strong> concrete objects with famous shapes — sun, house, umbrella. Best for kids and first rounds.</li><li><strong>Hard:</strong> drawable but demanding — lighthouse, escalator, quicksand. The fun is watching the attempt.</li><li><strong>Actions:</strong> verbs like juggling or tiptoeing. Drawers must show movement with still lines — stick figures encouraged.</li><li><strong>Any:</strong> mixes all three, so nobody can predict the round.</li></ul>
+<h2>House Rules That Keep Rounds Fair</h2>
+<ul><li><strong>No air-writing:</strong> tracing letters with the pen or a finger counts as writing.</li><li><strong>Symbols are fine:</strong> arrows, plus signs and crossed-out drawings are legal tools.</li><li><strong>Pass once:</strong> each drawer may skip one impossible word per game by generating a new one.</li><li><strong>Exact word wins:</strong> "boat" is not "submarine" — close guesses earn a "keep going!"</li></ul>
+<h2>For Classrooms and Family Nights</h2>
+<p>Every word in the bank is concrete, family-friendly and school-safe — teachers use drawing rounds for vocabulary review, and the Actions category doubles as a movement break if students act the word instead. For family nights, let the youngest players draw from Easy while adults take Hard, and the scores stay surprisingly close.</p>
+<h2>Drawing Word FAQ</h2>
+<details><summary>How are the words selected?</summary><p>Your browser picks from the built-in bank of 90 original words using its cryptographic random-number generator and an unbiased sampling helper. Selection happens locally, without requesting words from a server.</p></details>
+<details><summary>Can the drawer see a new word if nobody guesses?</summary><p>Yes — generate again. Single draws avoid repeating the previous word, so a skip always produces something new.</p></details>
+<details><summary>Can I prepare words before a party?</summary><p>Yes. Choose 5 or 10 words and use Copy Words to paste them into your notes — each word lands on its own line, ready to cut into slips.</p></details>
+<details><summary>Do I need an account?</summary><p>No. Generate words freely without signing in. Nothing is saved between visits.</p></details>
+<h2>More tools for your next game</h2>
+<div class="utility-links"><a data-utility-link="random-word-generator" href="../random-word-generator/">Random Word Generator<small>General words for writing and word games.</small></a><a data-utility-link="category-game" href="../category-game/">Category Game Lists<small>A letter, a list of categories and a timer.</small></a><a data-game-link="draw" href="../draw/">Drawing Printables<small>Step-by-step drawing pages to print.</small></a><a data-utility-link="spin-the-wheel" href="../spin-the-wheel/">Spin the Wheel<small>Let the wheel choose the next drawer.</small></a></div>
+<p class="utility-hint">Built by <a href="../about.html">Liad Barak</a> for PuzzleTen. Found a problem? <a href="mailto:hello@puzzleten.com">Send feedback</a>.</p>
+</section></main>
+<script src="../shared/shell.js"></script><script src="../shared/random-tools.js"></script><script src="words.js"></script><script src="model.js"></script><script src="generator.js"></script>
+<script>
+new DrawingWordsPage(document.getElementById('dw-tool'), {analytics: track});
+document.querySelectorAll('[data-utility-link]').forEach(link => link.addEventListener('click', () => track('utility_to_utility', {utility_name:'drawing-words',from_utility:'drawing-words',to_utility:link.dataset.utilityLink})));
+renderFooter('../');
+</script>
+</body></html>

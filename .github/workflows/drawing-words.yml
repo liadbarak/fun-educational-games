@@ -1,0 +1,20 @@
+name: Drawing words checks
+on:
+  pull_request:
+    paths: ['drawing-words/**', 'shared/random-tools.js', 'tests/drawing-words*', '.github/workflows/drawing-words.yml']
+  push:
+    branches: [main]
+    paths: ['drawing-words/**', 'shared/random-tools.js', 'tests/drawing-words*', '.github/workflows/drawing-words.yml']
+permissions:
+  contents: read
+jobs:
+  drawing-words:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/drawing-words-model.test.js tests/random-tools-model.test.js
+      - run: node --check drawing-words/generator.js
+      - run: node --check tests/drawing-words.tests.js
